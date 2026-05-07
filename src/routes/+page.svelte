@@ -2,7 +2,18 @@
 	import Card from './Card.svelte';
 	import Character from './Character.svelte';
 	import Wand from './Wand.svelte';
+	import OwnedItems from './OwnedItems.svelte';
+	import ItemDeck from './ItemDeck.svelte';
+	import Enemies from './Enemies.svelte';
+	import { shuffle } from '$lib/shuffle.js';
+	import { resetItems } from '$lib/items.svelte.js';
+	import { resetEnemies } from '$lib/enemies.svelte.js';
 
+	/**
+	 * @typedef {{side1: string, side2: string, type: string, faceUp?: boolean}} GameCard
+	 */
+
+	/** @type {GameCard[]} */
 	const initialCards = [
 		{
 			side1: 'choose 1: gain 2 health or gain 2 energy',
@@ -36,16 +47,6 @@
 		}
 	];
 
-	/** @param {typeof initialCards} arr */
-	function shuffle(arr) {
-		const a = [...arr];
-		for (let i = a.length - 1; i > 0; i--) {
-			const j = Math.floor(Math.random() * (i + 1));
-			[a[i], a[j]] = [a[j], a[i]];
-		}
-		return a;
-	}
-
 	let deck = $state(shuffle(initialCards));
 	/** @type {typeof initialCards} */
 	let revealed = $state([]);
@@ -56,14 +57,24 @@
 		deck = deck.slice(1);
 	}
 
+	function returnRevealedToBottom() {
+		if (revealed.length === 0) return;
+		const card = revealed[0];
+		revealed = revealed.slice(1);
+		deck = [...deck, { ...card, faceUp: true }];
+	}
+
 	function resetGame() {
 		deck = shuffle(initialCards);
 		revealed = [];
+		resetItems();
+		resetEnemies();
 	}
 </script>
 
 <div class="flex min-h-screen w-full flex-col items-center justify-center gap-8 bg-blue-100">
 	<div class="flex items-start justify-center gap-12" style="perspective: 1500px;">
+		<ItemDeck />
 		<div class="flex flex-col items-center gap-2">
 			<div class="relative aspect-[7/5] h-[300px]">
 				{#if deck.length > 0}
@@ -75,12 +86,18 @@
 					{/each}
 					<button
 						onclick={drawCard}
-						class="relative h-full w-full cursor-pointer rounded-md border-2 border-slate-800 bg-gradient-to-br from-purple-600 to-purple-900"
+						class="relative h-full w-full cursor-pointer"
 						aria-label="Draw top card"
 					>
-						<div class="flex h-full w-full items-center justify-center">
-							<div class="text-6xl text-yellow-300">★</div>
-						</div>
+						{#if deck[0].faceUp}
+							<Card card={deck[0]} />
+						{:else}
+							<div
+								class="flex h-full w-full items-center justify-center rounded-md border-2 border-slate-800 bg-gradient-to-br from-purple-600 to-purple-900"
+							>
+								<div class="text-6xl text-yellow-300">★</div>
+							</div>
+						{/if}
 					</button>
 				{:else}
 					<button
@@ -111,7 +128,13 @@
 							>
 								<div class="text-6xl text-yellow-300">★</div>
 							</div>
-							<div class="face face-front">
+							<div
+								class="face face-front"
+								oncontextmenu={(e) => {
+									e.preventDefault();
+									returnRevealedToBottom();
+								}}
+							>
 								<Card card={revealed[0]} />
 							</div>
 						</div>
@@ -131,7 +154,8 @@
 	<div class="mt-8 flex gap-4">
 		<Character />
 		<Wand />
-		<p>Items</p>
+		<OwnedItems />
+		<Enemies />
 	</div>
 </div>
 
