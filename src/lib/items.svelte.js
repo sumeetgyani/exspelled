@@ -15,6 +15,11 @@ const initialItems = [
 		name: 'Healing potion',
 		description: 'discard to gain 2 health',
 		cost: 2
+	},
+	{
+		name: 'Change potion',
+		description: 'discard to set a die to any side',
+		cost: 2
 	}
 ];
 

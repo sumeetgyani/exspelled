@@ -36,14 +36,24 @@
 			type: 'enemy'
 		},
 		{
-			side1: 'roll d6. 1-3: continue. 4-6: resolve side2',
-			side2: 'roll d6. 1: gain item. 2-6: fight a troll',
+			side1: 'roll d6. 1-2: gain an item. 3-6: fight a random enemy, they attack first',
+			side2: 'roll d6. 1-5: fight a random enemy, they attack first. 6: gain an item',
 			type: 'forest'
 		},
 		{
-			side1: 'roll d6. 1-3: continue. 4-6: resolve side2',
-			side2: 'roll d6. 1: gain item. 2-6: fight a troll',
+			side1: 'roll d6. 1-2: gain an item. 3-6: fight a random enemy, they attack first',
+			side2: 'roll d6. 1-5: fight a random enemy, they attack first. 6: gain an item',
 			type: 'forest'
+		},
+		{
+			side1: 'Choose 1: lose 1 health and gain 2 energy or delay this card',
+			side2: 'Lose 2 health and gain 1 energy',
+			type: 'enchanted forest'
+		},
+		{
+			side1: 'Choose 1: lose 1 health and gain 2 energy or delay this card',
+			side2: 'Lose 2 health and gain 1 energy',
+			type: 'enchanted forest'
 		}
 	];
 
@@ -160,18 +170,9 @@
 </div>
 
 <style>
-	@keyframes deal-flip {
-		from {
-			transform: translateX(-468px) rotateY(0deg);
-		}
-		to {
-			transform: translateX(0) rotateY(180deg);
-		}
-	}
 	.deal-flip {
 		transform-style: preserve-3d;
-		animation: deal-flip 0.7s ease-out;
-		animation-fill-mode: forwards;
+		transform: rotateY(180deg);
 	}
 	.face {
 		position: absolute;
