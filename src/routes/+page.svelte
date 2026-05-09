@@ -5,6 +5,7 @@
 	import OwnedItems from './OwnedItems.svelte';
 	import ItemDeck from './ItemDeck.svelte';
 	import Enemies from './Enemies.svelte';
+	import EnemiesDeck from './EnemiesDeck.svelte';
 	import { shuffle } from '$lib/shuffle.js';
 	import { resetItems } from '$lib/items.svelte.js';
 	import { resetEnemies } from '$lib/enemies.svelte.js';
@@ -112,6 +113,7 @@
 			</div>
 			<p class="text-sm text-slate-700">Revealed: {revealed.length}</p>
 		</div>
+		<EnemiesDeck />
 	</div>
 
 	<div class="mt-8 flex gap-4">

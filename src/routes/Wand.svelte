@@ -1,16 +1,54 @@
-<div class="card-vertical border bg-white p-4 text-sm">
-	<p class="text-base font-bold">Ol Reliable</p>
-	<img
-		class="my-2 aspect-square w-24"
-		src="https://i.ytimg.com/vi/4dFgGp8Bfoo/hqdefault.jpg"
-		alt=""
-	/>
+<script>
+	const wands = [
+		{
+			name: 'Ol Reliable',
+			image: 'https://i.ytimg.com/vi/4dFgGp8Bfoo/hqdefault.jpg',
+			attack: `
 	<div>
 		<p>Skip: gain 2 ⚡</p>
 		<p>Pair: deal 1 💥</p>
 		<p>3 of a kind: deal 2 💥 (stun if all 1s)</p>
 		<p>Full house: deal 4 💥 (stun if trips are 1s)</p>
 		<p>4 of a kind: defeat enemy (heal up to 6 ❤️ if all 1s)</p>
-		<p class="mt-2"><span class="font-bold">Spend 2 ⚡:</span> turn a die to 1</p>
+
+`,
+			ability: `
+	<p class="mt-2"><span class="font-bold">Spend 2 ⚡:</span> turn a die to 1</p>
+`
+		},
+		{
+			name: 'Staff',
+			image:
+				'https://cards.scryfall.io/art_crop/front/e/6/e64f31e8-0b49-4510-a4df-2e0bea793d3e.jpg?1562796077',
+			attack: `
+	<div>
+		<p>Skip: gain 2 ⚡</p>
+		<p>2 in a row: deal 1 💥 and gain 1 ⚡</p>
+		<p>3 in a row: deal 2 💥 </p>
+		<p>4 in a row: deal 4 💥 </p>
+		<p>5 in a row: defeat enemy </p>
+
+`,
+			ability: `
+	<p class="mt-2"><span class="font-bold">Spend 2 ⚡:</span> turn a die to a side plus or minus 1</p>
+`
+		}
+	];
+
+	let wandIndex = $state(0);
+	let wand = $derived(wands[wandIndex]);
+</script>
+
+<div class="flex flex-col items-center gap-2">
+	<div class="card-vertical border bg-white p-4 text-sm">
+		<p class="text-base font-bold">{wand.name}</p>
+		<img class="my-2 aspect-square w-24" src={wand.image} alt="" />
+		{@html wand.attack}
+		{@html wand.ability}
 	</div>
+	<select bind:value={wandIndex} class="border px-2 py-1 text-sm">
+		{#each wands as w, i}
+			<option value={i}>{w.name}</option>
+		{/each}
+	</select>
 </div>
