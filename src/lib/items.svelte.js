@@ -20,6 +20,16 @@ const initialItems = [
 		name: 'Change potion',
 		description: 'discard to set a die to any side',
 		cost: 2
+	},
+	{
+		name: 'Bat',
+		description: 'You gain an attack: Pair - deal 1 damage and gain 1 life',
+		cost: 2
+	},
+	{
+		name: 'Owl',
+		description: 'When choosing a random enemy, instead choose 1 you want',
+		cost: 2
 	}
 ];
 

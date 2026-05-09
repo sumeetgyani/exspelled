@@ -23,8 +23,8 @@ const initialEnemies = [
 		image: 'https://watsonyourmindharrypotter.wordpress.com/wp-content/uploads/2014/10/ucvd.jpg',
 		health: '3',
 		attack: '1',
-		ability: 'Before each attack, I drain 1 energy',
-		reward: '2 gold'
+		ability: 'Before each attack, the dementor drain 1 energy',
+		reward: 'Set your corruption to 0'
 	},
 	{
 		name: 'The Wanderers',
