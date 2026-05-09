@@ -9,20 +9,13 @@
 </script>
 
 <div class="aspect-[5/7] w-[300px] border bg-white p-4">
-	<p>Hugo</p>
+	<p class="font-bold">Hugo</p>
 	<img
 		class="mb-4 aspect-square w-32"
 		src="https://i.scdn.co/image/ab67616100005174877d4c061d08c040974224be"
 		alt=""
 	/>
-	<p>Only count highest thing (e.g. fullhouse is not both pair and 3 of a kind)</p>
-	<div class="mb-4 text-sm">
-		<p>Skip: gain 2 energy</p>
-		<p>Pair: deal 1 damage</p>
-		<p>3 of a kind: deal 2 damage (stun if all 1s)</p>
-		<p>Full house: deal 4 damage (stun if trips are 1s)</p>
-		<p>4 of a kind: defeat enemy (heal up to 6 health if all 1s)</p>
-	</div>
+	<p class="mb-4">The first card you buy from the merchant cost 1 less</p>
 	<div class="flex flex-col gap-1 text-sm">
 		<label class="flex items-center gap-2">
 			<input

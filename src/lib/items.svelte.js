@@ -28,7 +28,7 @@ const initialItems = [
 	},
 	{
 		name: 'Owl',
-		description: 'When choosing a random enemy, instead choose 1 you want',
+		description: 'When revealing a random enemy, reveal 2 and choose 1 instead',
 		cost: 2
 	}
 ];

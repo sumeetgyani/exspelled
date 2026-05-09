@@ -15,7 +15,7 @@ const initialEnemies = [
 		image: 'https://i.redd.it/wxwvwa2nd8n91.jpg',
 		health: '3',
 		attack: '3',
-		ability: 'You cannot use items or wand abilities against me!',
+		ability: 'You cannot use items against me!',
 		reward: '3 energy'
 	},
 	{
