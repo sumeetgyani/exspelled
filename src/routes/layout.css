@@ -4,16 +4,19 @@
   height: 272px;
   width: 381px;
   border-radius: var(--radius-xl);
+  flex-shrink: 0;
 }
 
 @utility card-vertical {
   height: 381px;
   width: 272px;
   border-radius: var(--radius-xl);
+  flex-shrink: 0;
 }
 
 @utility card-item {
   height: 381px;
   width: 272px;
   border-radius: var(--radius-xl);
+  flex-shrink: 0;
 }
