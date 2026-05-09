@@ -1,18 +1,19 @@
 @import 'tailwindcss';
 
 @utility card-horizontal {
-	height: 223px;
-	width: 373px;
-	border-radius: var(--radius-2xl);
+  height: 272px;
+  width: 381px;
+  border-radius: var(--radius-xl);
 }
 
 @utility card-vertical {
-	height: 373px;
-	width: 223px;
-	border-radius: var(--radius-2xl);
+  height: 381px;
+  width: 272px;
+  border-radius: var(--radius-xl);
 }
 
 @utility card-item {
-	height: 272px;
-	width: 191px;
+  height: 381px;
+  width: 272px;
+  border-radius: var(--radius-xl);
 }

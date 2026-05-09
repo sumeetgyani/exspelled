@@ -1,42 +1,51 @@
-# sv
+# Cost
+1x  Tall Mint Tin           - 5.02
+18x Mint Tin Deck           - 0.17
+32x Mini Deck               - 0.12
+1x  D6, 16mm, Red           - 0.48
+1x  D6, 16mm, Blue          - 0.48
+1x  D6, 16mm, Yellow        - 0.40
+1x  D6, 16mm, Green         - 0.48
+1x  D6, 16mm, Black         - 0.39
+1x  D6, 16mm, Black         - 0.39
+1x  D6, 16mm, Black         - 0.39
+1x  D6, 16mm, Black         - 0.39
+1x  D6, 16mm, Black         - 0.39
+1x  D6, 16mm, Red           - 0.48
 
-Everything you need to build a Svelte project, powered by [`sv`](https://github.com/sveltejs/cli).
+# Not used
+Mint Tin - 5.02
 
-## Creating a project
+# Height
+1x Tall Mint Tin  - 32.0m
+10x D6, 16mm, Red - 16.0mm
+18x Mint Tin Deck - 05.4mm
+18x Mint Tin Deck - 05.4mm
+16x Mini Deck     - 04.8mm
 
-If you're seeing this, you've probably already done this step. Congrats!
+---
 
-```sh
-# create a new project
-npx sv create my-app
-```
+Remaining height  - 00.4mm
 
-To recreate this project with the same configuration:
 
-```sh
-# recreate this project
-npx sv@0.15.2 create --template minimal --types ts --add prettier tailwindcss="plugins:none" --install npm exspelled
-```
+# Small box variant
+1x  Small Pro Box           - 9.09
+18x Poker Deck              - 0.17
+18x Poker Deck              - 0.17
+18x Poker Deck              - 0.17
+18x Poker Deck              - 0.17
+1x  D6, 16mm, Red           - 0.48
+1x  D6, 16mm, Blue          - 0.48
+1x  D6, 16mm, Yellow        - 0.40
+1x  D6, 16mm, Green         - 0.48
+1x  D6, 16mm, Black         - 0.39
+1x  D6, 16mm, Black         - 0.39
+1x  D6, 16mm, Black         - 0.39
+1x  D6, 16mm, Black         - 0.39
+1x  D6, 16mm, Black         - 0.39
+1x  D6, 16mm, Red           - 0.48
 
-## Developing
 
-Once you've created a project and installed dependencies with `npm install` (or `pnpm install` or `yarn`), start a development server:
-
-```sh
-npm run dev
-
-# or start the server and open the app in a new browser tab
-npm run dev -- --open
-```
-
-## Building
-
-To create a production version of your app:
-
-```sh
-npm run build
-```
-
-You can preview the production build with `npm run preview`.
-
-> To deploy your app, you may need to install an [adapter](https://svelte.dev/docs/kit/adapters) for your target environment.
+# Card size
+381px
+272px
