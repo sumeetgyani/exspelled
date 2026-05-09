@@ -15,7 +15,7 @@
 		src="https://i.scdn.co/image/ab67616100005174877d4c061d08c040974224be"
 		alt=""
 	/>
-	<p class="mb-4">The first card you buy from the merchant cost 1 less</p>
+	<p class="mb-4">When gaining an item, you may look at the top 2 cards of the deck and choose 1</p>
 	<div class="flex flex-col gap-1 text-sm">
 		<label class="flex items-center gap-2">
 			<input
