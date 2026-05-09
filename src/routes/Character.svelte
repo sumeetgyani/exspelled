@@ -8,10 +8,10 @@
 	const clamp = (n) => Math.max(0, Math.min(6, n || 0));
 </script>
 
-<div class="aspect-[5/7] w-[300px] border bg-white p-4">
-	<p class="font-bold">Hugo</p>
+<div class="card-vertical border bg-white p-4 text-sm">
+	<p class="text-base font-bold">Hugo</p>
 	<img
-		class="mb-4 aspect-square w-32"
+		class="my-2 aspect-square w-24"
 		src="https://i.scdn.co/image/ab67616100005174877d4c061d08c040974224be"
 		alt=""
 	/>
@@ -26,7 +26,7 @@
 				oninput={() => (health = clamp(health))}
 				class="w-14 border px-1"
 			/>
-			health
+			❤️
 		</label>
 		<label class="flex items-center gap-2">
 			<input
@@ -37,7 +37,7 @@
 				oninput={() => (energy = clamp(energy))}
 				class="w-14 border px-1"
 			/>
-			energy
+			⚡
 		</label>
 		<label class="flex items-center gap-2">
 			<input
@@ -48,7 +48,7 @@
 				oninput={() => (gold = clamp(gold))}
 				class="w-14 border px-1"
 			/>
-			gold
+			💰
 		</label>
 		<label class="flex items-center gap-2">
 			<input
@@ -59,7 +59,7 @@
 				oninput={() => (corruption = clamp(corruption))}
 				class="w-14 border px-1"
 			/>
-			corruption
+			💀
 		</label>
 	</div>
 </div>

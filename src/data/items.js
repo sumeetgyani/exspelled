@@ -1,7 +1,7 @@
 const items = [
 	{
 		name: 'Blast',
-		description: 'discard to deal 2 damage',
+		description: 'discard to deal 2 💥',
 		cost: 2
 	},
 	{
@@ -11,7 +11,7 @@ const items = [
 	},
 	{
 		name: 'Healing potion',
-		description: 'discard to gain 2 health',
+		description: 'discard to gain 2 ❤️',
 		cost: 2
 	},
 	{
@@ -21,7 +21,7 @@ const items = [
 	},
 	{
 		name: 'Bat',
-		description: 'You gain an attack: Pair - deal 1 damage and gain 1 life',
+		description: 'You gain an attack: Pair - deal 1 💥 and gain 1 life',
 		cost: 2
 	},
 	{

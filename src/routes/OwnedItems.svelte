@@ -4,7 +4,7 @@
 
 {#each items.owned as item, i}
 	<div
-		class="aspect-[5/7] h-[250px] border bg-white p-4"
+		class="card-item border bg-white p-4"
 		oncontextmenu={(e) => {
 			e.preventDefault();
 			returnItem(i);

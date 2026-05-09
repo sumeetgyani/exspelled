@@ -7,16 +7,16 @@
 
 {#each enemies.revealed as enemy, i}
 	<div
-		class="aspect-[5/7] w-[300px] border bg-white p-4"
+		class="card-vertical border bg-white p-4 text-sm"
 		oncontextmenu={(e) => {
 			e.preventDefault();
 			returnEnemy(i);
 		}}
 	>
-		<p class="font-bold">{enemy.name}</p>
-		<img class="mb-4 aspect-video w-64 object-cover" src={enemy.image} alt="" />
+		<p class="text-base font-bold">{enemy.name}</p>
+		<img class="my-2 aspect-video w-64 object-cover" src={enemy.image} alt="" />
 		<label class="flex items-center gap-2">
-			<span class="font-bold">Health:</span>
+			<span class="font-bold">❤️:</span>
 			<input
 				type="number"
 				min="0"
@@ -33,7 +33,7 @@
 {/each}
 
 <div class="flex flex-col items-center gap-2">
-	<div class="relative aspect-[5/7] w-[300px]">
+	<div class="relative card-vertical">
 		{#if enemies.deck.length > 0}
 			{#each Array(Math.min(enemies.deck.length - 1, 2)) as _, i (i)}
 				<div

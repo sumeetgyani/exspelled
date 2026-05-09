@@ -3,7 +3,7 @@
 </script>
 
 <div class="flex flex-col items-center gap-2">
-	<div class="relative aspect-[5/7] h-[250px]">
+	<div class="card-item relative">
 		{#if items.deck.length > 0}
 			{#each Array(Math.min(items.deck.length - 1, 2)) as _, i (i)}
 				<div

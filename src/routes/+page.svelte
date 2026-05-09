@@ -35,11 +35,11 @@
 	}
 </script>
 
-<div class="flex min-h-screen w-full flex-col items-center justify-center gap-8 bg-blue-100">
+<div class="flex min-h-screen w-full flex-col items-center justify-center gap-8 bg-stone-100">
 	<div class="flex items-start justify-center gap-12" style="perspective: 1500px;">
 		<ItemDeck />
 		<div class="flex flex-col items-center gap-2">
-			<div class="relative aspect-[7/5] h-[300px]">
+			<div class="card-horizontal relative">
 				{#if deck.length > 0}
 					{#each Array(Math.min(deck.length - 1, 3)) as _, i (i)}
 						<div
@@ -76,7 +76,7 @@
 		</div>
 
 		<div class="flex flex-col items-center gap-2">
-			<div class="relative aspect-[7/5] h-[300px]">
+			<div class="card-horizontal relative">
 				{#if revealed.length > 0}
 					{#each Array(Math.min(revealed.length - 1, 3)) as _, i (i)}
 						<div

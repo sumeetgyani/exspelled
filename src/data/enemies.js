@@ -5,8 +5,8 @@ const enemies = [
 			'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQiVFhCxktMUV0HA8FdEBiMiZ4r1uSUvsbFuQ&s',
 		health: 2,
 		attack: '1',
-		ability: 'You only roll 4 dice. You can pay 2 gold to avoid combat with the goblin (no reward)',
-		reward: '2 gold'
+		ability: 'You only roll 4 dice. You can pay 2 💰 to avoid combat with the goblin (no reward)',
+		reward: '2 💰'
 	},
 	{
 		name: 'Troll',
@@ -14,15 +14,15 @@ const enemies = [
 		health: 3,
 		attack: '3',
 		ability: 'You cannot use items against me!',
-		reward: '3 energy'
+		reward: '3 ⚡'
 	},
 	{
 		name: 'Dementor',
 		image: 'https://watsonyourmindharrypotter.wordpress.com/wp-content/uploads/2014/10/ucvd.jpg',
 		health: 3,
 		attack: '1',
-		ability: 'Before each attack, the dementor drain 1 energy',
-		reward: 'Set your corruption to 0'
+		ability: 'Before each attack, the dementor drain 1 ⚡',
+		reward: 'Set your 💀 to 0'
 	},
 	{
 		name: 'The Wanderers',
