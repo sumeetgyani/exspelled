@@ -13,10 +13,11 @@
 1x D6, 12mm, Transparent Orange - 0.31
 1x D6, 12mm, Transparent Orange - 0.31
 1x D6, 12mm, Transparent Orange - 0.31
-1x  D6, 16mm, Red               - 0.48
+1x D6, 16mm, Red                - 0.48
+1x Ice Cube, 12mm, Opaque, Silver - 0.19
 
 ---
-Total Cost                      $13.50
+Total Cost                      $13.69
 
 # Card size
 381px
@@ -30,4 +31,5 @@ Cards per chapter  - 20
 Prologue/Epilogue  - 01
 
 Cards for locations and enemies - 19
+
 

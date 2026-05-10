@@ -44,16 +44,18 @@ const chapter2 = [
 		health: 2,
 		attack: '1',
 		ability: 'This monster gains 1 attack if you are less than 1 up',
-		reward: '2 ⚡ or move up 1'
+		reward: '2 ⚡ or move up 1',
+		location: 'up'
 	},
 	{
 		name: 'Snake',
 		image:
 			'https://cards.scryfall.io/art_crop/front/d/4/d4c36e32-59e8-4e3d-903e-a264211f2a82.jpg?1562447847',
-		health: 2,
-		attack: '1',
-		ability: 'This monster gains 1 attack and 1 health for each corruption you have',
-		reward: '2 ⚡ or move up 1'
+		health: 3,
+		attack: '2',
+		ability: 'Take a corruption before each of my attacks.',
+		reward: '2 ⚡ or move up 1',
+		location: 'down'
 	},
 	{
 		name: 'Ghost',
@@ -62,7 +64,8 @@ const chapter2 = [
 		health: 4,
 		attack: '1',
 		ability: 'You can only defeat me with exact damage',
-		reward: '2 ⚡ or move left or right 1'
+		reward: '2 ⚡ or move left or right 1',
+		location: 'left'
 	},
 	{
 		name: 'Teacher',
@@ -71,7 +74,8 @@ const chapter2 = [
 		health: 0,
 		attack: '1',
 		ability: 'My health is your health plus 1',
-		reward: 'Flip item deck until a spell and gain it'
+		reward: 'Flip item deck until a spell and gain it',
+		location: 'right'
 	}
 ];
 
