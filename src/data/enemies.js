@@ -1,4 +1,4 @@
-const enemies = [
+const chapter1 = [
 	{
 		name: 'Goblin',
 		image:
@@ -35,4 +35,9 @@ const enemies = [
 	}
 ];
 
-export default enemies;
+/** @type {typeof chapter1} */
+const chapter2 = [];
+/** @type {typeof chapter1} */
+const chapter3 = [];
+
+export default [chapter1, chapter2, chapter3];

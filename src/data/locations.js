@@ -1,4 +1,4 @@
-const locations = [
+const chapter1 = [
 	{
 		side1: 'you may pay 1 💰 to delay this card, otherwise continue.',
 		side2: 'Choose 1: gain 2 ❤️ or gain 2 ⚡ or heal all 💀',
@@ -61,4 +61,9 @@ const locations = [
 	}
 ];
 
-export default locations;
+/** @type {typeof chapter1} */
+const chapter2 = [];
+/** @type {typeof chapter1} */
+const chapter3 = [];
+
+export default [chapter1, chapter2, chapter3];

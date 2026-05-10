@@ -1,12 +1,14 @@
 import { shuffle } from './shuffle.js';
-import initialEnemies from '../data/enemies.js';
+import enemiesByChapter from '../data/enemies.js';
 
-/** @typedef {(typeof initialEnemies)[number]} Enemy */
+/** @typedef {(typeof enemiesByChapter)[number][number]} Enemy */
 /** @typedef {Enemy & {currentHealth: number}} RevealedEnemy */
+
+let currentChapter = 0;
 
 export const enemies = $state({
 	/** @type {Enemy[]} */
-	deck: shuffle(initialEnemies),
+	deck: shuffle(enemiesByChapter[currentChapter]),
 	/** @type {RevealedEnemy[]} */
 	revealed: []
 });
@@ -25,7 +27,9 @@ export function returnEnemy(index) {
 	enemies.deck = shuffle([...enemies.deck, enemy]);
 }
 
-export function resetEnemies() {
-	enemies.deck = shuffle(initialEnemies);
+/** @param {number} [chapterIndex] */
+export function resetEnemies(chapterIndex = currentChapter) {
+	currentChapter = chapterIndex;
+	enemies.deck = shuffle(enemiesByChapter[chapterIndex]);
 	enemies.revealed = [];
 }

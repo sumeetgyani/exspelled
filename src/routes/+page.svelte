@@ -9,10 +9,11 @@
 	import { shuffle } from '$lib/shuffle.js';
 	import { resetItems } from '$lib/items.svelte.js';
 	import { resetEnemies } from '$lib/enemies.svelte.js';
-	import locations from '../data/locations';
+	import locationsByChapter from '../data/locations';
 
-	let deck = $state(shuffle(locations));
-	/** @type {typeof locations} */
+	let chapterIndex = $state(0);
+	let deck = $state(shuffle(locationsByChapter[chapterIndex]));
+	/** @type {(typeof locationsByChapter)[number]} */
 	let revealed = $state([]);
 
 	function drawCard() {
@@ -29,10 +30,18 @@
 	}
 
 	function resetGame() {
-		deck = shuffle(locations);
+		deck = shuffle(locationsByChapter[chapterIndex]);
 		revealed = [];
 		resetItems();
-		resetEnemies();
+		resetEnemies(chapterIndex);
+	}
+
+	/** @param {number} newChapter */
+	function changeChapter(newChapter) {
+		chapterIndex = newChapter;
+		deck = shuffle(locationsByChapter[newChapter]);
+		revealed = [];
+		resetEnemies(newChapter);
 	}
 </script>
 
@@ -42,6 +51,15 @@
 		<ItemDeck />
 		<div class="flex flex-col items-center gap-2">
 			<div class="card-horizontal relative">
+				<select
+					value={chapterIndex}
+					onchange={(e) => changeChapter(Number(e.currentTarget.value))}
+					class="absolute -top-8 left-1/2 -translate-x-1/2 border bg-white px-2 py-1 text-sm"
+				>
+					<option value={0}>Chapter 1</option>
+					<option value={1}>Chapter 2</option>
+					<option value={2}>Chapter 3</option>
+				</select>
 				{#if deck.length > 0}
 					{#each Array(Math.min(deck.length - 1, 3)) as _, i (i)}
 						<div
