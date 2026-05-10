@@ -74,31 +74,31 @@ const chapter1 = [
 /** @type {typeof chapter1} */
 const chapter2 = [
 	{
-		side1: 'You are now left',
+		side1: 'You are facing east',
 		side2: 'Fight an enemy',
 		type: 'stairs',
-		name: 'stairs left',
+		name: 'east stairs',
 		icon: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="currentColor" d="M5 3c-1.11 0-2 .89-2 2v14c0 1.11.89 2 2 2h14c1.11 0 2-.89 2-2V5c0-1.11-.89-2-2-2zm9 4h5v2h-3v3h-3v3h-3v3H5v-2h3v-3h3v-3h3z"/></svg>`
 	},
 	{
-		side1: 'You are now right',
+		side1: 'You are facing west',
 		side2: 'Fight an enemy',
 		type: 'stairs',
-		name: 'stairs right',
+		name: 'west stairs',
 		icon: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="currentColor" d="M5 3c-1.11 0-2 .89-2 2v14c0 1.11.89 2 2 2h14c1.11 0 2-.89 2-2V5c0-1.11-.89-2-2-2zm9 4h5v2h-3v3h-3v3h-3v3H5v-2h3v-3h3v-3h3z"/></svg>`
 	},
 	{
-		side1: 'You are now up',
+		side1: 'You are facing north',
 		side2: 'Fight an enemy',
 		type: 'stairs',
-		name: 'stairs up',
+		name: 'north stairs',
 		icon: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="currentColor" d="M5 3c-1.11 0-2 .89-2 2v14c0 1.11.89 2 2 2h14c1.11 0 2-.89 2-2V5c0-1.11-.89-2-2-2zm9 4h5v2h-3v3h-3v3h-3v3H5v-2h3v-3h3v-3h3z"/></svg>`
 	},
 	{
-		side1: 'You are now down',
+		side1: 'You are facing south',
 		side2: 'Fight an enemy',
 		type: 'stairs',
-		name: 'stairs down',
+		name: 'south stairs',
 		icon: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="currentColor" d="M5 3c-1.11 0-2 .89-2 2v14c0 1.11.89 2 2 2h14c1.11 0 2-.89 2-2V5c0-1.11-.89-2-2-2zm9 4h5v2h-3v3h-3v3h-3v3H5v-2h3v-3h3v-3h3z"/></svg>`
 	},
 	{
@@ -117,7 +117,7 @@ const chapter2 = [
 	},
 	{
 		side1: 'You may pay 2 gold to delay this card, otherwise continue',
-		side2: 'You are any direction',
+		side2: 'You are facing any direction of your choice',
 		type: 'portrait',
 		name: 'navigator portrait',
 		icon: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="currentColor" d="M19 19H5V5h14m0-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2m-2.5 13.25c0-1.5-3-2.25-4.5-2.25s-4.5.75-4.5 2.25V17h9M12 12.25A2.25 2.25 0 0 0 14.25 10A2.25 2.25 0 0 0 12 7.75A2.25 2.25 0 0 0 9.75 10A2.25 2.25 0 0 0 12 12.25"/></svg>`
@@ -130,8 +130,8 @@ const chapter2 = [
 		icon: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="currentColor" d="M7 15h2c0 1.08 1.37 2 3 2s3-.92 3-2c0-1.1-1.04-1.5-3.24-2.03C9.64 12.44 7 11.78 7 9c0-1.79 1.47-3.31 3.5-3.82V3h3v2.18C15.53 5.69 17 7.21 17 9h-2c0-1.08-1.37-2-3-2s-3 .92-3 2c0 1.1 1.04 1.5 3.24 2.03C14.36 11.56 17 12.22 17 15c0 1.79-1.47 3.31-3.5 3.82V21h-3v-2.18C8.47 18.31 7 16.79 7 15"/></svg>`
 	},
 	{
-		side1: 'Fight a random enemy, add move any direction to the reward',
-		side2: 'Fight a random enemy, they attack first. Add move any direction twice to the reward',
+		side1: 'Face north, then fight an enemy',
+		side2: 'Face south, then fight an enemy. They attack first',
 		type: 'portrait',
 		name: 'knight portrait',
 		icon: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="currentColor" d="M7 15h2c0 1.08 1.37 2 3 2s3-.92 3-2c0-1.1-1.04-1.5-3.24-2.03C9.64 12.44 7 11.78 7 9c0-1.79 1.47-3.31 3.5-3.82V3h3v2.18C15.53 5.69 17 7.21 17 9h-2c0-1.08-1.37-2-3-2s-3 .92-3 2c0 1.1 1.04 1.5 3.24 2.03C14.36 11.56 17 12.22 17 15c0 1.79-1.47 3.31-3.5 3.82V21h-3v-2.18C8.47 18.31 7 16.79 7 15"/></svg>`
