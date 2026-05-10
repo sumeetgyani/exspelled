@@ -2,6 +2,7 @@
 	import Card from './Card.svelte';
 	import Character from './Character.svelte';
 	import Wand from './Wand.svelte';
+	import Skill from './Skill.svelte';
 	import OwnedItems from './OwnedItems.svelte';
 	import ItemDeck from './ItemDeck.svelte';
 	import Enemies from './Enemies.svelte';
@@ -138,6 +139,7 @@
 	<div class="w-full overflow-x-auto">
 		<div class="flex gap-4">
 			<Character />
+			<Skill />
 			<Wand />
 			<OwnedItems />
 			<Enemies />
