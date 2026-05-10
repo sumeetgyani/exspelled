@@ -25,7 +25,7 @@ Total Cost                      $13.69
 
 # Card composition
 Total              - 64
-Characters/Wands   - 04
+Characters/Skills  - 04
 
 Cards per chapter  - 20
 Prologue/Epilogue  - 01
@@ -33,3 +33,7 @@ Prologue/Epilogue  - 01
 Cards for locations and enemies - 19
 
 
+Total Mini Deck - 32
+Wands           - 02
+
+Cards for items - 30
