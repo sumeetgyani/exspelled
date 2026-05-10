@@ -21,3 +21,13 @@ Total Cost                      $13.50
 # Card size
 381px
 272px
+
+# Card composition
+Total              - 64
+Characters/Wands   - 04
+
+Cards per chapter  - 20
+Prologue/Epilogue  - 01
+
+Cards for locations and enemies - 19
+

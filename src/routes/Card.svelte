@@ -7,7 +7,7 @@
 <div class="relative grid card-horizontal grid-cols-2 border bg-white text-sm">
 	<div class="border-r border-slate-300 p-4">
 		<p class="mb-2 text-xs font-semibold tracking-wider text-emerald-600 uppercase">
-			{card.type}
+			{card.name}
 		</p>
 		<p class="pr-6">{card.side1}</p>
 	</div>

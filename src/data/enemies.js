@@ -36,7 +36,45 @@ const chapter1 = [
 ];
 
 /** @type {typeof chapter1} */
-const chapter2 = [];
+const chapter2 = [
+	{
+		name: 'Flying brooms',
+		image:
+			'https://cards.scryfall.io/art_crop/front/0/7/071e8f20-18b3-4bf5-a23a-adb42bf5819b.jpg?1592485689',
+		health: 2,
+		attack: '1',
+		ability: 'This monster gains 1 attack if you are less than 1 up',
+		reward: '2 ⚡ or move up 1'
+	},
+	{
+		name: 'Snake',
+		image:
+			'https://cards.scryfall.io/art_crop/front/d/4/d4c36e32-59e8-4e3d-903e-a264211f2a82.jpg?1562447847',
+		health: 2,
+		attack: '1',
+		ability: 'This monster gains 1 attack and 1 health for each corruption you have',
+		reward: '2 ⚡ or move up 1'
+	},
+	{
+		name: 'Ghost',
+		image:
+			'https://cards.scryfall.io/art_crop/front/3/4/347760a1-03f5-4cc9-87ad-e08986b1ea21.jpg?1562301299',
+		health: 4,
+		attack: '1',
+		ability: 'You can only defeat me with exact damage',
+		reward: '2 ⚡ or move left or right 1'
+	},
+	{
+		name: 'Teacher',
+		image:
+			'https://cards.scryfall.io/art_crop/front/b/8/b8d8e608-6de4-4b90-aeb7-d060d1f44844.jpg?1726284891',
+		health: 0,
+		attack: '1',
+		ability: 'My health is your health plus 1',
+		reward: 'Flip item deck until a spell and gain it'
+	}
+];
+
 /** @type {typeof chapter1} */
 const chapter3 = [];
 

@@ -78,7 +78,7 @@
 							<div
 								class="flex h-full w-full items-center justify-center rounded-md border-2 border-slate-800 bg-gradient-to-br from-purple-600 to-purple-900"
 							>
-								<div class="text-6xl text-yellow-300">★</div>
+								<div class="text-3xl text-white">Chapter {chapterIndex + 1}</div>
 							</div>
 						{/if}
 					</button>
