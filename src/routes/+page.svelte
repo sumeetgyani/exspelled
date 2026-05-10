@@ -37,7 +37,7 @@
 </script>
 
 <div class="flex min-h-screen w-full flex-col items-center justify-center gap-8 bg-stone-100">
-	<div class="flex w-[1450px] flex-col items-center gap-8">
+	<div class="flex w-[1369px] flex-col items-center gap-8">
 	<div class="flex items-start justify-center gap-12" style="perspective: 1500px;">
 		<ItemDeck />
 		<div class="flex flex-col items-center gap-2">

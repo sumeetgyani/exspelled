@@ -33,7 +33,7 @@ Remaining height  - 00.4mm
 18x Poker Deck              - 0.17
 18x Poker Deck              - 0.17
 18x Poker Deck              - 0.17
-18x Poker Deck              - 0.17
+32x Mini Deck               - 0.12
 1x  D6, 16mm, Red           - 0.48
 1x  D6, 16mm, Blue          - 0.48
 1x  D6, 16mm, Yellow        - 0.40
