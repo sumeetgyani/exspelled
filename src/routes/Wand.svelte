@@ -1,5 +1,6 @@
 <script>
 	import Rules from '../Rules.svelte';
+	import { rollDice } from '$lib/dice.svelte.js';
 
 	/** @type {HTMLDialogElement} */
 	let dialog;
@@ -35,6 +36,11 @@
 </script>
 
 <div class="flex flex-col items-center gap-2">
+	<button
+		onclick={rollDice}
+		class="w-full cursor-pointer rounded bg-emerald-600 px-6 py-1.5 text-sm text-white"
+		>Roll dice</button
+	>
 	<button
 		onclick={() => dialog.showModal()}
 		class="w-full cursor-pointer rounded bg-sky-600 px-6 py-1.5 text-sm text-white"

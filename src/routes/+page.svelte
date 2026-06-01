@@ -10,6 +10,7 @@
 	import { shuffle } from '$lib/shuffle.js';
 	import { resetItems } from '$lib/items.svelte.js';
 	import { resetEnemies } from '$lib/enemies.svelte.js';
+	import { dice, rerollDie } from '$lib/dice.svelte.js';
 	import locationsByChapter from '../data/locations';
 
 	let chapterIndex = $state(0);
@@ -137,7 +138,20 @@
 	</div>
 
 	<div class="w-full overflow-x-auto">
-		<div class="flex gap-4">
+		<div class="flex items-start gap-4">
+			{#if dice.results.length > 0}
+				<div class="flex flex-col gap-2">
+					{#each dice.results as result, i (i)}
+						<button
+							onclick={() => rerollDie(i)}
+							class="flex h-12 w-12 cursor-pointer items-center justify-center rounded-md border-2 border-slate-800 bg-white text-2xl font-bold shadow hover:bg-slate-100"
+							aria-label="Reroll die {i + 1}"
+						>
+							{result}
+						</button>
+					{/each}
+				</div>
+			{/if}
 			<Character />
 			<Skill />
 			<Wand />

@@ -26,8 +26,8 @@
 				class="w-14 border px-1"
 			/>
 		</label>
-		<p><span class="font-bold">Ability:</span> {enemy.ability}</p>
 		<p><span class="font-bold">Attack:</span> {enemy.attack}</p>
+		<p><span class="font-bold">Ability:</span> {enemy.ability}</p>
 		<p><span class="font-bold">Reward:</span> {enemy.reward}</p>
 	</div>
 {/each}

@@ -11,7 +11,10 @@
 		}}
 	>
 		<div class="mb-2 flex items-baseline justify-between font-bold">
-			<p class="text-base">{item.name}</p>
+			<div>
+				<p class="text-base">{item.name}</p>
+				<p class="text-[10px] tracking-wider text-slate-500 uppercase">{item.type}</p>
+			</div>
 			<p class="bg-black px-1.5 text-white">{item.cost}</p>
 		</div>
 		<img class="mb-2 w-32" src={item.image} alt="" />

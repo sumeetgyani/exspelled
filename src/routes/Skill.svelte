@@ -3,29 +3,30 @@
 		{
 			name: 'Balanced',
 			attack: `
-		<p><span class='font-bold'>Skip:</span> gain 2 ⚡</p>
 		<p><span class='font-bold'>Pair:</span> deal 1 💥</p>
-		<p><span class='font-bold'>3 in a row:</span> deal 2 💥 <br/>(stun if it has a 1)</p>
+		<p><span class='font-bold'>Two Pair:</span> deal 2 💥 <br/>(stun if pair of 1s)</p>
 		<p><span class='font-bold'>3 of a kind:</span> deal 3 💥 <br/>(stun if three 1s)</p>
-		<p><span class='font-bold'>4 in a row:</span> deal 4 💥 <br/>(stun if it has a 1)</p>
+		<p><span class='font-bold'>Straight of 4:</span> deal 3 💥 <br/></p>
+		<p><span class='font-bold'>Full house:</span> deal 4 💥 <br/>(stun if it has any 1s)</p>
+		<p><span class='font-bold'>4 of a kind:</span> deal 5 💥 <br/>(stun if it four 1s)</p>
+		<p><span class='font-bold'>Straight of 5:</span> deal 5 💥 <br/></p>
 `
 		},
 		{
 			name: 'Matching',
 			attack: `
-		<p><span class='font-bold'>Skip:</span> gain 2 ⚡</p>
 		<p><span class='font-bold'>Pair:</span> deal 1 💥</p>
 		<p><span class='font-bold'>3 of a kind:</span> deal 2 💥 (stun if all 6s)</p>
 		<p><span class='font-bold'>Full house:</span> deal 4 💥 (stun if trips are 6s)</p>
 		<p><span class='font-bold'>4 of a kind:</span> defeat enemy (heal up to 6 ❤️ if all 6s)</p>
+		<p><span class='font-bold'>5 of a kind:</span> defeat enemy (heal up to 6 ❤️ if all 6s)</p>
 
 `
 		},
 		{
 			name: 'Runs',
 			attack: `
-		<p><span class='font-bold'>Skip:</span> gain 2 ⚡</p>
-		<p><span class='font-bold'>2 in a row:</span> deal 1 💥 and gain 1 ⚡</p>
+		<p><span class='font-bold'>2 in a row:</span> deal 1 💥</p>
 		<p><span class='font-bold'>3 in a row:</span> deal 2 💥 </p>
 		<p><span class='font-bold'>4 in a row:</span> deal 4 💥 </p>
 		<p><span class='font-bold'>5 in a row:</span> defeat enemy </p>

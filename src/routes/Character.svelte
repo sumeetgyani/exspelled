@@ -6,10 +6,10 @@
 		{
 			name: 'Hugo',
 			image: 'https://i.scdn.co/image/ab67616100005174877d4c061d08c040974224be',
-			ability: 'When gaining an item, you may look at the top 2 cards of the deck and choose 1',
+			ability: 'The first item you purchase from the merchant costs 1 less',
 			health: 6,
 			energy: 3,
-			gold: 3,
+			gold: 2,
 			corruption: 0
 		},
 		{

@@ -5,24 +5,25 @@ const chapter1 = [
 			'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQiVFhCxktMUV0HA8FdEBiMiZ4r1uSUvsbFuQ&s',
 		health: 2,
 		attack: '1',
-		ability: 'You only roll 4 dice. You can pay 2 💰 to avoid combat with the goblin (no reward)',
-		reward: '2 💰'
+		ability: 'You only roll 4 dice.',
+		reward: '1 💰'
 	},
 	{
 		name: 'Troll',
 		image: 'https://i.redd.it/wxwvwa2nd8n91.jpg',
 		health: 3,
 		attack: '3',
-		ability: 'You cannot use items against me!',
-		reward: '3 ⚡'
+		ability: 'You cannot use potion items as long as this card is in play',
+		reward: '2 ⚡'
 	},
 	{
 		name: 'Dementor',
-		image: 'https://watsonyourmindharrypotter.wordpress.com/wp-content/uploads/2014/10/ucvd.jpg',
+		image:
+			'https://cards.scryfall.io/art_crop/front/7/d/7dd5b0a1-104d-4e0f-82de-65487fbf01ff.jpg?1557576137',
 		health: 3,
 		attack: '1',
-		ability: 'Before each attack, the dementor drain 1 ⚡',
-		reward: 'Set your 💀 to 0'
+		ability: 'Before each attack, lose 1 ⚡',
+		reward: 'Remove all 💀'
 	},
 	{
 		name: 'The Wanderers',
@@ -30,8 +31,18 @@ const chapter1 = [
 			'https://cards.scryfall.io/art_crop/front/7/c/7ca0e682-22c1-4cd9-9283-fb91ef29a752.jpg?1562924394',
 		health: 3,
 		attack: '3',
-		ability: 'You can discard an item to avoid combat with us (no reward)',
+		ability: 'Before I attack, you can discard a gear item to prevent it',
 		reward: 'Top card of item deck'
+	},
+	{
+		name: 'Faeries',
+		image:
+			'https://cards.scryfall.io/art_crop/front/4/e/4e76d04a-0038-4b5b-a026-3056ee940da9.jpg?1562862818',
+		health: 4,
+		attack: '*',
+		ability:
+			'Roll a die for each health the faeries have. Their attack is equal to the number of dice less than 5.',
+		reward: '2 ⚡'
 	}
 ];
 

@@ -30,10 +30,23 @@ Characters/Skills  - 04
 Cards per chapter  - 20
 Prologue/Epilogue  - 01
 
-Cards for locations and enemies - 19
+Cards for locations and enemies per chapter - 19
+
 
 
 Total Mini Deck - 32
 Wands           - 02
 
 Cards for items - 30
+
+---
+
+Chapter 1
+=========
+Cards per chapter  - 20
+
+Prologue/Epilogue  - 01
+Locations          - 10
+
+left for enemies   - 09
+
