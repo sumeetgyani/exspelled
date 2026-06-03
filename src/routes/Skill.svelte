@@ -44,7 +44,7 @@
 		<p class="mb-2 text-xs font-semibold tracking-wide text-sky-600 uppercase">{skill.name}</p>
 		<div class="flex flex-col gap-2 text-sm">{@html skill.attack}</div>
 	</div>
-	<select bind:value={skillIndex} class="border px-2 py-1 text-sm">
+	<select bind:value={skillIndex} class="border bg-white px-2 py-1 text-sm">
 		{#each skills as s, i}
 			<option value={i}>{s.name}</option>
 		{/each}

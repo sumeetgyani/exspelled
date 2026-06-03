@@ -52,7 +52,7 @@
 		<img class="my-2 aspect-square w-24" src={wand.image} alt="" />
 		{@html wand.ability}
 	</div>
-	<select bind:value={wandIndex} class="border px-2 py-1 text-sm">
+	<select bind:value={wandIndex} class="border bg-white px-2 py-1 text-sm">
 		{#each wands as w, i}
 			<option value={i}>{w.name}</option>
 		{/each}

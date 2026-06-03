@@ -95,7 +95,7 @@
 			</label>
 		</div>
 	</div>
-	<select bind:value={characterIndex} class="border px-2 py-1 text-sm">
+	<select bind:value={characterIndex} class="border bg-white px-2 py-1 text-sm">
 		{#each characters as c, i}
 			<option value={i}>{c.name}</option>
 		{/each}
