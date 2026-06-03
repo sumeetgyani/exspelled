@@ -1,15 +1,18 @@
 <script>
-	/** @param {number} n */
-	const clamp = (n) => Math.max(0, Math.min(6, n || 0));
+	/**
+	 * @param {number} n
+	 * @param {number} [max]
+	 */
+	const clamp = (n, max = 6) => Math.max(0, Math.min(max, n || 0));
 
 	const characters = [
 		{
 			name: 'Hugo',
 			image: 'https://i.scdn.co/image/ab67616100005174877d4c061d08c040974224be',
 			ability: 'The first item you purchase from the merchant costs 1 less',
-			health: 6,
+			health: 12,
 			energy: 3,
-			gold: 2,
+			gold: 3,
 			corruption: 0
 		},
 		{
@@ -17,7 +20,7 @@
 			image:
 				'https://cards.scryfall.io/art_crop/front/f/3/f395278e-6d74-4f35-af9d-21bad7b19763.jpg?1562952805',
 			ability: 'todo',
-			health: 6,
+			health: 12,
 			energy: 3,
 			gold: 3,
 			corruption: 0
@@ -50,9 +53,9 @@
 				<input
 					type="number"
 					min="0"
-					max="6"
+					max="12"
 					bind:value={health}
-					oninput={() => (health = clamp(health))}
+					oninput={() => (health = clamp(health, 12))}
 					class="w-14 border px-1"
 				/>
 				❤️

@@ -19,7 +19,7 @@ const items = [
 		name: 'Healing potion',
 		image:
 			'https://cards.scryfall.io/art_crop/front/d/5/d5edb608-c7d7-4fa9-b969-262c9789fc17.jpg?1627702404',
-		description: 'Discard to gain 2 ❤️',
+		description: 'Discard to gain 4 ❤️',
 		type: 'potion',
 		cost: 2
 	},
@@ -29,13 +29,13 @@ const items = [
 			'https://cards.scryfall.io/art_crop/front/e/5/e5892a23-efae-4731-9b8f-41c87960fe93.jpg?1562442193',
 		description: 'Discard to deal 2 💥',
 		type: 'potion',
-		cost: 2
+		cost: 3
 	},
 	{
-		name: 'Rat',
+		name: 'Snake',
 		image:
-			'https://cards.scryfall.io/art_crop/front/7/6/761f2f66-a43b-422e-94b7-3c068314b7ec.jpg?1600700050',
-		description: 'Discard to deal 1 💥 to an enemy and gain 1 ❤️',
+			'https://cards.scryfall.io/art_crop/front/0/4/0410420a-c093-4540-8867-28d0f2d86b56.jpg?1562131046',
+		description: 'After you are attacked by an enemy, deal 2 💥 to them',
 		type: 'pet',
 		cost: 2
 	},
@@ -52,7 +52,7 @@ const items = [
 		name: 'Phoenix',
 		image:
 			'https://cards.scryfall.io/art_crop/front/e/d/ed97bf6f-726c-40aa-bc1c-14fa801da96a.jpg?1682204070',
-		description: 'Spend X ⚡: gain X ❤️',
+		description: 'Spend 1 ⚡: gain 2 ❤️',
 		type: 'pet',
 		cost: 3
 	},
