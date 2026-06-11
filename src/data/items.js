@@ -78,7 +78,7 @@ const items = [
 			'https://cards.scryfall.io/art_crop/front/6/9/69cf2f25-dc3e-457d-9d50-22a966a20d5e.jpg?1561771500',
 		description: 'Your wand ability cost 1 less ⚡',
 		type: 'gear',
-		cost: 3
+		cost: 4
 	},
 	{
 		name: 'Trusty compass',

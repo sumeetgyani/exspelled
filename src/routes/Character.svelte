@@ -1,10 +1,4 @@
 <script>
-	/**
-	 * @param {number} n
-	 * @param {number} [max]
-	 */
-	const clamp = (n, max = 6) => Math.max(0, Math.min(max, n || 0));
-
 	const characters = [
 		{
 			name: 'Hugo',
@@ -29,18 +23,6 @@
 
 	let characterIndex = $state(0);
 	let character = $derived(characters[characterIndex]);
-
-	let health = $state(characters[0].health);
-	let energy = $state(characters[0].energy);
-	let gold = $state(characters[0].gold);
-	let corruption = $state(characters[0].corruption);
-
-	$effect(() => {
-		health = character.health;
-		energy = character.energy;
-		gold = character.gold;
-		corruption = character.corruption;
-	});
 </script>
 
 <div class="flex flex-col items-center gap-2">
@@ -48,51 +30,23 @@
 		<p class="text-base font-bold">{character.name}</p>
 		<img class="my-2 aspect-square w-24 object-cover" src={character.image} alt="" />
 		<p class="mb-4">{character.ability}</p>
-		<div class="flex flex-col gap-1 text-sm">
-			<label class="flex items-center gap-2">
-				<input
-					type="number"
-					min="0"
-					max="12"
-					bind:value={health}
-					oninput={() => (health = clamp(health, 12))}
-					class="w-14 border px-1"
-				/>
-				❤️
-			</label>
-			<label class="flex items-center gap-2">
-				<input
-					type="number"
-					min="0"
-					max="6"
-					bind:value={energy}
-					oninput={() => (energy = clamp(energy))}
-					class="w-14 border px-1"
-				/>
-				⚡
-			</label>
-			<label class="flex items-center gap-2">
-				<input
-					type="number"
-					min="0"
-					max="6"
-					bind:value={gold}
-					oninput={() => (gold = clamp(gold))}
-					class="w-14 border px-1"
-				/>
-				💰
-			</label>
-			<label class="flex items-center gap-2">
-				<input
-					type="number"
-					min="0"
-					max="6"
-					bind:value={corruption}
-					oninput={() => (corruption = clamp(corruption))}
-					class="w-14 border px-1"
-				/>
-				💀
-			</label>
+		<div class="flex gap-4 text-lg">
+			<div class="flex flex-col items-center">
+				<span>❤️</span>
+				<span>{character.health}</span>
+			</div>
+			<div class="flex flex-col items-center">
+				<span>⚡</span>
+				<span>{character.energy}</span>
+			</div>
+			<div class="flex flex-col items-center">
+				<span>💰</span>
+				<span>{character.gold}</span>
+			</div>
+			<div class="flex flex-col items-center">
+				<span>💀</span>
+				<span>{character.corruption}</span>
+			</div>
 		</div>
 	</div>
 	<select bind:value={characterIndex} class="border bg-white px-2 py-1 text-sm">

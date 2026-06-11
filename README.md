@@ -1,28 +1,33 @@
 # Small box variant
-1x  Small Pro Box               - 9.09
-18x Poker Deck                  - 0.17
-18x Poker Deck                  - 0.17
-18x Poker Deck                  - 0.17
-32x Mini Deck                   - 0.12
-1x  D6, 16mm, Red               - 0.48
-1x  D6, 16mm, Red               - 0.48
-1x  D6, 16mm, Blue              - 0.48
-1x  D6, 16mm, Yellow            - 0.40
-1x  D6, 16mm, Black             - 0.39
-1x D6, 12mm, Transparent Orange - 0.31
-1x D6, 12mm, Transparent Orange - 0.31
-1x D6, 12mm, Transparent Orange - 0.31
-1x D6, 12mm, Transparent Orange - 0.31
-1x D6, 12mm, Transparent Orange - 0.31
-1x D6, 16mm, Red                - 0.48
-1x Ice Cube, 12mm, Opaque, Silver - 0.19
+1x  Small Pro Box                    - 9.09
+18x Poker Deck                       - 0.17
+18x Poker Deck                       - 0.17
+18x Poker Deck                       - 0.17
+32x Mini Deck                        - 0.12
+6x  Jumbo Deck                       - 2.70
+1x Ice Cube, 10mm, Transparent, Red  - 0.17
+1x Ice Cube, 10mm, Transparent, Blue - 0.17
+1x Ice Cube, 10mm, Opaque, Gold      - 0.17
+1x Ice Cube, 10mm, Opaque, Black     - 0.17
+1x Ice Cube, 10mm, Transparent, Red  - 0.17
+1x D6, 12mm, Transparent Orange      - 0.31
+1x D6, 12mm, Transparent Orange      - 0.31
+1x D6, 12mm, Transparent Orange      - 0.31
+1x D6, 12mm, Transparent Orange      - 0.31
+1x D6, 12mm, Transparent Orange      - 0.31
 
 ---
-Total Cost                      $14.17
+Total Cost                           $14.92
 
 # Card size
 381px
 272px
+
+# Jumbo Card size
+595px
+381px
+
+1mm = 4.25px
 
 # Card composition
 Total              - 64

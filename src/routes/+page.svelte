@@ -1,6 +1,7 @@
 <script>
 	import Card from './Card.svelte';
 	import Character from './Character.svelte';
+	import JumboCard from './JumboCard.svelte';
 	import Wand from './Wand.svelte';
 	import Skill from './Skill.svelte';
 	import OwnedItems from './OwnedItems.svelte';
@@ -152,6 +153,7 @@
 					{/each}
 				</div>
 			{/if}
+			<JumboCard />
 			<Character />
 			<Skill />
 			<Wand />
