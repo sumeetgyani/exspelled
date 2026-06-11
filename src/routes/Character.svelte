@@ -30,23 +30,11 @@
 		<p class="text-base font-bold">{character.name}</p>
 		<img class="my-2 aspect-square w-24 object-cover" src={character.image} alt="" />
 		<p class="mb-4">{character.ability}</p>
-		<div class="flex gap-4 text-lg">
-			<div class="flex flex-col items-center">
-				<span>❤️</span>
-				<span>{character.health}</span>
-			</div>
-			<div class="flex flex-col items-center">
-				<span>⚡</span>
-				<span>{character.energy}</span>
-			</div>
-			<div class="flex flex-col items-center">
-				<span>💰</span>
-				<span>{character.gold}</span>
-			</div>
-			<div class="flex flex-col items-center">
-				<span>💀</span>
-				<span>{character.corruption}</span>
-			</div>
+		<div class="flex flex-col gap-1 text-sm">
+			<p><span class="font-medium">Health:</span> {character.health}</p>
+			<p><span class="font-medium">Energy:</span> {character.energy}</p>
+			<p><span class="font-medium">Gold:</span> {character.gold}</p>
+			<p><span class="font-medium">Corruption:</span> {character.corruption}</p>
 		</div>
 	</div>
 	<select bind:value={characterIndex} class="border bg-white px-2 py-1 text-sm">
