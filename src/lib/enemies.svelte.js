@@ -27,6 +27,14 @@ export function returnEnemy(index) {
 	enemies.deck = shuffle([...enemies.deck, enemy]);
 }
 
+export function revealAllEnemies() {
+	enemies.revealed = [
+		...enemies.revealed,
+		...enemies.deck.map((enemy) => ({ ...enemy, currentHealth: enemy.health }))
+	];
+	enemies.deck = [];
+}
+
 /** @param {number} [chapterIndex] */
 export function resetEnemies(chapterIndex = currentChapter) {
 	currentChapter = chapterIndex;

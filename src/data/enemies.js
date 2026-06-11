@@ -62,9 +62,9 @@ const chapter2 = [
 		name: 'Basilisk',
 		image:
 			'https://cards.scryfall.io/art_crop/front/d/4/d4c36e32-59e8-4e3d-903e-a264211f2a82.jpg?1562447847',
-		health: 6,
-		attack: '2',
-		ability: 'Take a corruption before each of my attacks.',
+		health: 4,
+		attack: '2 + 💀',
+		ability: 'Take a 💀 after each of my attacks.',
 		reward: 'Gain 4 ❤️',
 		location: 'south'
 	},
@@ -75,7 +75,7 @@ const chapter2 = [
 		health: 8,
 		attack: '1',
 		ability: 'You can only defeat me with exact damage',
-		reward: 'Remove all corruption',
+		reward: 'Remove all 💀',
 		location: 'west'
 	},
 	{

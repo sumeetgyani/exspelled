@@ -8,9 +8,10 @@
 	import ItemDeck from './ItemDeck.svelte';
 	import Enemies from './Enemies.svelte';
 	import EnemiesDeck from './EnemiesDeck.svelte';
+	import CompassCard from './CompassCard.svelte';
 	import { shuffle } from '$lib/shuffle.js';
 	import { resetItems } from '$lib/items.svelte.js';
-	import { resetEnemies } from '$lib/enemies.svelte.js';
+	import { resetEnemies, revealAllEnemies } from '$lib/enemies.svelte.js';
 	import { dice, rerollDie } from '$lib/dice.svelte.js';
 	import locationsByChapter from '../data/locations';
 
@@ -37,6 +38,7 @@
 		revealed = [];
 		resetItems();
 		resetEnemies(chapterIndex);
+		if (chapterIndex === 1) revealAllEnemies();
 	}
 
 	/** @param {number} newChapter */
@@ -45,24 +47,16 @@
 		deck = shuffle(locationsByChapter[newChapter]);
 		revealed = [];
 		resetEnemies(newChapter);
+		if (newChapter === 1) revealAllEnemies();
 	}
 </script>
 
-<div class="flex min-h-screen w-full flex-col items-center justify-center gap-8 bg-stone-100">
-	<div class="flex w-[1369px] flex-col items-center gap-8">
-	<div class="flex items-start justify-center gap-12" style="perspective: 1500px;">
-		<ItemDeck />
+<div class="flex min-h-screen w-full flex-col items-center justify-center gap-8 bg-stone-100 py-8">
+	<div class="flex w-[1478px] flex-col items-start gap-8">
+	<div class="flex items-start gap-12" style="perspective: 1500px;">
+		<JumboCard />
 		<div class="flex flex-col items-center gap-2">
 			<div class="card-horizontal relative">
-				<select
-					value={chapterIndex}
-					onchange={(e) => changeChapter(Number(e.currentTarget.value))}
-					class="absolute -top-8 left-1/2 -translate-x-1/2 border bg-white px-2 py-1 text-sm"
-				>
-					<option value={0}>Chapter 1</option>
-					<option value={1}>Chapter 2</option>
-					<option value={2}>Chapter 3</option>
-				</select>
 				{#if deck.length > 0}
 					{#each Array(Math.min(deck.length - 1, 3)) as _, i (i)}
 						<div
@@ -95,11 +89,9 @@
 					</button>
 				{/if}
 			</div>
-			<p class="text-sm text-slate-700">Deck: {deck.length}</p>
-		</div>
+			<p class="mt-1 text-sm text-slate-700">Deck: {deck.length}</p>
 
-		<div class="flex flex-col items-center gap-2">
-			<div class="card-horizontal relative">
+			<div class="card-horizontal relative mt-3">
 				{#if revealed.length > 0}
 					{#each Array(Math.min(revealed.length - 1, 3)) as _, i (i)}
 						<div
@@ -135,7 +127,23 @@
 			</div>
 			<p class="text-sm text-slate-700">Revealed: {revealed.length}</p>
 		</div>
-		<EnemiesDeck />
+		<div class="flex flex-col items-center gap-2">
+			<select
+				value={chapterIndex}
+				onchange={(e) => changeChapter(Number(e.currentTarget.value))}
+				class="w-full border bg-white px-2 py-1 text-sm"
+			>
+				<option value={0}>Chapter 1</option>
+				<option value={1}>Chapter 2</option>
+				<option value={2}>Chapter 3</option>
+			</select>
+			<ItemDeck />
+		</div>
+		{#if chapterIndex === 1}
+			<CompassCard />
+		{:else}
+			<EnemiesDeck />
+		{/if}
 	</div>
 
 	<div class="w-full overflow-x-auto">
@@ -153,14 +161,22 @@
 					{/each}
 				</div>
 			{/if}
-			<JumboCard />
 			<Character />
 			<Skill />
 			<Wand />
 			<OwnedItems />
-			<Enemies />
+			{#if chapterIndex !== 1}
+				<Enemies />
+			{/if}
 		</div>
 	</div>
+	{#if chapterIndex === 1}
+		<div class="w-full overflow-x-auto">
+			<div class="flex items-start gap-4">
+				<Enemies />
+			</div>
+		</div>
+	{/if}
 	</div>
 </div>
 
