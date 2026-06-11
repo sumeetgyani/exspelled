@@ -15,10 +15,14 @@
 	import { dice, rerollDie } from '$lib/dice.svelte.js';
 	import locationsByChapter from '../data/locations';
 
-	let chapterIndex = $state(0);
+	let chapterIndex = $state(1);
 	let deck = $state(shuffle(locationsByChapter[chapterIndex]));
 	/** @type {(typeof locationsByChapter)[number]} */
 	let revealed = $state([]);
+
+	// default to chapter 2 for testing
+	resetEnemies(chapterIndex);
+	if (chapterIndex === 1) revealAllEnemies();
 
 	function drawCard() {
 		if (deck.length === 0) return;
