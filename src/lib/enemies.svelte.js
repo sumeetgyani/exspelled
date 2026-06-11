@@ -4,6 +4,13 @@ import enemiesByChapter from '../data/enemies.js';
 /** @typedef {(typeof enemiesByChapter)[number][number]} Enemy */
 /** @typedef {Enemy & {currentHealth: number}} RevealedEnemy */
 
+const LOCATION_ORDER = ['north', 'east', 'south', 'west'];
+
+/** @param {Enemy} enemy */
+function locationRank(enemy) {
+	return LOCATION_ORDER.indexOf(/** @type {{ location?: string }} */ (enemy).location ?? '');
+}
+
 let currentChapter = 0;
 
 export const enemies = $state({
@@ -38,6 +45,10 @@ export function revealAllEnemies() {
 /** @param {number} [chapterIndex] */
 export function resetEnemies(chapterIndex = currentChapter) {
 	currentChapter = chapterIndex;
-	enemies.deck = shuffle(enemiesByChapter[chapterIndex]);
+	// chapter 2 is always ordered N, E, S, W from left to right; other chapters shuffle
+	enemies.deck =
+		chapterIndex === 1
+			? [...enemiesByChapter[chapterIndex]].sort((a, b) => locationRank(a) - locationRank(b))
+			: shuffle(enemiesByChapter[chapterIndex]);
 	enemies.revealed = [];
 }

@@ -54,8 +54,8 @@ const chapter2 = [
 			'https://cards.scryfall.io/art_crop/front/0/7/071e8f20-18b3-4bf5-a23a-adb42bf5819b.jpg?1592485689',
 		health: 4,
 		attack: '1',
-		ability: 'This monster gains 1 attack if you have less than 3 energy',
-		reward: '2 ⚡',
+		ability: 'This monster gains 3 attack if you have less than 3 ⚡',
+		reward: 'Face any direction of your choice',
 		location: 'north'
 	},
 	{
@@ -69,28 +69,38 @@ const chapter2 = [
 		location: 'south'
 	},
 	{
+		name: 'Poltergeist',
+		image:
+			'https://cards.scryfall.io/art_crop/front/3/4/347760a1-03f5-4cc9-87ad-e08986b1ea21.jpg?1562301299',
+		health: 4,
+		attack: '1',
+		ability: 'After each attack, face any direction of your choice',
+		reward: 'Remove all 💀',
+		location: 'west'
+	},
+	{
+		name: 'Door defender',
+		image:
+			'https://cards.scryfall.io/art_crop/front/c/c/cc0be4ff-c346-4c22-8357-9a2383a53469.jpg?1562419631',
+		health: 6,
+		attack: '1',
+		ability: 'Each time you successfully attack me, I deal 1 to you',
+		reward: 'Gain the top card of the item deck',
+		location: 'east'
+	}
+];
+
+/** @type {typeof chapter1} */
+const chapter3 = [
+	{
 		name: 'Ghost',
 		image:
 			'https://cards.scryfall.io/art_crop/front/3/4/347760a1-03f5-4cc9-87ad-e08986b1ea21.jpg?1562301299',
 		health: 8,
 		attack: '1',
 		ability: 'You can only defeat me with exact damage',
-		reward: 'Remove all 💀',
-		location: 'west'
-	},
-	{
-		name: 'Teacher',
-		image:
-			'https://cards.scryfall.io/art_crop/front/b/8/b8d8e608-6de4-4b90-aeb7-d060d1f44844.jpg?1726284891',
-		health: 0,
-		attack: '1',
-		ability: 'My health is your health plus 1',
-		reward: 'Flip item deck until a spell and gain it',
-		location: 'east'
+		reward: 'Remove all 💀'
 	}
 ];
-
-/** @type {typeof chapter1} */
-const chapter3 = [];
 
 export default [chapter1, chapter2, chapter3];

@@ -13,7 +13,11 @@
 	import { resetItems } from '$lib/items.svelte.js';
 	import { resetEnemies, revealAllEnemies } from '$lib/enemies.svelte.js';
 	import { dice, rerollDie } from '$lib/dice.svelte.js';
-	import locationsByChapter from '../data/locations';
+	import chapter1Locations from '../data/chapter1Locations.js';
+	import chapter2Locations from '../data/chapter2Locations.js';
+	import chapter3Locations from '../data/chapter3Locations.js';
+
+	const locationsByChapter = [chapter1Locations, chapter2Locations, chapter3Locations];
 
 	let chapterIndex = $state(1);
 	let deck = $state(shuffle(locationsByChapter[chapterIndex]));
