@@ -10,8 +10,8 @@
 </script>
 
 <div
-	class="card-vertical relative border border-slate-800 bg-cover bg-center"
-	style="background-image: url('https://render.fineartamerica.com/images/rendered/default/print/6.5/8/break/images/artworkimages/medium/1/compass-rose-judy-merrell.jpg');"
+	class="relative card-vertical border border-slate-800 bg-cover bg-center"
+	style="background-image: url('https://i.imgur.com/Z9Mg0xa.jpeg');"
 >
 	{#each directions as d (d.key)}
 		<button
