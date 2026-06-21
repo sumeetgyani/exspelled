@@ -16,10 +16,10 @@ const items = [
 		cost: 2
 	},
 	{
-		name: 'Healing potion',
+		name: 'Health potion',
 		image:
 			'https://cards.scryfall.io/art_crop/front/d/5/d5edb608-c7d7-4fa9-b969-262c9789fc17.jpg?1627702404',
-		description: 'Discard to gain 4 ❤️',
+		description: 'Discard to gain 3 ❤️',
 		type: 'potion',
 		cost: 2
 	},
