@@ -1,6 +1,6 @@
 const chapter1Locations = [
 	{
-		side1: 'You may pay 1 💰 to delay this card, otherwise continue.',
+		side1: 'You may pay 1 💰 to delay this card, otherwise continue to next card.',
 		side2: 'Choose 1: gain 4 ❤️ or gain 2 ⚡ or remove all 💀',
 		type: 'wishing well',
 		name: 'wishing well',
