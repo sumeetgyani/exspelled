@@ -73,22 +73,6 @@ const items = [
 		cost: 2
 	},
 	{
-		name: 'Pheonix Feather',
-		image:
-			'https://cards.scryfall.io/art_crop/front/6/9/69cf2f25-dc3e-457d-9d50-22a966a20d5e.jpg?1561771500',
-		description: 'Your wand ability cost 1 less ⚡',
-		type: 'gear',
-		cost: 4
-	},
-	{
-		name: 'Trusty compass',
-		image:
-			'https://cards.scryfall.io/art_crop/front/e/8/e80bfd76-52f9-4dea-9056-8570c9b290a4.jpg?1562824094',
-		description: 'Discard when rolling dice for a location ability to set the die to any side.',
-		type: 'gear',
-		cost: 1
-	},
-	{
 		name: 'Philosopher Stone',
 		image:
 			'https://cards.scryfall.io/art_crop/front/7/9/7963ff52-1897-4f62-a91d-b0eaf155fce9.jpg?1562801887',
