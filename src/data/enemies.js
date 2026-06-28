@@ -31,7 +31,7 @@ const chapter1 = [
 			'https://cards.scryfall.io/art_crop/front/7/c/7ca0e682-22c1-4cd9-9283-fb91ef29a752.jpg?1562924394',
 		health: 6,
 		attack: '4',
-		ability: 'Before I attack, you can discard a gear item to prevent it',
+		ability: 'Before I attack, you can discard an item to prevent it',
 		reward: 'Top card of item deck'
 	},
 	{

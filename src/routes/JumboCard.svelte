@@ -1,4 +1,7 @@
 <script>
+	/** @type {{ chapterCardView?: 'intro' | 'conclusion' | null, chapterCards?: { intro: string, conclusion: string } }} */
+	let { chapterCardView = null, chapterCards } = $props();
+
 	const stats = [
 		{ emoji: '❤️', name: 'Health', count: 12, start: 12, color: 'bg-red-600' },
 		{ emoji: '⚡', name: 'Energy', count: 6, start: 3, color: 'bg-blue-600' },
@@ -26,11 +29,19 @@
 	}
 </script>
 
-<div
-	class="flex shrink-0 flex-col justify-between gap-3 rounded-md border border-slate-800 bg-white p-6"
-	style="width: 381px; height: 595px;"
->
-	<section class="flex flex-col gap-4">
+{#if chapterCardView}
+	<div
+		class="flex shrink-0 items-center justify-center rounded-md border border-slate-800 bg-white p-6 text-center"
+		style="width: 381px; height: 595px;"
+	>
+		{chapterCardView === 'intro' ? chapterCards?.intro : chapterCards?.conclusion}
+	</div>
+{:else}
+	<div
+		class="flex shrink-0 flex-col justify-between gap-3 rounded-md border border-slate-800 bg-white p-6"
+		style="width: 381px; height: 595px;"
+	>
+		<section class="flex flex-col gap-4">
 		{#each stats as stat, statIndex (stat.emoji)}
 			<div class="flex flex-col gap-2">
 				<span class="flex items-center gap-1 text-xs"
@@ -75,4 +86,5 @@
 			</div>
 		</div>
 	</section>
-</div>
+	</div>
+{/if}

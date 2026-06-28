@@ -1,10 +1,4 @@
 <script>
-	import Rules from '../Rules.svelte';
-	import { rollDice } from '$lib/dice.svelte.js';
-
-	/** @type {HTMLDialogElement} */
-	let dialog;
-
 	const wands = [
 		{
 			name: 'Ol Reliable',
@@ -36,17 +30,6 @@
 </script>
 
 <div class="flex flex-col items-center gap-2">
-	<button
-		onclick={rollDice}
-		class="w-full cursor-pointer rounded bg-emerald-600 px-6 py-1.5 text-sm text-white"
-		>Roll dice</button
-	>
-	<button
-		onclick={() => dialog.showModal()}
-		class="w-full cursor-pointer rounded bg-sky-600 px-6 py-1.5 text-sm text-white"
-		>View Rules</button
-	>
-
 	<div class="card-item border bg-white p-4 text-sm">
 		<p class="text-base font-bold">{wand.name}</p>
 		<img class="my-2 aspect-square w-24" src={wand.image} alt="" />
@@ -58,14 +41,3 @@
 		{/each}
 	</select>
 </div>
-
-<dialog
-	bind:this={dialog}
-	onclick={(e) => {
-		if (e.target === dialog) dialog.close();
-	}}
-	class="fixed inset-0 m-auto rounded-lg p-6 backdrop:bg-black/50"
->
-	<Rules />
-	<button onclick={() => dialog.close()} class="mt-4 border px-2 py-1 text-sm">Close modal</button>
-</dialog>

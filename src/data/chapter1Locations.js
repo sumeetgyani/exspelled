@@ -15,31 +15,44 @@ const chapter1Locations = [
 	},
 	{
 		side1: 'Fight a random enemy, they attack first ',
-		side2: 'Fight a random enemy, they start with +4 ❤️',
+		side2: 'Fight a random enemy, you attack first. They start with +2 ❤️',
 		type: 'enemy',
 		name: 'enemy',
 		icon: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="currentColor" d="m6.2 2.44l11.9 11.9l2.12-2.12l1.41 1.41l-2.47 2.47l3.18 3.18c.39.39.39 1.02 0 1.41l-.71.71a.996.996 0 0 1-1.41 0L17 18.23l-2.44 2.47l-1.41-1.41l2.12-2.12l-11.9-11.9V2.44zM15.89 10l4.74-4.74V2.44H17.8l-4.74 4.74zm-4.95 5l-2.83-2.87l-2.21 2.21l-2.12-2.12l-1.41 1.41l2.47 2.47l-3.18 3.19a.996.996 0 0 0 0 1.41l.71.71c.39.39 1.02.39 1.41 0L7 18.23l2.44 2.47l1.41-1.41l-2.12-2.12z"/></svg>`
 	},
 	{
 		side1: 'Fight a random enemy, they attack first ',
-		side2: 'Fight a random enemy, they start with +4 ❤️',
+		side2: 'Fight a random enemy, you attack first. They start with +2 ❤️',
 		type: 'enemy',
 		name: 'enemy',
 		icon: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="currentColor" d="m6.2 2.44l11.9 11.9l2.12-2.12l1.41 1.41l-2.47 2.47l3.18 3.18c.39.39.39 1.02 0 1.41l-.71.71a.996.996 0 0 1-1.41 0L17 18.23l-2.44 2.47l-1.41-1.41l2.12-2.12l-11.9-11.9V2.44zM15.89 10l4.74-4.74V2.44H17.8l-4.74 4.74zm-4.95 5l-2.83-2.87l-2.21 2.21l-2.12-2.12l-1.41 1.41l2.47 2.47l-3.18 3.19a.996.996 0 0 0 0 1.41l.71.71c.39.39 1.02.39 1.41 0L7 18.23l2.44 2.47l1.41-1.41l-2.12-2.12z"/></svg>`
 	},
 	{
-		side1: 'Roll d6. 1: Gain an item. 2-6: Fight a random enemy',
-		side2: 'Roll d6. 1-5: Fight a random enemy, they start with +4 ❤️. 6: Gain an item',
+		side1: 'Roll d6. 1: Gain an item. 2-6: Fight a random enemy, you attack first.',
 		type: 'lower forest',
 		name: 'forest',
 		icon: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="currentColor" d="M19 12L12 2L5 12h1.86L3 18h7v4h4v-4h7l-3.86-6z"/></svg>`
 	},
 	{
-		side1: 'Roll d6. 1-5: Fight a random enemy. 6: Gain an item. ',
-		side2: 'Roll d6. 1: Gain an item. 2-6: Fight a random enemy, they start with +4 ❤️.',
+		side1: 'Roll d6. 1-5: Fight a random enemy, you attack first. 6: Gain an item. ',
 		type: 'upper forest',
 		name: 'forest',
 		icon: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="currentColor" d="M19 12L12 2L5 12h1.86L3 18h7v4h4v-4h7l-3.86-6z"/></svg>`
+	},
+	{
+		side1:
+			'Fight a random enemy, you attack first. Before revealing, you may gain up to 3💀 to reduce the enemys starting health by that much',
+		type: 'mystery',
+		name: 'the mirror',
+		icon: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="currentColor" d="M19 12L12 2L5 12h1.86L3 18h7v4h4v-4h7l-3.86-6z"/></svg>`
+	},
+	{
+		side1:
+			'You may give the beggar 2💰 or an item. If you do gain The Ring. Otherwise, delay this card.',
+		side2: 'Roll a d6. On 1-3: lose 2❤️, on 4-6: lose an item of your choice.',
+		type: 'friend or foe',
+		name: 'the beggar',
+		icon: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="currentColor" d="m6.2 2.44l11.9 11.9l2.12-2.12l1.41 1.41l-2.47 2.47l3.18 3.18c.39.39.39 1.02 0 1.41l-.71.71a.996.996 0 0 1-1.41 0L17 18.23l-2.44 2.47l-1.41-1.41l2.12-2.12l-11.9-11.9V2.44zM15.89 10l4.74-4.74V2.44H17.8l-4.74 4.74zm-4.95 5l-2.83-2.87l-2.21 2.21l-2.12-2.12l-1.41 1.41l2.47 2.47l-3.18 3.19a.996.996 0 0 0 0 1.41l.71.71c.39.39 1.02.39 1.41 0L7 18.23l2.44 2.47l1.41-1.41l-2.12-2.12z"/></svg>`
 	},
 	{
 		side1: 'Choose 1: pay 1 ⚡ or delay this card',
