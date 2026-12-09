@@ -20,12 +20,8 @@
 				<ItemCardBack />
 			</button>
 		{:else}
-			<div
-				class="flex card-item h-full w-full items-center justify-center border-2 border-dashed border-ink-soft/50 font-flavor text-ink-soft/70 italic"
-			>
-				Empty
-			</div>
+			<div class="flex card-item h-full w-full items-center justify-center table-slot">Empty</div>
 		{/if}
 	</div>
-	<p class="font-body text-sm text-ink-soft">Items: {items.deck.length}</p>
+	<p class="table-label">Items: {items.deck.length}</p>
 </div>

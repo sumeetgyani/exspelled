@@ -115,14 +115,14 @@
 					{:else}
 						<button
 							onclick={resetGame}
-							class="flex h-full w-full cursor-pointer flex-col items-center justify-center gap-2 rounded-md border-2 border-dashed border-slate-400 text-slate-500"
+							class="flex h-full w-full cursor-pointer flex-col items-center justify-center gap-2 rounded-xl table-slot"
 						>
 							<span>Empty</span>
 							<span class="text-sm">Click to reset game</span>
 						</button>
 					{/if}
 				</div>
-				<p class="mt-1 text-sm text-slate-700">Deck: {deck.length}</p>
+				<p class="mt-1 table-label">Deck: {deck.length}</p>
 
 				<div class="relative mt-3 card-horizontal">
 					{#if revealed.length > 0}
@@ -159,14 +159,12 @@
 							</div>
 						{/key}
 					{:else}
-						<div
-							class="flex h-full w-full items-center justify-center rounded-md border-2 border-dashed border-slate-400 text-slate-500"
-						>
+						<div class="flex h-full w-full items-center justify-center rounded-xl table-slot">
 							Empty
 						</div>
 					{/if}
 				</div>
-				<p class="text-sm text-slate-700">Revealed: {revealed.length}</p>
+				<p class="table-label">Revealed: {revealed.length}</p>
 			</div>
 			<div class="flex flex-col items-center gap-2">
 				<ItemDeck />
@@ -181,31 +179,18 @@
 				</select>
 				<button
 					onclick={() => (chapterCardView = chapterCardView === 'intro' ? null : 'intro')}
-					class="w-full cursor-pointer rounded px-6 py-1.5 text-sm text-white {chapterCardView ===
-					'intro'
-						? 'bg-amber-700'
-						: 'bg-amber-600'}">{chapterCardView === 'intro' ? 'Hide intro' : 'Show intro'}</button
+					class="table-button {chapterCardView === 'intro' ? 'table-button-on' : ''}"
+					>{chapterCardView === 'intro' ? 'Hide intro' : 'Show intro'}</button
 				>
 				<button
 					onclick={() => (chapterCardView = chapterCardView === 'conclusion' ? null : 'conclusion')}
-					class="w-full cursor-pointer rounded px-6 py-1.5 text-sm text-white {chapterCardView ===
-					'conclusion'
-						? 'bg-amber-700'
-						: 'bg-amber-600'}"
+					class="table-button {chapterCardView === 'conclusion' ? 'table-button-on' : ''}"
 					>{chapterCardView === 'conclusion' ? 'Hide conclusion' : 'Show conclusion'}</button
 				>
 
-				<button
-					onclick={() => rulesDialog.showModal()}
-					class="w-full cursor-pointer rounded bg-sky-600 px-6 py-1.5 text-sm text-white"
-					>View Rules</button
-				>
+				<button onclick={() => rulesDialog.showModal()} class="table-button">View Rules</button>
 
-				<button
-					onclick={rollDice}
-					class="w-full cursor-pointer rounded bg-emerald-600 px-6 py-1.5 text-sm text-white"
-					>Roll dice</button
-				>
+				<button onclick={rollDice} class="table-button table-button-primary">Roll dice</button>
 			</div>
 			{#if chapterIndex === 1}
 				<CompassCard />
@@ -221,7 +206,7 @@
 						{#each dice.results as result, i (i)}
 							<button
 								onclick={() => rerollDie(i)}
-								class="flex h-12 w-12 cursor-pointer items-center justify-center rounded-md border-2 border-slate-800 bg-white text-2xl font-bold shadow hover:bg-slate-100"
+								class="flex h-12 w-12 cursor-pointer items-center justify-center rounded-lg border border-ink bg-[#f4ead0] font-body text-2xl font-bold text-ink shadow-[inset_0_-3px_0_rgb(42_26_14/0.18),inset_0_2px_0_rgb(255_255_255/0.6),0_2px_4px_rgb(0_0_0/0.5)] hover:bg-[#fff6dc]"
 								aria-label="Reroll die {i + 1}"
 							>
 								{result}
