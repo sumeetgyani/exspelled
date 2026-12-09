@@ -30,6 +30,17 @@
 	function setEnemyHealth(value) {
 		enemyHealth = enemyHealth === value ? value - 1 : value;
 	}
+
+	// The tracker is a utility board, not a story piece, so it's a quiet
+	// silver-grey rather than the gold parchment the cards use.
+	const silver = [
+		'--color-parchment: #d9dce1',
+		'--color-parchment-light: #f0f2f5',
+		'--color-ink: #23262c',
+		'--color-ink-soft: #4a4f58',
+		'--paper-shade: 120 126 138',
+		'--paper-stain: 150 156 168'
+	].join('; ');
 </script>
 
 {#snippet track(
@@ -57,7 +68,7 @@
 
 <div
 	class="relative shrink-0 overflow-hidden rounded-xl parchment"
-	style="width: 381px; height: 595px; --tx: 140px; --ty: 60px;"
+	style="width: 381px; height: 595px; --tx: 140px; --ty: 60px; {silver}"
 >
 	<!-- hand-ruled double frame -->
 	<div class="pointer-events-none absolute inset-[6px] rounded-[9px] border border-ink/70"></div>

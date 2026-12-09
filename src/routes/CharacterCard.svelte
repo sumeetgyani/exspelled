@@ -1,5 +1,6 @@
 <script>
 	import RulesText from './RulesText.svelte';
+	import { themeVars } from '$lib/cardTheme.js';
 	import unknown from '$lib/assets/characters/unknown.svg';
 
 	/** @type {{ character: import('../data/characters.js').Character }} */
@@ -12,23 +13,6 @@
 		{ emoji: '💀', name: 'Corruption', value: character.corruption }
 	]);
 
-	// A character's theme swaps the paper and ink colours for the whole card.
-	const themeVars = $derived.by(() => {
-		const t = character.theme;
-		if (!t) return '';
-		return [
-			`--color-parchment: ${t.paper}`,
-			`--color-parchment-light: ${t.paperLight}`,
-			`--color-ink: ${t.ink}`,
-			`--color-ink-soft: ${t.inkSoft}`,
-			`--glyph-energy: ${t.accent}`,
-			'--paper-shade: 16 44 84',
-			'--paper-stain: 24 60 110',
-			`--portrait-wash: ${t.paperLight}`,
-			`--portrait-edge: ${t.accent}`
-		].join('; ');
-	});
-
 	// Shift the paper stains per card so each one looks individually aged.
 	const offset = $derived.by(() => {
 		let h = 0;
@@ -39,7 +23,7 @@
 
 <div
 	class="relative card-vertical overflow-hidden parchment"
-	style="--tx: {offset.x}px; --ty: {offset.y}px; {themeVars}"
+	style="--tx: {offset.x}px; --ty: {offset.y}px; {themeVars(character.theme)}"
 >
 	<!-- hand-ruled double frame -->
 	<div class="pointer-events-none absolute inset-[6px] rounded-[9px] border border-ink/70"></div>
@@ -99,11 +83,11 @@
 		overflow: hidden;
 		border: 1.5px solid var(--color-ink);
 		border-radius: 46px 46px 6px 6px;
-		background: radial-gradient(ellipse at 50% 35%, #fbf3d6, var(--portrait-wash, #ecd08a) 85%);
+		background: radial-gradient(ellipse at 50% 35%, #fbf3d6, var(--art-wash, #ecd08a) 85%);
 		box-shadow:
 			inset 0 0 0 3px rgb(246 227 173 / 0.9),
 			inset 0 0 0 4px rgb(42 26 14 / 0.45),
-			inset 0 0 14px color-mix(in srgb, var(--portrait-edge, #6e3e08) 45%, transparent),
+			inset 0 0 14px color-mix(in srgb, var(--art-edge, #6e3e08) 45%, transparent),
 			0 1px 0 rgb(255 240 190 / 0.5);
 	}
 	.stat {

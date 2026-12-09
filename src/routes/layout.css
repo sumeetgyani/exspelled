@@ -89,3 +89,15 @@
     0 1px 2px rgb(42 26 14 / 0.5),
     0 6px 14px -6px rgb(42 26 14 / 0.55);
 }
+
+/* Dropdowns are controls, not game pieces: same quiet silver as the tracker. */
+@utility select-silver {
+  border: 1px solid rgb(35 38 44 / 0.6);
+  border-radius: var(--radius-md);
+  background-color: #dde0e5;
+  padding: 0.25rem 0.5rem;
+  font-family: var(--font-body);
+  font-size: var(--text-sm);
+  font-weight: 500;
+  color: #23262c;
+}

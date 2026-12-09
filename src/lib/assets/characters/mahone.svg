@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 160">
+<defs>
+<filter id="w" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.05" numOctaves="2" seed="19"/><feDisplacementMap in="SourceGraphic" scale="1.8"/></filter>
+<pattern id="h" width="3" height="3" patternUnits="userSpaceOnUse" patternTransform="rotate(-52)"><path d="M0 1.5L3 1.5" stroke="#6a6078" stroke-width=".6"/></pattern>
+<radialGradient id="eye"><stop offset="0" stop-color="#c58bff" stop-opacity=".9"/><stop offset="1" stop-color="#c58bff" stop-opacity="0"/></radialGradient>
+<radialGradient id="orbglow"><stop offset="0" stop-color="#c58bff" stop-opacity=".85"/><stop offset=".5" stop-color="#8a4fd0" stop-opacity=".35"/><stop offset="1" stop-color="#8a4fd0" stop-opacity="0"/></radialGradient>
+<radialGradient id="orb" cx="40%" cy="35%"><stop offset="0" stop-color="#f6eaff"/><stop offset=".5" stop-color="#b47cf0"/><stop offset="1" stop-color="#5a2a96"/></radialGradient>
+</defs>
+<g filter="url(#w)" fill="none" stroke="#0c0a10" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+<!-- broad shoulders under a heavy robe -->
+<path fill="#1d1a22" d="M58 84L32 94L12 112L2 164H198L188 112L168 94L142 84Z"/>
+<path fill="url(#h)" stroke="none" d="M58 84L32 94L12 112L2 164H30L36 126L58 104Z"/>
+<path stroke="#6a6078" stroke-width="1" d="M58 104L36 126L30 164M142 104L164 126L170 164M22 118L14 164M178 118L186 164"/>
+<!-- hood: soft cloth with a drooping peak, falling onto the chest -->
+<path fill="#26222c" d="M96 8Q106 0 112 9C128 16 138 32 139 52C140 70 142 82 150 94C136 104 118 110 100 112C82 110 64 104 50 94C58 82 60 70 61 52C62 30 76 12 96 8Z"/>
+<path fill="url(#h)" stroke="none" d="M96 8C76 12 62 30 61 52C60 70 58 82 50 94C58 100 68 104 78 107C70 90 70 70 72 52C74 34 84 20 98 14Z"/>
+<path stroke="#6a6078" stroke-width="1" d="M104 5C108 12 108 18 104 23M128 30C134 44 134 66 138 84M70 100C80 106 90 108 100 112C110 108 120 106 130 100M100 112V126"/>
+<!-- the dark inside the hood -->
+<path fill="#0c0a10" d="M101 22C86 22 76 36 75 54C74 72 82 92 100 100C118 92 126 72 125 54C124 36 114 22 101 22Z"/>
+<!-- the barest suggestion of a face -->
+<path stroke="#2e2838" stroke-width="1.1" d="M100 62L98 72Q100 74 102.5 73M92 82Q100 85 108 82M82 60Q80 72 86 84M118 60Q120 72 114 84"/>
+<!-- eyes -->
+<circle cx="90" cy="57" r="9" fill="url(#eye)" stroke="none"/>
+<circle cx="110" cy="57" r="9" fill="url(#eye)" stroke="none"/>
+<path fill="#e9d2ff" stroke="#7b3fa0" stroke-width=".8" d="M83 54Q90 54 96 59Q89 61 84 58ZM117 54Q110 54 104 59Q111 61 116 58Z"/>
+<!-- wide sleeves reaching forward -->
+<path fill="#26222c" d="M6 128L34 110L72 128L76 158L62 164H2Z"/>
+<path fill="#26222c" d="M194 128L166 110L128 128L124 158L138 164H198Z"/>
+<path fill="#0c0a10" d="M54 142L72 130L77 157L63 164Z"/>
+<path fill="#0c0a10" d="M146 142L128 130L123 157L137 164Z"/>
+<path stroke="#6a6078" stroke-width="1" d="M34 110L50 140M24 124L38 150M166 110L150 140M176 124L162 150"/>
+<!-- something gathering between his hands -->
+<circle cx="100" cy="138" r="34" fill="url(#orbglow)" stroke="none"/>
+<circle cx="100" cy="138" r="10.5" fill="url(#orb)" stroke="#3c1c66" stroke-width="1.2"/>
+<path stroke="#e9d2ff" stroke-width="1.1" d="M100 126L97 119L102 115L99 107M89 134L84 130M111 134L116 130M92 147L88 152M108 147L112 152"/>
+<!-- long pale fingers -->
+<g fill="#9d93ab" stroke-width="1.1">
+<path id="hand" d="M60 153C57 146 61 139 66 139L77 120L72 140L87 124L77 143L91 133L80 147L90 144L80 153C76 159 64 160 60 153Z"/>
+<use href="#hand" transform="translate(200 0) scale(-1 1)"/>
+</g>
+</g>
+</svg>

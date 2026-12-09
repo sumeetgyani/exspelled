@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 124">
+<defs>
+<filter id="w" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.05" numOctaves="2" seed="51"/><feDisplacementMap in="SourceGraphic" scale="1.6"/></filter>
+<pattern id="h" width="3" height="3" patternUnits="userSpaceOnUse" patternTransform="rotate(-52)"><path d="M0 1.5L3 1.5" stroke="#3a120a" stroke-width=".6"/></pattern>
+<radialGradient id="glow"><stop offset="0" stop-color="#ffe9a0" stop-opacity=".95"/><stop offset="1" stop-color="#ffe9a0" stop-opacity="0"/></radialGradient>
+</defs>
+<circle cx="166" cy="26" r="34" fill="url(#glow)"/>
+<g filter="url(#w)" fill="none" stroke="#3a120a" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+<!-- embers -->
+<g fill="#f08a2c" stroke-width=".8">
+<path d="M134 12l2.5 4-2.5 4-2.5-4ZM190 52l2.5 4-2.5 4-2.5-4ZM120 96l2.5 4-2.5 4-2.5-4ZM40 30l2.5 4-2.5 4-2.5-4ZM84 22l2 3.5-2 3.5-2-3.5ZM150 78l2 3.5-2 3.5-2-3.5Z"/>
+</g>
+<g transform="translate(20 106) rotate(-27) scale(1.08)">
+<!-- shaft: pale wood, burnt black toward the tip -->
+<path fill="#dcb47a" d="M44 -4.5C80 -5 112 -3.5 146 -3L146 3C112 3.5 80 5 44 4.500Z"/>
+<path fill="#33221c" d="M92 -4.2L97 -1L94 1.500L99 4.300C116 3.6 132 3.3 146 3L146 -3C132 -3.3 112 -3.7 92 -4.2Z"/>
+<path stroke-width=".8" d="M54 -1q10 -1 20 0M62 2q8 1 16 0"/>
+<!-- cracks still glowing -->
+<path stroke="#f08a2c" stroke-width="1" d="M104 -2l5 2-3 2M118 1l5-2 4 2M132 -1.5l4 2"/>
+<!-- copper collar and a singed red grip -->
+<path fill="#d6861c" d="M40 -6.5H47V6.500H40Z"/>
+<path fill="#b8321c" d="M6 -6C16 -7 30 -7 40 -6V6C30 7 16 7 6 6Z"/>
+<path stroke-width=".9" d="M12 -6.6L8 6.300M20 -6.9L16 6.800M28 -7L24 7M36 -6.6L32 6.9"/>
+<path fill="url(#h)" stroke="none" d="M6 1C16 2 30 2 40 1V6C30 7 16 7 6 6Z"/>
+<!-- scorched pommel -->
+<path fill="#33221c" d="M6 -5C0 -7 -5 -4 -5 0C-5 4 0 7 6 5Z"/>
+<!-- a match head for a tip -->
+<path fill="#8f2416" d="M143 -5C150 -7 158 -4 158 0C158 4 150 7 143 5C140 2 140 -2 143 -5Z"/>
+</g>
+<!-- and it is, of course, lit -->
+<path fill="#f08a2c" d="M165 40C149 34 151 18 160 10C160 17 165 18 165 12C165 6 162 2 167 -4C172 8 184 16 182 30C181 38 173 43 165 40Z"/>
+<path fill="#f8d35a" stroke-width="1" d="M166 37C157 33 158 24 164 19C165 24 169 23 169 18C175 24 176 34 166 37Z"/>
+</g>
+</svg>

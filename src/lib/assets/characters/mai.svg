@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 160">
+<defs>
+<filter id="w" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.05" numOctaves="2" seed="41"/><feDisplacementMap in="SourceGraphic" scale="1.8"/></filter>
+<pattern id="h" width="3" height="3" patternUnits="userSpaceOnUse" patternTransform="rotate(-52)"><path d="M0 1.5L3 1.5" stroke="#3a120a" stroke-width=".6"/></pattern>
+<radialGradient id="g"><stop offset="0" stop-color="#ffe9a0" stop-opacity=".9"/><stop offset="1" stop-color="#ffe9a0" stop-opacity="0"/></radialGradient>
+</defs>
+<circle cx="164" cy="88" r="40" fill="url(#g)"/>
+<g filter="url(#w)" fill="none" stroke="#3a120a" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+<!-- embers -->
+<g fill="#f08a2c" stroke-width=".8">
+<path d="M26 40l3 5-3 5-3-5ZM40 84l2.5 4-2.5 4-2.5-4ZM18 112l2.5 4-2.5 4-2.5-4ZM186 36l2.5 4-2.5 4-2.5-4ZM140 30l2 3.5-2 3.5-2-3.5Z"/>
+</g>
+<!-- hair like a bonfire -->
+<path fill="#d63a22" d="M100 4L108 22L122 6L124 26L143 12L138 34L160 28L146 48L166 54L148 67L162 82L144 87L152 108L132 102L68 102L48 108L56 87L38 82L52 67L34 54L54 48L40 28L62 34L57 12L76 26L78 6L92 22Z"/>
+<path fill="#f08a2c" stroke="none" d="M100 16L106 30L117 20L119 36L133 28L130 44L88 44L70 44L67 28L81 36L83 20L94 30Z"/>
+<path fill="url(#h)" stroke="none" d="M146 48L166 54L148 67L162 82L144 87L152 108L132 102L128 70Z"/>
+<!-- scorched leather jerkin -->
+<path fill="#5a2418" d="M40 164C42 136 62 124 84 119L116 119C138 124 158 136 160 164Z"/>
+<path fill="url(#h)" stroke="none" d="M40 164C42 136 62 124 84 119L90 126C68 132 60 146 58 164Z"/>
+<path stroke-width=".9" d="M90 126C68 132 60 146 58 164M110 126C128 132 136 146 138 164"/>
+<!-- neck and bandana -->
+<path fill="#f6d9b4" d="M91 100V122H109V100Z"/>
+<path fill="#f0a23c" d="M80 115Q100 127 120 115L118 128Q100 142 82 128Z"/>
+<path fill="#f0a23c" d="M96 134L88 152L98 146L102 156L106 136Z"/>
+<path stroke-width=".8" d="M86 122Q100 132 114 122"/>
+<!-- face -->
+<path fill="#f6d9b4" d="M76 66C75 90 88 108 100 108C112 108 125 90 124 66C124 50 114 42 100 42C86 42 76 50 76 66Z"/>
+<!-- jagged fringe -->
+<path fill="#d63a22" d="M73 72L77 46L100 37L123 46L127 72L119 56L113 66L107 53L99 66L92 53L85 66L80 56Z"/>
+<!-- one brow down, one brow up -->
+<path stroke-width="2" d="M80 66L94 70M105 66Q113 59 121 65"/>
+<!-- wide, delighted eyes -->
+<circle cx="88" cy="77" r="6" fill="#fbf3d6" stroke-width="1.3"/>
+<circle cx="112" cy="76" r="7" fill="#fbf3d6" stroke-width="1.3"/>
+<circle cx="89" cy="77.5" r="2.8" fill="#d6861c" stroke-width="1"/>
+<circle cx="113" cy="76.5" r="3.2" fill="#d6861c" stroke-width="1"/>
+<circle cx="89" cy="77.5" r="1.1" fill="#3a120a" stroke="none"/>
+<circle cx="113" cy="76.5" r="1.2" fill="#3a120a" stroke="none"/>
+<path stroke-width="1" d="M100 80L98.5 87Q100 88.5 102 87.5"/>
+<!-- crooked grin -->
+<path fill="#fbf3d6" stroke-width="1.3" d="M85 91C92 95 108 95 117 88C114 102 91 105 85 91Z"/>
+<path stroke-width=".8" d="M91 93.500L90.5 99M96 94.500L96 101.500M101.5 94.500L101.5 102M107 93.500L107.5 100.500M112 91.500L113 96.5"/>
+<!-- freckles and a soot smudge -->
+<path stroke-width=".9" d="M93 85l.5 .5M96 83l.5 .5M104 83l.5 .5M107 85l.5 .5"/>
+<path fill="url(#h)" stroke="none" d="M76 82Q82 80 84 86Q82 93 77 92Z"/>
+<!-- a fistful of fire -->
+<path fill="#5a2418" d="M138 164L150 132L172 138L170 164Z"/>
+<path fill="#f08a2c" d="M160 118C140 108 143 86 155 76C154 88 161 88 161 78C161 66 156 58 164 46C170 64 184 74 182 96C181 110 172 118 160 118Z"/>
+<path fill="#f8d35a" stroke-width="1" d="M161 114C150 108 152 96 159 89C160 96 166 94 166 86C174 96 174 110 161 114Z"/>
+<path fill="#f6d9b4" d="M148 124C146 116 154 112 160 116C166 112 174 116 174 124C176 132 170 140 160 140C152 140 148 132 148 124Z"/>
+<path stroke-width=".8" d="M154 122Q156 128 155 134M160 122Q161 128 160 135M166 122Q167 128 166 134"/>
+</g>
+</svg>

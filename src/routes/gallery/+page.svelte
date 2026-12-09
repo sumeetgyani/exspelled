@@ -12,6 +12,9 @@
 	import CompassCard from '../CompassCard.svelte';
 	import characters from '../../data/characters.js';
 	import CharacterCard from '../CharacterCard.svelte';
+	import HandRankings from '../HandRankings.svelte';
+	import wands from '../../data/wands.js';
+	import WandCard from '../WandCard.svelte';
 	import { storyThemes } from '$lib/storyThemes.js';
 
 	const [forest, castle] = /** @type {import('$lib/storyThemes.js').StoryTheme[]} */ (storyThemes);
@@ -47,6 +50,10 @@
 	<section id="characters" class="flex flex-wrap content-start gap-6">
 		{#each characters as character}
 			<CharacterCard {character} />
+		{/each}
+		<HandRankings />
+		{#each wands as wand}
+			<WandCard {wand} />
 		{/each}
 	</section>
 </div>

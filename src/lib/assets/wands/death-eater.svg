@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 124">
+<defs>
+<filter id="w" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.05" numOctaves="2" seed="27"/><feDisplacementMap in="SourceGraphic" scale="1.6"/></filter>
+<radialGradient id="glow"><stop offset="0" stop-color="#c58bff" stop-opacity=".9"/><stop offset="1" stop-color="#c58bff" stop-opacity="0"/></radialGradient>
+<radialGradient id="gem" cx="40%" cy="35%"><stop offset="0" stop-color="#f0e0ff"/><stop offset=".55" stop-color="#a56be0"/><stop offset="1" stop-color="#4f2488"/></radialGradient>
+</defs>
+<circle cx="170" cy="24" r="26" fill="url(#glow)"/>
+<g filter="url(#w)" fill="none" stroke="#0c0a10" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+<!-- cold sparks -->
+<g fill="#e9d2ff" stroke="#4f2488" stroke-width=".9">
+<path d="M190 30l1.5 4 4 1.5-4 1.5-1.5 4-1.5-4-4-1.5 4-1.5Z"/>
+<path d="M146 8l1.5 4 4 1.5-4 1.5-1.5 4-1.5-4-4-1.5 4-1.5Z"/>
+<path d="M40 28l1.5 4 4 1.5-4 1.5-1.5 4-1.5-4-4-1.5 4-1.5Z"/>
+<path d="M132 98l1.5 4 4 1.5-4 1.5-1.5 4-1.5-4-4-1.5 4-1.5Z"/>
+<path d="M86 20l1.2 3 3 1.2-3 1.2-1.2 3-1.2-3-3-1.2 3-1.2Z"/>
+</g>
+<g transform="translate(22 100) rotate(-27) scale(1.08)">
+<!-- shaft: black thornwood, twisted to a needle point -->
+<path fill="#26222c" d="M66 -5L71 -12L74 -4.5ZM95 4L100 11L104 3.500ZM116 -3L122 -9L124 -2.5Z"/>
+<path fill="#26222c" d="M44 -4.5C60 -6.5 70 -2 84 -4.5C98 -6.5 108 -1 122 -2.5C134 -3.5 144 -1 156 0C144 1.5 134 3.5 122 3C108 5 98 1.5 84 4.500C70 6.5 60 3 44 4.500Z"/>
+<path stroke="#6a6078" stroke-width=".8" d="M52 -4Q60 0 55 4M64 -4Q72 0 67 4M78 -3.5Q86 0 81 4M92 -4Q99 0 95 3M106 -2.5Q112 0 109 3M120 -2Q125 0 123 2.500M134 -1.5Q138 0 136 2"/>
+<!-- spiked silver collar -->
+<path fill="#b9aec4" d="M41 -7L43.5 -15L46 -7ZM41 7L43.5 15L46 7Z"/>
+<path fill="#b9aec4" d="M40 -7H47V7H40Z"/>
+<!-- grip bound in black leather -->
+<path fill="#1d1a22" d="M8 -6C18 -7 30 -7 40 -6V6C30 7 18 7 8 6Z"/>
+<path stroke="#6a6078" stroke-width=".8" d="M10 -6.5L18 6.500M18 -6.8L26 6.800M26 -7L34 7M34 -6.5L39 3M18 -6.8L10 6.500M26 -7L18 6.800M34 -6.8L26 7M39 -3L34 6.8"/>
+<!-- a violet stone gripped in silver claws -->
+<path fill="#b9aec4" d="M4 -6.5H9V6.500H4Z"/>
+<circle cx="-4" cy="0" r="6.2" fill="url(#gem)" stroke="#2a1248" stroke-width="1.1"/>
+<path stroke="#0c0a10" stroke-width="2.6" d="M4 -6Q-3 -10.5 -9 -4.5M4 6Q-3 10.5 -9 4.5"/>
+<path stroke="#b9aec4" stroke-width="1.3" d="M4 -6Q-3 -10.5 -9 -4.5M4 6Q-3 10.5 -9 4.5"/>
+</g>
+</g>
+</svg>

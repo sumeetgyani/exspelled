@@ -1,41 +1,14 @@
 <script>
-	const wands = [
-		{
-			name: 'Ol Reliable',
-			image: 'https://i.ytimg.com/vi/4dFgGp8Bfoo/hqdefault.jpg',
-			ability: `
-	<p class="mt-2"><span class="font-bold">Spend 2 ⚡:</span> turn a die to 1</p>
-`
-		},
-		{
-			name: 'Death eater',
-			image:
-				'https://cards.scryfall.io/art_crop/front/b/6/b6bc3f71-b4ce-4c05-be3c-7a0faad476c3.jpg?1654567069',
-			ability: `
-	<p class="mt-2"><span class="font-bold">Spend 2 ⚡:</span> turn a die to 1</p>
-`
-		},
-		{
-			name: 'Staff',
-			image:
-				'https://cards.scryfall.io/art_crop/front/e/6/e64f31e8-0b49-4510-a4df-2e0bea793d3e.jpg?1562796077',
-			ability: `
-	<p class="mt-2"><span class="font-bold">Spend 2 ⚡:</span> turn a die to a side plus or minus 1</p>
-`
-		}
-	];
+	import wands from '../data/wands.js';
+	import WandCard from './WandCard.svelte';
 
 	let wandIndex = $state(0);
 	let wand = $derived(wands[wandIndex]);
 </script>
 
 <div class="flex flex-col items-center gap-2">
-	<div class="card-item border bg-white p-4 text-sm">
-		<p class="text-base font-bold">{wand.name}</p>
-		<img class="my-2 aspect-square w-24" src={wand.image} alt="" />
-		{@html wand.ability}
-	</div>
-	<select bind:value={wandIndex} class="border bg-white px-2 py-1 text-sm">
+	<WandCard {wand} />
+	<select bind:value={wandIndex} class="select-silver">
 		{#each wands as w, i}
 			<option value={i}>{w.name}</option>
 		{/each}

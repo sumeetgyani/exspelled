@@ -6,7 +6,7 @@
 	import Character from './Character.svelte';
 	import JumboCard from './JumboCard.svelte';
 	import Wand from './Wand.svelte';
-	import Skill from './Skill.svelte';
+	import HandRankings from './HandRankings.svelte';
 	import OwnedItems from './OwnedItems.svelte';
 	import ItemDeck from './ItemDeck.svelte';
 	import Enemies from './Enemies.svelte';
@@ -173,7 +173,7 @@
 				<select
 					value={chapterIndex}
 					onchange={(e) => changeChapter(Number(e.currentTarget.value))}
-					class="w-full border bg-white px-2 py-1 text-sm"
+					class="w-full select-silver"
 				>
 					<option value={0}>Chapter 1</option>
 					<option value={1}>Chapter 2</option>
@@ -229,8 +229,8 @@
 						{/each}
 					</div>
 				{/if}
+				<HandRankings />
 				<Character />
-				<Skill />
 				<Wand />
 				<OwnedItems />
 				{#if chapterIndex !== 1}
