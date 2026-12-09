@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 120">
+<defs>
+<filter id="w" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.05" numOctaves="2" seed="9"/><feDisplacementMap in="SourceGraphic" scale="2.400"/></filter>
+<pattern id="h" width="3" height="3" patternUnits="userSpaceOnUse" patternTransform="rotate(-52)"><path d="M0 1.500L3 1.500" stroke="#2a1a0e" stroke-width=".65"/></pattern>
+<pattern id="x" width="3" height="3" patternUnits="userSpaceOnUse" patternTransform="rotate(-52)"><path d="M0 1.500L3 1.500M1.500 0L1.500 3" stroke="#2a1a0e" stroke-width=".6"/></pattern>
+</defs>
+<g filter="url(#w)" fill="none" stroke="#2a1a0e" stroke-width="1.500" stroke-linecap="round" stroke-linejoin="round">
+<ellipse cx="80" cy="106" rx="36" ry="5" fill="url(#h)" stroke="none"/>
+<path fill="#f6e3ad" d="M58 98L42 70L55 40L84 25L111 42L119 74L101 100Z"/>
+<path fill="url(#h)" stroke="none" d="M93 55L111 42L119 74L101 100L83 79Z"/>
+<path fill="url(#x)" stroke="none" d="M83 79L101 100L58 98Z"/>
+<path stroke-width="0.9" d="M67 57L55 40M67 57L84 25M93 55L84 25M67 57L93 55M93 55L111 42M93 55L119 74M67 57L42 70M67 57L83 79M93 55L83 79M83 79L58 98M83 79L101 100"/>
+<path stroke-width="0.9" d="M60 46l8 4M72 38l6-3M50 70l6 8"/>
+<path stroke-width="0.9" d="M129.0 71.9L136.8 73.5M119.8 92.2L129.4 99.5M102.8 106.5L106.4 113.6M81.2 112.0L81.5 124.0M59.4 107.6L56.1 114.9M41.7 94.1L32.5 101.8M31.5 74.3L23.8 76.3M31.0 52.1L19.2 49.7M40.2 31.8L33.8 27.0M57.2 17.5L51.7 6.8M78.8 12.0L78.6 4.0M100.6 16.4L105.5 5.5M118.3 29.9L124.5 24.7M128.5 49.7L140.1 46.7" clip-path="url(#pc)"/>
+<clipPath id="pc"><rect x="0" y="0" width="160" height="92"/></clipPath>
+<path fill="#2a1a0e" stroke-width="0.6" d="M30 24Q30 30 36 30Q30 30 30 36Q30 30 24 30Q30 30 30 24Z"/><path fill="#2a1a0e" stroke-width="0.6" d="M132 21Q132 26 137 26Q132 26 132 31Q132 26 127 26Q132 26 132 21Z"/><path fill="#2a1a0e" stroke-width="0.6" d="M138 88.5Q138 92 141.5 92Q138 92 138 95.5Q138 92 134.5 92Q138 92 138 88.5Z"/><path fill="#2a1a0e" stroke-width="0.6" d="M22 81Q22 84 25 84Q22 84 22 87Q22 84 19 84Q22 84 22 81Z"/>
+</g>
+</svg>

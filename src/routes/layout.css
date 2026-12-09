@@ -20,3 +20,72 @@
   border-radius: var(--radius-xl);
   flex-shrink: 0;
 }
+
+/* ---------- Finished-product theme ---------- */
+
+@import '@fontsource/im-fell-english-sc/400.css';
+@import '@fontsource/im-fell-english/400.css';
+@import '@fontsource/im-fell-english/400-italic.css';
+@import '@fontsource/alegreya-sans/400.css';
+@import '@fontsource/alegreya-sans/500.css';
+@import '@fontsource/alegreya-sans/700.css';
+
+@theme {
+  --font-display: 'IM Fell English SC', 'Iowan Old Style', Georgia, serif;
+  --font-flavor: 'IM Fell English', 'Iowan Old Style', Georgia, serif;
+  --font-body: 'Alegreya Sans', 'Gill Sans', system-ui, sans-serif;
+
+  --color-ink: #2a1a0e;
+  --color-ink-soft: #5b3d1c;
+  --color-parchment: #e2b04c;
+  --color-parchment-light: #f0cd72;
+  --color-parchment-dark: #b9811f;
+  --color-leather: #3a2212;
+  --color-leather-dark: #24140a;
+  --color-gilt: #d9a441;
+  --color-blood: #9a2a1c;
+  --color-arcane: #23506e;
+}
+
+/*
+ * Paper surfaces. --tx / --ty (0–300px) shift the grain and stains so no two
+ * cards look identical. The grain image is one oversized sheet rather than a
+ * repeating tile, because tile seams show up as straight lines on the paper.
+ * --paper-shade / --paper-stain (r g b) recolour the edge darkening and stains
+ * for paper that isn't parchment-coloured.
+ */
+@utility parchment {
+  color: var(--color-ink);
+  background-color: var(--color-parchment);
+  background-image:
+    radial-gradient(ellipse at 50% 42%, transparent 45%, rgb(var(--paper-shade, 110 62 8) / 0.38) 100%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1200' height='900'%3E%3Cfilter id='n' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 .3 0 0 0 0 .16 0 0 0 0 .03 .9 0 0 0 -.3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),
+    radial-gradient(ellipse 70px 46px at calc(var(--tx, 60px) * 0.5) calc(var(--ty, 90px) * 0.8), rgb(var(--paper-stain, 140 85 10) / 0.2), transparent),
+    radial-gradient(ellipse 90px 64px at calc(100% - var(--ty, 90px) * 0.35) calc(var(--tx, 60px) * 0.6 + 40px), rgb(255 236 165 / 0.28), transparent),
+    radial-gradient(ellipse 60px 84px at calc(var(--ty, 90px) * 0.5) calc(100% - var(--tx, 60px) * 0.3), rgb(var(--paper-stain, 140 85 10) / 0.16), transparent),
+    radial-gradient(ellipse at 40% 30%, var(--color-parchment-light), var(--color-parchment) 70%);
+  background-repeat: no-repeat;
+  background-position:
+    0 0,
+    calc(var(--tx, 0px) * -1) calc(var(--ty, 0px) * -1),
+    0 0,
+    0 0,
+    0 0,
+    0 0;
+  box-shadow:
+    0 1px 2px rgb(42 26 14 / 0.5),
+    0 6px 14px -6px rgb(42 26 14 / 0.55);
+}
+
+@utility leather {
+  color: var(--color-gilt);
+  background-color: var(--color-leather);
+  background-image:
+    radial-gradient(ellipse at 50% 45%, transparent 35%, rgb(0 0 0 / 0.55) 100%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1200' height='900'%3E%3Cfilter id='n' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.6' numOctaves='3'/%3E%3CfeColorMatrix values='0 0 0 0 .05 0 0 0 0 .02 0 0 0 0 0 1.4 0 0 0 -.45'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),
+    radial-gradient(ellipse at 45% 35%, var(--color-leather-light, #55341b), var(--color-leather) 75%);
+  background-repeat: no-repeat;
+  box-shadow:
+    0 1px 2px rgb(42 26 14 / 0.5),
+    0 6px 14px -6px rgb(42 26 14 / 0.55);
+}

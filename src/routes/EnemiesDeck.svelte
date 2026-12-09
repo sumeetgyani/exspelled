@@ -1,32 +1,31 @@
 <script>
 	import { enemies, drawEnemy } from '$lib/enemies.svelte.js';
+	import EnemyCardBack from './EnemyCardBack.svelte';
 </script>
 
 <div class="flex flex-col items-center gap-2">
-	<div class="card-vertical relative">
+	<div class="relative card-vertical">
 		{#if enemies.deck.length > 0}
 			{#each Array(Math.min(enemies.deck.length - 1, 2)) as _, i (i)}
 				<div
-					class="absolute inset-0 rounded-md border-2 border-slate-800 bg-red-800"
+					class="absolute inset-0 card-vertical border border-leather-dark bg-[#47130f]"
 					style="transform: translate({(i + 1) * 3}px, {(i + 1) * 3}px); z-index: {-i - 1};"
 				></div>
 			{/each}
 			<button
 				onclick={drawEnemy}
-				class="relative h-full w-full cursor-pointer rounded-md border-2 border-slate-800 bg-gradient-to-br from-red-600 to-red-900"
+				class="relative block card-vertical h-full w-full cursor-pointer transition-transform hover:-translate-y-0.5"
 				aria-label="Draw enemy"
 			>
-				<div class="flex h-full w-full items-center justify-center">
-					<div class="text-4xl text-yellow-300">!</div>
-				</div>
+				<EnemyCardBack />
 			</button>
 		{:else}
 			<div
-				class="flex h-full w-full items-center justify-center rounded-md border-2 border-dashed border-slate-400 text-slate-500"
+				class="flex card-vertical h-full w-full items-center justify-center border-2 border-dashed border-ink-soft/50 font-flavor text-ink-soft/70 italic"
 			>
 				Empty
 			</div>
 		{/if}
 	</div>
-	<p class="text-sm text-slate-700">Enemies: {enemies.deck.length}</p>
+	<p class="font-body text-sm text-ink-soft">Enemies: {enemies.deck.length}</p>
 </div>

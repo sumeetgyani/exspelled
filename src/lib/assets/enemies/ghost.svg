@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 130">
+<defs>
+<filter id="w" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.05" numOctaves="2" seed="30"/><feDisplacementMap in="SourceGraphic" scale="2.4"/></filter>
+<pattern id="h" width="3" height="3" patternUnits="userSpaceOnUse" patternTransform="rotate(-52)"><path d="M0 1.5L3 1.5" stroke="#2a1a0e" stroke-width=".65"/></pattern>
+<pattern id="x" width="3" height="3" patternUnits="userSpaceOnUse" patternTransform="rotate(-52)"><path d="M0 1.5L3 1.5M1.5 0L1.5 3" stroke="#2a1a0e" stroke-width=".6"/></pattern>
+</defs>
+<g filter="url(#w)" fill="none" stroke="#2a1a0e" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+<path fill="#f6e3ad" stroke-width="0.9" d="M148 8A13 13 0 1 0 164 28A10.5 10.5 0 1 1 148 8Z"/>
+<path stroke-width="0.9" d="M6 126L70 126M150 126L194 126M12 126l2-6M18 126l1-4M56 126l2-5M178 126l2-6M186 126l1-4"/>
+<path fill="#f6e3ad" d="M24 126L24 98A13 13 0 0 1 50 98L50 126Z"/><path fill="url(#h)" stroke="none" d="M42 88A13 13 0 0 1 50 98L50 126L42 126Z"/>
+<path d="M37 94L37 108M32 99L42 99"/><path stroke-width="0.9" d="M29 114l16 0M29 119l12 0"/>
+<path fill="#f6e3ad" d="M72 58C56 60 48 72 50 86C56 78 64 76 73 78ZM130 56C146 58 154 70 152 84C146 76 138 74 129 76Z"/>
+<path fill="#f6e3ad" d="M100 10C121 10 131 27 131 46C131 70 137 84 129 98C121 112 133 121 152 119C130 130 104 127 96 113C90 101 73 97 71 78C70 66 70 56 70 46C70 27 80 10 100 10Z"/>
+<path fill="url(#h)" stroke="none" d="M122 22C130 30 131 40 131 46C131 70 137 84 129 98C121 112 133 121 152 119C136 124 120 122 112 114C122 96 124 60 122 22Z"/>
+<ellipse cx="90" cy="42" rx="5.5" ry="7.5" fill="#2a1a0e"/><ellipse cx="110" cy="42" rx="5.5" ry="7.5" fill="#2a1a0e"/>
+<ellipse cx="100" cy="64" rx="5" ry="8" fill="#2a1a0e"/>
+<path stroke-width="0.9" d="M82 31q6-5 12-2M106 29q6-3 12 2M78 60q-2 14 4 26M92 92q4 10 12 16"/>
+<path stroke-width="0.9" d="M160 100q8-2 12 4M166 110q6-1 9 3M60 30q-6-2-10 2M56 40q-5-1-8 2"/>
+<path fill="#2a1a0e" stroke-width="0.6" d="M30 26.5Q30 30 33.5 30Q30 30 30 33.5Q30 30 26.5 30Q30 30 30 26.5Z"/><path fill="#2a1a0e" stroke-width="0.6" d="M178 53Q178 56 181 56Q178 56 178 59Q178 56 175 56Q178 56 178 53Z"/><path fill="#2a1a0e" stroke-width="0.6" d="M120 2Q120 4 122 4Q120 4 120 6Q120 4 118 4Q120 4 120 2Z"/><path fill="#2a1a0e" stroke-width="0.6" d="M14 67.5Q14 70 16.5 70Q14 70 14 72.5Q14 70 11.5 70Q14 70 14 67.5Z"/>
+</g>
+</svg>

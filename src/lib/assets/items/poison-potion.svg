@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 120">
+<defs>
+<filter id="w" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.05" numOctaves="2" seed="6"/><feDisplacementMap in="SourceGraphic" scale="2.400"/></filter>
+<pattern id="h" width="3" height="3" patternUnits="userSpaceOnUse" patternTransform="rotate(-52)"><path d="M0 1.500L3 1.500" stroke="#2a1a0e" stroke-width=".65"/></pattern>
+<pattern id="x" width="3" height="3" patternUnits="userSpaceOnUse" patternTransform="rotate(-52)"><path d="M0 1.500L3 1.500M1.500 0L1.500 3" stroke="#2a1a0e" stroke-width=".6"/></pattern>
+</defs>
+<g filter="url(#w)" fill="none" stroke="#2a1a0e" stroke-width="1.500" stroke-linecap="round" stroke-linejoin="round">
+<ellipse cx="80" cy="107" rx="34" ry="5" fill="url(#h)" stroke="none"/>
+<path fill="#f6e3ad" d="M70 22L70 40L54 52L54 100Q54 104 58 104L102 104Q106 104 106 100L106 52L90 40L90 22Z"/>
+<path fill="url(#x)" stroke="none" d="M57.5 62Q64 58 70 62T82 62T94 62T102.5 62L102.5 100.500L57.5 100.500Z"/>
+<path stroke-width="0.9" d="M57.5 62Q64 58 70 62T82 62T94 62T102.5 62"/>
+<rect x="66" y="17" width="28" height="6" rx="2.5" fill="#f6e3ad"/><path fill="#f6e3ad" d="M72 17L73.5 6L86.5 6L88 17Z"/><path fill="url(#h)" stroke="none" d="M80 17L81 6L86.5 6L88 17Z"/>
+<rect x="63" y="67" width="34" height="30" rx="1.5" fill="#f6e3ad"/>
+<path fill="#f6e3ad" stroke-width="0.9" d="M80 71c-7 0-10.5 4.5-10.5 9c0 3 1.5 5 4 6.500l0 4.500l13 0l0-4.500c2.5-1.5 4-3.5 4-6.500c0-4.5-3.5-9-10.5-9Z"/>
+<circle cx="75.8" cy="80.5" r="2.3" fill="#2a1a0e"/><circle cx="84.2" cy="80.5" r="2.3" fill="#2a1a0e"/>
+<path stroke-width="0.9" d="M80 84l-1 2.500l2 0ZM77.5 88l0 3M80 88l0 3M82.5 88l0 3"/>
+<path fill="#2a1a0e" d="M93 23q3.5 9 1 15q-0.5 3 1.5 3q2.5-1 1-5q-1-7-0.5-13Z"/>
+<path fill="#2a1a0e" d="M116 60q-3.5 5 0 7q3.5-2 0-7Z"/>
+<path stroke-width="0.9" d="M60 56L60 96M74 26L74 38"/>
+<path stroke-width="0.9" d="M70 2q-5-6 0-10M80 3q5-5 0-10M90 1q-4-5 1-9" transform="translate(0 8) scale(1 .6)"/>
+<path stroke-width="0.9" d="M36 40q4 3 0 7q-4 4 0 8M128 30q-4 3 0 7q4 4 0 8"/>
+</g>
+</svg>

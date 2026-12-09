@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 130">
+<defs>
+<filter id="w" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.05" numOctaves="2" seed="23"/><feDisplacementMap in="SourceGraphic" scale="2.4"/></filter>
+<pattern id="h" width="3" height="3" patternUnits="userSpaceOnUse" patternTransform="rotate(-52)"><path d="M0 1.5L3 1.5" stroke="#2a1a0e" stroke-width=".65"/></pattern>
+<pattern id="x" width="3" height="3" patternUnits="userSpaceOnUse" patternTransform="rotate(-52)"><path d="M0 1.5L3 1.5M1.5 0L1.5 3" stroke="#2a1a0e" stroke-width=".6"/></pattern>
+</defs>
+<g filter="url(#w)" fill="none" stroke="#2a1a0e" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+<path stroke-width="0.9" d="M60 126q-6-4-2-10M140 126q6-4 2-10M100 130q-4-4 0-8M30 118q-4-3-2-8M170 118q4-3 2-8"/>
+<path fill="#f6e3ad" d="M72 50C52 52 34 64 22 82L38 92C46 80 58 74 72 76Z"/><path stroke-width="0.9" d="M60 58C50 62 42 70 36 78M66 66C58 68 50 74 46 80"/>
+<path stroke-width="1.9" d="M28 86L14 92M29 87L17 100M31 88L25 104M34 89L35 103"/><g transform="translate(200 0) scale(-1 1)"><path fill="#f6e3ad" d="M72 50C52 52 34 64 22 82L38 92C46 80 58 74 72 76Z"/><path stroke-width="0.9" d="M60 58C50 62 42 70 36 78M66 66C58 68 50 74 46 80"/>
+<path stroke-width="1.9" d="M28 86L14 92M29 87L17 100M31 88L25 104M34 89L35 103"/></g>
+<path fill="#f6e3ad" d="M100 6C121 6 133 23 133 44C151 60 161 90 157 124L147 111L138 127L128 110L118 127L108 112L100 127L92 112L82 127L72 110L62 127L53 111L43 124C39 90 49 60 67 44C67 23 79 6 100 6Z"/>
+<path fill="url(#h)" stroke="none" d="M133 44C151 60 161 90 157 124L147 111L138 127L128 110C134 90 134 66 126 54Z"/>
+<path fill="url(#x)" stroke="none" d="M72 110L82 127L92 112L100 127L108 112L118 127L128 110C118 104 82 104 72 110Z"/>
+<path stroke-width="0.9" d="M74 64C68 82 66 98 68 108M90 70C88 86 88 100 90 110M110 70C112 86 112 100 110 110M126 64C132 82 134 98 132 108M67 44C76 52 88 56 100 56C112 56 124 52 133 44"/>
+<path fill="#2a1a0e" d="M100 16C113 16 121 28 119 44C117 56 109 62 100 62C91 62 83 56 81 44C79 28 87 16 100 16Z"/>
+<ellipse cx="100" cy="46" rx="3.5" ry="6" stroke="#f6e3ad" stroke-width="1"/>
+<path stroke="#f6e3ad" stroke-width="1" d="M90 34l5 2M110 34l-5 2"/>
+<path stroke-width="0.9" d="M86 14q-4-6 0-10M114 14q4-6 0-10M12 60q4 4 0 10M188 60q-4 4 0 10"/>
+</g>
+</svg>

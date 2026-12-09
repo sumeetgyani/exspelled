@@ -1,5 +1,8 @@
 <script>
 	import Card from './Card.svelte';
+	import StoryCard from './StoryCard.svelte';
+	import StoryCardBack from './StoryCardBack.svelte';
+	import { storyThemes } from '$lib/storyThemes.js';
 	import Character from './Character.svelte';
 	import JumboCard from './JumboCard.svelte';
 	import Wand from './Wand.svelte';
@@ -28,6 +31,8 @@
 	/** @type {'intro' | 'conclusion' | null} */
 	let chapterCardView = $state(null);
 	let chapterCards = $derived(cardsByChapter[chapterIndex]);
+	// chapters with a finished card design; the rest still use the prototype card
+	let theme = $derived(storyThemes[chapterIndex]);
 
 	/** @type {HTMLDialogElement} */
 	let rulesDialog;
@@ -78,8 +83,12 @@
 					{#if deck.length > 0}
 						{#each Array(Math.min(deck.length - 1, 3)) as _, i (i)}
 							<div
-								class="absolute inset-0 rounded-md border-2 border-slate-800 bg-purple-800"
-								style="transform: translate({(i + 1) * 3}px, {(i + 1) * 3}px); z-index: {-i - 1};"
+								class="absolute inset-0 {theme
+									? 'rounded-xl border'
+									: 'rounded-md border-2 border-slate-800 bg-purple-800'}"
+								style="{theme
+									? `background: ${theme.stackBack}; border-color: ${theme.edge};`
+									: ''} transform: translate({(i + 1) * 3}px, {(i + 1) * 3}px); z-index: {-i - 1};"
 							></div>
 						{/each}
 						<button
@@ -88,7 +97,13 @@
 							aria-label="Draw top card"
 						>
 							{#if deck[0].faceUp}
-								<Card card={deck[0]} />
+								{#if theme}
+									<StoryCard card={deck[0]} {theme} />
+								{:else}
+									<Card card={deck[0]} />
+								{/if}
+							{:else if theme}
+								<StoryCardBack {theme} />
 							{:else}
 								<div
 									class="flex h-full w-full items-center justify-center rounded-md border-2 border-slate-800 bg-gradient-to-br from-purple-600 to-purple-900"
@@ -113,8 +128,12 @@
 					{#if revealed.length > 0}
 						{#each Array(Math.min(revealed.length - 1, 3)) as _, i (i)}
 							<div
-								class="absolute inset-0 rounded-md border bg-white"
-								style="transform: translate({(i + 1) * 3}px, {(i + 1) * 3}px); z-index: {-i - 1};"
+								class="absolute inset-0 {theme
+									? 'rounded-xl border'
+									: 'rounded-md border bg-white'}"
+								style="{theme
+									? `background: ${theme.stackFront}; border-color: ${theme.edge};`
+									: ''} transform: translate({(i + 1) * 3}px, {(i + 1) * 3}px); z-index: {-i - 1};"
 							></div>
 						{/each}
 						{#key revealed.length}
@@ -131,7 +150,11 @@
 										returnRevealedToBottom();
 									}}
 								>
-									<Card card={revealed[0]} />
+									{#if theme}
+										<StoryCard card={revealed[0]} {theme} />
+									{:else}
+										<Card card={revealed[0]} />
+									{/if}
 								</div>
 							</div>
 						{/key}

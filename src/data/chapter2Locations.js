@@ -51,7 +51,7 @@ const chapter2Locations = [
 		icon: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="currentColor" d="M19 19H5V5h14m0-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2m-2.5 13.25c0-1.5-3-2.25-4.5-2.25s-4.5.75-4.5 2.25V17h9M12 12.25A2.25 2.25 0 0 0 14.25 10A2.25 2.25 0 0 0 12 7.75A2.25 2.25 0 0 0 9.75 10A2.25 2.25 0 0 0 12 12.25"/></svg>`
 	},
 	{
-		side1: 'If you have no corruption, gain 2 ❤️and face south',
+		side1: 'If you have no corruption, gain 2 ❤️ and face south',
 		side2: 'You are facing south',
 		type: 'portrait',
 		name: 'knight portrait',
@@ -60,7 +60,7 @@ const chapter2Locations = [
 	{
 		side1:
 			'You may gain 2 💀 to face any direction of your choice, otherwise continue to next card',
-		side2: 'Lose ❤️for each 💀',
+		side2: 'Lose ❤️ for each 💀',
 		type: 'portrait',
 		name: 'young student portrait',
 		icon: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="currentColor" d="M19 19H5V5h14m0-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2m-2.5 13.25c0-1.5-3-2.25-4.5-2.25s-4.5.75-4.5 2.25V17h9M12 12.25A2.25 2.25 0 0 0 14.25 10A2.25 2.25 0 0 0 12 7.75A2.25 2.25 0 0 0 9.75 10A2.25 2.25 0 0 0 12 12.25"/></svg>`

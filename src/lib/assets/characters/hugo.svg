@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 160">
+<defs>
+<filter id="w" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.05" numOctaves="2" seed="7"/><feDisplacementMap in="SourceGraphic" scale="2"/></filter>
+<pattern id="h" width="3" height="3" patternUnits="userSpaceOnUse" patternTransform="rotate(-52)"><path d="M0 1.5L3 1.5" stroke="#14263a" stroke-width=".65"/></pattern>
+<pattern id="x" width="3" height="3" patternUnits="userSpaceOnUse" patternTransform="rotate(-52)"><path d="M0 1.5L3 1.5M1.5 0L1.5 3" stroke="#14263a" stroke-width=".6"/></pattern>
+</defs>
+<g filter="url(#w)" fill="none" stroke="#14263a" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+<!-- sparks of an idea -->
+<g fill="#f7ecc6" stroke-width="1">
+<path d="M30 34l2.5 6.5 6.5 2.5-6.5 2.500L30 52l-2.5-6.5-6.5-2.5 6.5-2.500Z"/>
+<path d="M170 58l2 5 5 2-5 2-2 5-2-5-5-2 5-2Z"/>
+<path d="M160 22l1.5 3.5 3.5 1.5-3.5 1.5-1.5 3.5-1.5-3.5-3.5-1.5 3.5-1.500Z"/>
+<path d="M40 84l1.5 3.5 3.5 1.5-3.5 1.5-1.5 3.5-1.5-3.5-3.5-1.5 3.5-1.500Z"/>
+</g>
+<!-- robe -->
+<path fill="#3f77a6" d="M28 164C30 132 50 116 78 110L122 110C150 116 170 132 172 164Z"/>
+<path fill="url(#h)" stroke="none" d="M28 164C30 132 50 116 78 110L86 116C62 126 52 142 50 164ZM172 164C170 132 150 116 122 110L114 116C138 126 148 142 150 164Z"/>
+<!-- neck, shirt collar and tie -->
+<path fill="#f6e3ad" d="M90 94V112L100 122L110 112V94Z"/>
+<path fill="url(#h)" stroke="none" d="M90 100Q100 108 110 100V106Q100 113 90 106Z"/>
+<path fill="#fbf3d6" d="M82 109L90 106L100 120L92 128ZM118 109L110 106L100 120L108 128Z"/>
+<path fill="#d9a441" d="M100 120l5 5-3 20-2 3-2-3-3-20Z"/>
+<path stroke-width=".9" d="M96.5 131l7-2M97.5 138l5.5-1.5"/>
+<!-- robe lapels -->
+<path stroke-width="1.2" d="M78 110C82 126 88 140 94 150M122 110C118 126 112 140 106 150"/>
+<!-- ears -->
+<path fill="#f6e3ad" d="M75 66C69 63 67 70 70 76C72 80 75 80 76 78ZM125 66C131 63 133 70 130 76C128 80 125 80 124 78Z"/>
+<!-- face -->
+<path fill="#f6e3ad" d="M74 60C73 84 86 102 100 102C114 102 127 84 126 60C126 48 116 42 100 42C84 42 74 48 74 60Z"/>
+<!-- untidy hair escaping the hat -->
+<path fill="#14263a" d="M73 68C68 58 70 48 78 44L122 44C130 48 132 58 127 68L125 57L119 62L116 53L110 60L106 52L100 61L95 52L90 60L86 53L81 62L76 57Z"/>
+<!-- hat -->
+<path fill="#3f77a6" d="M72 46C78 24 92 9 110 7C121 6 130 11 142 5C137 17 128 21 118 20C123 29 126 38 128 46Z"/>
+<path fill="url(#h)" stroke="none" d="M108 8C121 6 130 11 142 5C137 17 128 21 118 20C123 29 126 38 128 46L116 46C114 34 110 24 104 18Z"/>
+<path fill="#d9a441" d="M73 42C90 36 110 36 127 42L128 48C110 43 90 43 72 48Z"/>
+<path fill="#2c5a82" d="M54 51C68 40 132 40 146 51C132 58 68 58 54 51Z"/>
+<path fill="#f7ecc6" stroke-width=".9" d="M92 20l1.8 4.2 4.2 1.8-4.2 1.800L92 32l-1.8-4.2-4.2-1.8 4.2-1.800Z"/>
+<!-- face details -->
+<path stroke-width="1.5" d="M79 60Q87 55 95 59M105 59Q113 55 121 60"/>
+<circle cx="87.5" cy="72" r="10.5" fill="#fbf3d6" stroke-width="2"/>
+<circle cx="112.5" cy="72" r="10.5" fill="#fbf3d6" stroke-width="2"/>
+<path stroke-width="2" d="M98 71Q100 68.5 102 71M77 71L72 68M123 71L128 68"/>
+<path stroke-width=".9" d="M81 67Q84 64 88 64M106 67Q109 64 113 64"/>
+<circle cx="89" cy="73" r="2.3" fill="#14263a"/>
+<circle cx="111" cy="73" r="2.3" fill="#14263a"/>
+<path stroke-width="1.2" d="M100 77L98 85Q100 87 102.5 85.5"/>
+<path stroke-width="1.4" d="M92 92Q100 96.5 109 90M109 90L111 88.5"/>
+<path stroke-width=".9" d="M80 84l.500 .5M84 87l.500 .5M79 88l.500 .5M120 84l.500 .5M116 87l.500 .5M121 88l.500 .5"/>
+<!-- open spellbook -->
+<path fill="#2c5a82" d="M56 164V138Q80 128 100 138Q120 128 144 138V164Z"/>
+<path fill="#fbf3d6" d="M60 164V139Q82 131 100 140Q118 131 140 139V164Z"/>
+<path stroke-width="1.2" d="M100 140V164"/>
+<path stroke-width=".8" d="M66 145Q80 140 94 145M66 151Q80 146 94 151M66 157Q80 152 94 157M106 145Q120 140 134 145M106 151Q114 147.5 122 148.500M106 157Q120 152 134 157"/>
+<!-- hands -->
+<path fill="#f6e3ad" d="M52 144C50 138 58 134 63 138C66 141 65 150 61 153C56 154 53 150 52 144ZM148 144C150 138 142 134 137 138C134 141 135 150 139 153C144 154 147 150 148 144Z"/>
+<path stroke-width=".8" d="M57 141L62 143M56 146L62 147.500M143 141L138 143M144 146L138 147.5"/>
+</g>
+</svg>

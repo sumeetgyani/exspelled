@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 130">
+<defs>
+<filter id="w" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.05" numOctaves="2" seed="27"/><feDisplacementMap in="SourceGraphic" scale="2.4"/></filter>
+<pattern id="h" width="3" height="3" patternUnits="userSpaceOnUse" patternTransform="rotate(-52)"><path d="M0 1.5L3 1.5" stroke="#2a1a0e" stroke-width=".65"/></pattern>
+<pattern id="x" width="3" height="3" patternUnits="userSpaceOnUse" patternTransform="rotate(-52)"><path d="M0 1.5L3 1.5M1.5 0L1.5 3" stroke="#2a1a0e" stroke-width=".6"/></pattern>
+</defs>
+<g filter="url(#w)" fill="none" stroke="#2a1a0e" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+<ellipse cx="110" cy="124" rx="80" ry="5" fill="url(#h)" stroke="none"/>
+<path d="M182 116Q194 112 196 98" stroke-width="7" /><path d="M182 116Q194 112 196 98" stroke="#f6e3ad" stroke-width="4" />
+<path d="M184 118C160 96 124 126 92 112C56 96 70 64 104 68C138 72 150 54 138 38C131 29 120 27 110 30" stroke-width="18" /><path d="M184 118C160 96 124 126 92 112C56 96 70 64 104 68C138 72 150 54 138 38C131 29 120 27 110 30" stroke="#f6e3ad" stroke-width="15" /><path d="M184 118C160 96 124 126 92 112C56 96 70 64 104 68C138 72 150 54 138 38C131 29 120 27 110 30" stroke-width="11" stroke-dasharray="0.9 5.2" stroke-linecap="butt"/>
+<path stroke-width="0.9" d="M70 92q-6 2-8 8M86 108q-2 5-8 7M150 108q4 4 10 3"/>
+<path fill="#f6e3ad" d="M106 19L110 5L115 20ZM116 21L124 9L124 25ZM126 28L137 20L133 35ZM136 40L147 36L140 48Z"/>
+<path fill="#f6e3ad" d="M116 40C104 44 86 50 74 58C92 60 110 54 120 44Z"/>
+<path fill="#2a1a0e" d="M112 36C100 38 88 42 80 48C92 48 104 44 114 40Z"/>
+<path fill="#f6e3ad" d="M116 20C100 12 78 16 62 30L94 36C102 40 112 38 118 32Z"/>
+<path fill="#f6e3ad" stroke-width="0.9" d="M72 31.500l2 10l4-9ZM84 34l1 8l4-7Z"/>
+<path fill="#f6e3ad" stroke-width="0.9" d="M82 55l1-7l3 6ZM94 53l1-6l3 5Z"/>
+<path stroke-width="1.2" d="M98 44C88 47 78 45 68 48M68 48l-7-4M68 48l-6 5"/>
+<circle cx="102" cy="25" r="4.2" fill="#f6e3ad"/><path stroke-width="1.8" d="M102 21.500L102 28.5"/>
+<path stroke-width="2.2" d="M94 20Q102 16 110 21"/>
+<path stroke-width="0.9" d="M66 29l3 1M78 22q6-3 12-3"/>
+<path stroke-width="0.9" d="M40 30q-6 4-4 10M32 48q-4 3-3 8M50 20q-4 1-6 5"/>
+<path fill="#2a1a0e" stroke-width="0.6" d="M170 26.5Q170 30 173.5 30Q170 30 170 33.5Q170 30 166.5 30Q170 30 170 26.5Z"/><path fill="#2a1a0e" stroke-width="0.6" d="M22 97Q22 100 25 100Q22 100 22 103Q22 100 19 100Q22 100 22 97Z"/>
+</g>
+</svg>

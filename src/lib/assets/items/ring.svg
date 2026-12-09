@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 120">
+<defs>
+<filter id="w" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.05" numOctaves="2" seed="8"/><feDisplacementMap in="SourceGraphic" scale="2.400"/></filter>
+<pattern id="h" width="3" height="3" patternUnits="userSpaceOnUse" patternTransform="rotate(-52)"><path d="M0 1.500L3 1.500" stroke="#2a1a0e" stroke-width=".65"/></pattern>
+<pattern id="x" width="3" height="3" patternUnits="userSpaceOnUse" patternTransform="rotate(-52)"><path d="M0 1.500L3 1.500M1.500 0L1.500 3" stroke="#2a1a0e" stroke-width=".6"/></pattern>
+</defs>
+<g filter="url(#w)" fill="none" stroke="#2a1a0e" stroke-width="1.500" stroke-linecap="round" stroke-linejoin="round">
+<ellipse cx="80" cy="110" rx="30" ry="4" fill="url(#h)" stroke="none"/>
+<path fill="#f6e3ad" fill-rule="evenodd" d="M80 44A31 31 0 1 0 80.1 44ZM80 52A23 23 0 1 1 79.9 52Z"/>
+<clipPath id="rc"><rect x="80" y="60" width="50" height="60"/></clipPath>
+<path fill="url(#h)" stroke="none" clip-path="url(#rc)" fill-rule="evenodd" d="M80 46.500A28.5 28.5 0 1 0 80.1 46.500ZM80 50A25 25 0 1 1 79.9 50Z"/>
+<path stroke-width="0.9" d="M60.5 63A23 23 0 0 0 62 90M63.5 66A20 20 0 0 0 64 86"/>
+<path stroke-width="0.9" d="M55 92l-3 3M62 99l-2 4M71 103.500l-1 4M89 103.500l1 4M98 99l2 4M105 92l3 3M52 75l-4 0M108 75l4 0"/>
+<path fill="#f6e3ad" d="M70 46L66 36L73 26L87 26L94 36L90 46Z"/>
+<path fill="#f6e3ad" d="M66 36L73 26L87 26L94 36L80 50Z"/>
+<path stroke-width="0.9" d="M66 36L94 36M73 26L76 36L80 50M87 26L84 36L80 50"/>
+<path fill="url(#h)" stroke="none" d="M84 36L94 36L80 50Z"/>
+<path stroke-width="0.9" d="M60.0 34.0L54.0 34.0M64.7 21.1L57.0 14.7M76.5 14.3L75.5 8.4M90.0 16.7L95.0 8.0M98.8 27.2L104.4 25.1M98.8 40.8L108.2 44.3M90.0 51.3L93.0 56.5M76.5 53.7L74.8 63.5M64.7 46.9L60.1 50.7" clip-path="url(#rt)"/>
+<clipPath id="rt"><rect x="0" y="0" width="160" height="40"/></clipPath>
+<path fill="#2a1a0e" stroke-width="0.6" d="M38 38Q38 44 44 44Q38 44 38 50Q38 44 32 44Q38 44 38 38Z"/><path fill="#2a1a0e" stroke-width="0.6" d="M126 53Q126 58 131 58Q126 58 126 63Q126 58 121 58Q126 58 126 53Z"/><path fill="#2a1a0e" stroke-width="0.6" d="M118 20.5Q118 24 121.5 24Q118 24 118 27.5Q118 24 114.5 24Q118 24 118 20.5Z"/><path fill="#2a1a0e" stroke-width="0.6" d="M34 83Q34 86 37 86Q34 86 34 89Q34 86 31 86Q34 86 34 83Z"/>
+</g>
+</svg>

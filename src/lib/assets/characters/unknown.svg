@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 160">
+<defs>
+<filter id="w" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.05" numOctaves="2" seed="31"/><feDisplacementMap in="SourceGraphic" scale="2.4"/></filter>
+<pattern id="h" width="3" height="3" patternUnits="userSpaceOnUse" patternTransform="rotate(-52)"><path d="M0 1.5L3 1.5" stroke="#2a1a0e" stroke-width=".65"/></pattern>
+<pattern id="x" width="3" height="3" patternUnits="userSpaceOnUse" patternTransform="rotate(-52)"><path d="M0 1.5L3 1.5M1.5 0L1.5 3" stroke="#2a1a0e" stroke-width=".6"/></pattern>
+</defs>
+<g filter="url(#w)" fill="none" stroke="#2a1a0e" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+<!-- cloak and shoulders -->
+<path fill="#f6e3ad" d="M22 162C24 128 44 112 72 106L128 106C156 112 176 128 178 162Z"/>
+<path fill="url(#h)" stroke="none" d="M22 162C24 128 44 112 72 106L84 112C58 122 46 138 44 162ZM178 162C176 128 156 112 128 106L116 112C142 122 154 138 156 162Z"/>
+<path stroke-width="1" d="M84 112C58 122 46 138 44 162M116 112C142 122 154 138 156 162M100 124V162"/>
+<!-- hood -->
+<path fill="#f6e3ad" d="M100 14C66 16 50 46 54 80C56 98 64 110 76 118C88 124 112 124 124 118C136 110 144 98 146 80C150 46 134 16 100 14Z"/>
+<path fill="url(#h)" stroke="none" d="M100 14C66 16 50 46 54 80C56 98 64 110 76 118C68 100 66 82 68 64C70 44 82 28 100 24Z"/>
+<!-- shadowed face opening -->
+<path fill="url(#x)" d="M100 34C80 36 70 54 72 76C74 96 84 110 100 112C116 110 126 96 128 76C130 54 120 36 100 34Z"/>
+<path stroke-width="1" d="M100 14C104 22 104 28 100 34M62 52C58 64 58 78 62 92M138 52C142 64 142 78 138 92"/>
+<!-- clasp -->
+<path fill="#f6e3ad" d="M100 114l7 8-7 8-7-8Z"/>
+</g>
+<!-- the unknown -->
+<text x="100" y="88" text-anchor="middle" font-family="Georgia, serif" font-size="40" font-weight="bold" fill="#f6e3ad" stroke="#2a1a0e" stroke-width="1.2" paint-order="stroke">?</text>
+</svg>
