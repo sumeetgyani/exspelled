@@ -27,18 +27,6 @@
 	<div class="pointer-events-none absolute inset-[6px] rounded-[9px] border border-blood/80"></div>
 	<div class="pointer-events-none absolute inset-[9px] rounded-[6px] border border-blood/35"></div>
 
-	<!-- enemy sigil -->
-	<div
-		class="absolute top-[13px] left-[13px] flex h-[29px] w-[29px] items-center justify-center rounded-full border border-ink/80 text-ink"
-		title="Enemy"
-	>
-		<svg viewBox="0 0 24 24" class="h-[19px] w-[19px]" fill="currentColor" aria-hidden="true">
-			<path
-				d="M4 3c1 3.5 2.5 5.5 5 6.5-1.3 1-2 2.5-2 4.3 0 1.600.7 2.8 1.8 3.600V20c0 .6.4 1 1 1h4.400c.6 0 1-.4 1-1v-2.600c1.1-.8 1.8-2 1.8-3.6 0-1.8-.7-3.3-2-4.3 2.5-1 4-3 5-6.5-2.5 1.5-4.5 2.5-6.3 2.800C13.2 5.5 12.6 5.4 12 5.400s-1.200.1-1.700.4C8.5 5.5 6.5 4.5 4 3Zm5.8 9.200a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3Zm4.4 0a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3Z"
-			/>
-		</svg>
-	</div>
-
 	<!-- compass bearing, for enemies tied to a location -->
 	{#if enemy.location}
 		<div
