@@ -1,7 +1,7 @@
 <script>
 	import RulesText from './RulesText.svelte';
 
-	/** @type {{ chapterCardView?: 'intro' | 'conclusion' | null, chapterCards?: { intro: string, conclusion: string } }} */
+	/** @type {{ chapterCardView?: 'intro' | 'conclusion' | null, chapterCards?: { intro: string, conclusion: string, conclusionImage?: string } }} */
 	let { chapterCardView = null, chapterCards } = $props();
 
 	// `cube` is the colour of the marker cube that sits on the current value
@@ -88,6 +88,9 @@
 					stroke-linecap="round"
 				/>
 			</svg>
+			{#if chapterCardView === 'conclusion' && chapterCards?.conclusionImage}
+				<img src={chapterCards.conclusionImage} alt="" class="h-[230px] w-[230px] shrink-0" />
+			{/if}
 			<p class="font-flavor text-[17px] leading-[1.35] text-pretty">
 				{chapterCardView === 'intro' ? chapterCards?.intro : chapterCards?.conclusion}
 			</p>

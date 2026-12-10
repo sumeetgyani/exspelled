@@ -15,6 +15,8 @@
 	import HandRankings from '../HandRankings.svelte';
 	import wands from '../../data/wands.js';
 	import WandCard from '../WandCard.svelte';
+	import JumboCard from '../JumboCard.svelte';
+	import chapter1Cards from '../../data/chapter1Cards.js';
 	import { storyThemes } from '$lib/storyThemes.js';
 
 	const [forest, castle] = /** @type {import('$lib/storyThemes.js').StoryTheme[]} */ (storyThemes);
@@ -55,5 +57,9 @@
 		{#each wands as wand}
 			<WandCard {wand} />
 		{/each}
+	</section>
+	<section id="chapter-cards" class="flex flex-wrap content-start gap-6">
+		<JumboCard chapterCardView="intro" chapterCards={chapter1Cards} />
+		<JumboCard chapterCardView="conclusion" chapterCards={chapter1Cards} />
 	</section>
 </div>

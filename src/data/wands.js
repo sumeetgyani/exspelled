@@ -29,6 +29,6 @@ const passive = 'If your hand contains two or more 1s, stun the enemy';
 export default [
 	{ name: 'Ol’ Reliable', image: olReliable, theme: themeOf('Hugo'), cast, passive },
 	{ name: 'Death eater', image: deathEater, theme: themeOf('Mahone'), cast, passive },
-	{ name: 'Staff', image: staff, theme: themeOf('Sara'), cast, passive },
+	{ name: 'Rootwhisper', image: staff, theme: themeOf('Sara'), cast, passive },
 	{ name: 'Matchstick', image: matchstick, theme: themeOf('Mai'), cast, passive }
 ];

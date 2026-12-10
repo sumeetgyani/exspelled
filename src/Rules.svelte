@@ -14,7 +14,8 @@
 		<p>You attack first unless stated otherwise</p>
 		<p><span class="font-bold">1.</span> Roll 5 dice</p>
 		<p>
-			<span class="font-bold">2.</span> Choose to skip or apply one of the hands in your skill (e.g. Balanced)
+			<span class="font-bold">2.</span> Choose one hand from the Spell Rankings card that your dice make
+			and deal its damage, or skip your attack
 		</p>
 		<p>
 			<span class="font-bold">3a.</span> If enemy is not defeated, they do any attack effects they have
@@ -33,5 +34,10 @@
 	<section>
 		<p class="text-sm font-semibold tracking-wide text-sky-600 uppercase">General Rules</p>
 		<p>You can spend 1 energy at any time to reroll and number of dice (in or out of combat)</p>
+	</section>
+
+	<section>
+		<p class="text-sm font-semibold tracking-wide text-sky-600 uppercase">Glossary</p>
+		<p><span class="font-bold">Stun:</span> The enemy skips their next attack.</p>
 	</section>
 </div>

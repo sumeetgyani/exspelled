@@ -3,6 +3,18 @@
 	<head>
 		<meta charset="utf-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<script>
+			// The cards are fixed pixel sizes (they match the physical components), so
+			// rather than reflowing them, have small screens lay the page out at a
+			// width the layout is built for and let the browser scale it to fit:
+			// 400px for the single-column phone layout, 1540px for the full table.
+			(function () {
+				var w = Math.min(screen.width, screen.height * 10);
+				var width = w < 768 ? 400 : w < 1540 ? 1540 : 0;
+				if (width)
+					document.querySelector('meta[name="viewport"]').setAttribute('content', 'width=' + width);
+			})();
+		</script>
 		<meta name="text-scale" content="scale" />
 		%sveltekit.head%
 	</head>

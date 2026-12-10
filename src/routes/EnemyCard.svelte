@@ -1,5 +1,6 @@
 <script>
 	import RulesText from './RulesText.svelte';
+	import { secondaryPress } from '$lib/secondaryPress.js';
 
 	/**
 	 * @type {{ enemy: import('$lib/enemies.svelte.js').Enemy & { location?: string }, onreturn?: () => void }}
@@ -18,10 +19,7 @@
 <div
 	class="relative card-vertical overflow-hidden parchment"
 	style="--color-parchment: #cfa468; --color-parchment-light: #e8cf9c; --tx: {offset.x}px; --ty: {offset.y}px;"
-	oncontextmenu={(e) => {
-		e.preventDefault();
-		onreturn?.();
-	}}
+	use:secondaryPress={() => onreturn?.()}
 >
 	<!-- hand-ruled double frame, in blood -->
 	<div class="pointer-events-none absolute inset-[6px] rounded-[9px] border border-blood/80"></div>

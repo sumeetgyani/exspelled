@@ -14,8 +14,9 @@
 	import CompassCard from './CompassCard.svelte';
 	import Rules from '../Rules.svelte';
 	import { shuffle } from '$lib/shuffle.js';
-	import { resetItems } from '$lib/items.svelte.js';
-	import { resetEnemies, revealAllEnemies } from '$lib/enemies.svelte.js';
+	import { items, resetItems } from '$lib/items.svelte.js';
+	import { enemies, resetEnemies, revealAllEnemies } from '$lib/enemies.svelte.js';
+	import { secondaryPress } from '$lib/secondaryPress.js';
 	import { dice, rerollDie, rollDice } from '$lib/dice.svelte.js';
 	import chapter1Locations from '../data/chapter1Locations.js';
 	import chapter2Locations from '../data/chapter2Locations.js';
@@ -64,6 +65,38 @@
 		if (chapterIndex === 1) revealAllEnemies();
 	}
 
+	// On phones the table doesn't fit, so it's split into tabs and only one
+	// group of components shows at a time. All of the `max-md:` classes below
+	// belong to that layout; from `md` up everything is on the table at once.
+	const tabs = /** @type {const} */ ([
+		{ id: 'story', label: 'Story' },
+		{ id: 'tracker', label: 'Tracker' },
+		{ id: 'fight', label: 'Fight' },
+		{ id: 'hero', label: 'Hero' }
+	]);
+	/** @type {(typeof tabs)[number]['id']} */
+	let tab = $state('story');
+
+	/** @param {(typeof tabs)[number]['id']} next */
+	function showTab(next) {
+		tab = next;
+		window.scrollTo(0, 0);
+	}
+
+	/**
+	 * Classes for an element that already has a box: hidden on phones unless its tab is open.
+	 * @param {(typeof tabs)[number]['id']} t
+	 */
+	const only = (t) => (tab === t ? '' : 'max-md:hidden');
+
+	/**
+	 * Classes for a `contents` wrapper: on phones it becomes a centred box when
+	 * its tab is open (so it can be ordered) and is hidden otherwise.
+	 * @param {(typeof tabs)[number]['id']} t
+	 */
+	const pane = (t) =>
+		tab === t ? 'max-md:flex max-md:flex-col max-md:items-center' : 'max-md:hidden';
+
 	/** @param {number} newChapter */
 	function changeChapter(newChapter) {
 		chapterIndex = newChapter;
@@ -74,11 +107,22 @@
 	}
 </script>
 
-<div class="flex min-h-screen w-full flex-col items-center justify-center gap-8 bg-stone-100 py-8">
-	<div class="flex w-[1478px] flex-col items-start gap-8">
-		<div class="flex items-start gap-12" style="perspective: 1500px;">
-			<JumboCard {chapterCardView} {chapterCards} />
-			<div class="flex flex-col items-center gap-2">
+<div
+	class="flex min-h-screen w-full flex-col items-center justify-center gap-8 bg-stone-100 py-8 max-md:justify-start max-md:pt-[10px] max-md:pb-[140px]"
+>
+	<div
+		class="flex w-[1478px] flex-col items-start gap-8 max-md:w-full max-md:items-center max-md:gap-5"
+	>
+		<div class="flex items-start gap-12 max-md:contents" style="perspective: 1500px;">
+			<!-- the intro/conclusion replaces the tracker, so on phones it also shows under the story controls -->
+			<div
+				class="contents {tab === 'tracker' || (tab === 'story' && chapterCardView)
+					? 'max-md:order-3 max-md:block'
+					: 'max-md:hidden'}"
+			>
+				<JumboCard {chapterCardView} {chapterCards} />
+			</div>
+			<div class="flex flex-col items-center gap-2 max-md:order-1 {only('story')}">
 				<div class="relative card-horizontal">
 					{#if deck.length > 0}
 						{#each Array(Math.min(deck.length - 1, 3)) as _, i (i)}
@@ -143,13 +187,7 @@
 								>
 									<div class="text-6xl text-yellow-300">★</div>
 								</div>
-								<div
-									class="face face-front"
-									oncontextmenu={(e) => {
-										e.preventDefault();
-										returnRevealedToBottom();
-									}}
-								>
+								<div class="face face-front" use:secondaryPress={returnRevealedToBottom}>
 									{#if theme}
 										<StoryCard card={revealed[0]} {theme} />
 									{:else}
@@ -166,79 +204,142 @@
 				</div>
 				<p class="table-label">Revealed: {revealed.length}</p>
 			</div>
-			<div class="flex flex-col items-center gap-2">
-				<ItemDeck />
-				<select
-					value={chapterIndex}
-					onchange={(e) => changeChapter(Number(e.currentTarget.value))}
-					class="w-full select-silver"
+			<div class="flex flex-col items-center gap-2 max-md:contents">
+				<div class="contents max-md:order-3 {pane('hero')}">
+					<ItemDeck />
+				</div>
+				<div
+					class="flex w-full flex-col items-center gap-2 max-md:order-2 max-md:w-[264px] {only(
+						'story'
+					)}"
 				>
-					<option value={0}>Chapter 1</option>
-					<option value={1}>Chapter 2</option>
-					<option value={2}>Chapter 3</option>
-				</select>
-				<button
-					onclick={() => (chapterCardView = chapterCardView === 'intro' ? null : 'intro')}
-					class="table-button {chapterCardView === 'intro' ? 'table-button-on' : ''}"
-					>{chapterCardView === 'intro' ? 'Hide intro' : 'Show intro'}</button
+					<select
+						value={chapterIndex}
+						onchange={(e) => changeChapter(Number(e.currentTarget.value))}
+						class="w-full select-silver"
+					>
+						<option value={0}>Chapter 1</option>
+						<option value={1}>Chapter 2</option>
+						<option value={2}>Chapter 3</option>
+					</select>
+					<button
+						onclick={() => (chapterCardView = chapterCardView === 'intro' ? null : 'intro')}
+						class="table-button {chapterCardView === 'intro' ? 'table-button-on' : ''}"
+						>{chapterCardView === 'intro' ? 'Hide intro' : 'Show intro'}</button
+					>
+					<button
+						onclick={() =>
+							(chapterCardView = chapterCardView === 'conclusion' ? null : 'conclusion')}
+						class="table-button {chapterCardView === 'conclusion' ? 'table-button-on' : ''}"
+						>{chapterCardView === 'conclusion' ? 'Hide conclusion' : 'Show conclusion'}</button
+					>
+
+					<button onclick={() => rulesDialog.showModal()} class="table-button">View Rules</button>
+				</div>
+
+				<!-- on phones this is a bar pinned above the tabs while you fight -->
+				<div
+					class="flex w-full flex-col items-center gap-2 max-md:fixed max-md:inset-x-0 max-md:bottom-[52px] max-md:z-20 max-md:flex-row max-md:justify-center max-md:border-t max-md:border-ink/25 max-md:bg-stone-100 max-md:px-2 max-md:py-[8px] {only(
+						'fight'
+					)}"
 				>
-				<button
-					onclick={() => (chapterCardView = chapterCardView === 'conclusion' ? null : 'conclusion')}
-					class="table-button {chapterCardView === 'conclusion' ? 'table-button-on' : ''}"
-					>{chapterCardView === 'conclusion' ? 'Hide conclusion' : 'Show conclusion'}</button
-				>
+					<button
+						onclick={rollDice}
+						class="table-button table-button-primary max-md:h-12 max-md:w-auto max-md:shrink-0 max-md:px-3"
+						>Roll dice</button
+					>
 
-				<button onclick={() => rulesDialog.showModal()} class="table-button">View Rules</button>
-
-				<button onclick={rollDice} class="table-button table-button-primary">Roll dice</button>
-			</div>
-			{#if chapterIndex === 1}
-				<CompassCard />
-			{:else}
-				<EnemiesDeck />
-			{/if}
-		</div>
-
-		<div class="w-full overflow-x-auto">
-			<div class="flex items-start gap-4">
-				{#if dice.results.length > 0}
-					<div class="flex flex-col gap-2">
+					<!-- always reserves room for five dice so rolling doesn't shift the table -->
+					<div class="flex h-12 w-[264px] justify-center gap-[6px]">
 						{#each dice.results as result, i (i)}
 							<button
 								onclick={() => rerollDie(i)}
-								class="flex h-12 w-12 cursor-pointer items-center justify-center rounded-lg border border-ink bg-[#f4ead0] font-body text-2xl font-bold text-ink shadow-[inset_0_-3px_0_rgb(42_26_14/0.18),inset_0_2px_0_rgb(255_255_255/0.6),0_2px_4px_rgb(0_0_0/0.5)] hover:bg-[#fff6dc]"
+								class="flex h-12 w-12 shrink-0 cursor-pointer items-center justify-center rounded-lg border border-ink bg-[#f4ead0] font-body text-2xl font-bold text-ink shadow-[inset_0_-3px_0_rgb(42_26_14/0.18),inset_0_2px_0_rgb(255_255_255/0.6),0_2px_4px_rgb(0_0_0/0.5)] hover:bg-[#fff6dc]"
 								aria-label="Reroll die {i + 1}"
 							>
 								{result}
 							</button>
 						{/each}
 					</div>
+				</div>
+			</div>
+			<div class="contents max-md:order-1 {pane('fight')}">
+				{#if chapterIndex === 1}
+					<CompassCard />
+				{:else}
+					<EnemiesDeck />
 				{/if}
-				<HandRankings />
-				<Character />
-				<Wand />
-				<OwnedItems />
+			</div>
+		</div>
+
+		{#snippet revealedEnemies()}
+			<!-- on phones: one row you swipe through sideways -->
+			<div
+				class="contents {tab === 'fight' && enemies.revealed.length > 0
+					? 'max-md:order-2 max-md:flex max-md:w-full max-md:gap-3 max-md:overflow-x-auto max-md:px-[10px] max-md:pb-2 max-md:[&>*:first-child]:ml-auto max-md:[&>*:last-child]:mr-auto'
+					: 'max-md:hidden'}"
+			>
+				<Enemies />
+			</div>
+		{/snippet}
+
+		<div class="w-full overflow-x-auto max-md:contents">
+			<div class="flex items-start gap-4 max-md:contents">
+				<div class="contents max-md:order-3 {pane('fight')}">
+					<HandRankings />
+				</div>
+				<div class="contents max-md:order-1 {pane('hero')}">
+					<Character />
+				</div>
+				<div class="contents max-md:order-2 {pane('hero')}">
+					<Wand />
+				</div>
+				<div
+					class="contents {tab === 'hero' && items.owned.length > 0
+						? 'max-md:order-4 max-md:flex max-md:flex-wrap max-md:justify-center max-md:gap-2'
+						: 'max-md:hidden'}"
+				>
+					<OwnedItems />
+				</div>
 				{#if chapterIndex !== 1}
-					<Enemies />
+					{@render revealedEnemies()}
 				{/if}
 			</div>
 		</div>
 		{#if chapterIndex === 1}
-			<div class="w-full overflow-x-auto">
-				<div class="flex items-start gap-4">
-					<Enemies />
+			<div class="w-full overflow-x-auto max-md:contents">
+				<div class="flex items-start gap-4 max-md:contents">
+					{@render revealedEnemies()}
 				</div>
 			</div>
 		{/if}
 	</div>
 </div>
 
+<!-- phone-only tab bar -->
+<nav
+	class="fixed inset-x-0 bottom-0 z-30 hidden h-[52px] grid-cols-4 border-t border-[#d9a441]/60 bg-[#38241a] max-md:grid"
+	aria-label="Sections"
+>
+	{#each tabs as t (t.id)}
+		<button
+			onclick={() => showTab(t.id)}
+			aria-current={tab === t.id ? 'page' : undefined}
+			class="cursor-pointer font-body text-[15px] font-medium {tab === t.id
+				? 'bg-[#573a22] text-[#f7e3ae] shadow-[inset_0_3px_0_#d9a441]'
+				: 'text-[#f0dfb4]/65'}"
+		>
+			{t.label}
+		</button>
+	{/each}
+</nav>
+
 <dialog
 	bind:this={rulesDialog}
 	onclick={(e) => {
 		if (e.target === rulesDialog) rulesDialog.close();
 	}}
-	class="fixed inset-0 m-auto rounded-lg p-6 backdrop:bg-black/50"
+	class="fixed inset-0 m-auto max-h-[90dvh] max-w-[calc(100vw-1rem)] overflow-y-auto rounded-lg p-6 backdrop:bg-black/50"
 >
 	<Rules />
 	<button onclick={() => rulesDialog.close()} class="mt-4 border px-2 py-1 text-sm"
