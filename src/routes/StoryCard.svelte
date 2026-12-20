@@ -1,30 +1,41 @@
 <script>
 	import { storyIcons } from '$lib/storyIcons.js';
 	import RulesText from './RulesText.svelte';
+	import ProgressBadge from './ProgressBadge.svelte';
 
 	/**
-	 * A story card in its chapter's look. The left half is what happens now;
-	 * the right half is what happens if the card was delayed and has come
-	 * round again.
+	 * A one-sided story card in its chapter's look. Day and night cards differ
+	 * only in styling: night marks what used to be the delayed side of a card.
 	 * @type {{
-	 *   card: { name: string, type: string, side1: string, side2?: string },
+	 *   card: { name: string, type: string, side: string, text: string, progress: number },
 	 *   theme: import('$lib/storyThemes.js').StoryTheme
 	 * }}
 	 */
 	let { card, theme } = $props();
 
-	/** @param {import('$lib/storyThemes.js').SideColours} side */
-	const sideStyle = (side) =>
-		`color: ${side.ink}; --label: ${side.label}; --glyph-ink: ${side.ink}; --glyph-hollow: ${side.hollow};` +
-		(side.energy ? ` --glyph-energy: ${side.energy};` : '');
+	let night = $derived(card.side === 'night');
+	let colours = $derived(night ? theme.later : theme.now);
+	let textStyle = $derived(
+		`color: ${colours.ink}; --glyph-ink: ${colours.ink}; --glyph-hollow: ${colours.hollow};` +
+			(colours.energy ? ` --glyph-energy: ${colours.energy};` : '')
+	);
 </script>
 
-<div class="story relative card-horizontal overflow-hidden" style="--edge: {theme.edge};">
-	<img class="absolute inset-0 h-full w-full" src={theme.front} alt="" />
+<div
+	class="story relative overflow-hidden {theme.vertical
+		? 'vertical card-vertical'
+		: 'card-horizontal'}"
+	style="--edge: {theme.edge};"
+>
+	<img
+		class="absolute inset-0 h-full w-full"
+		src={night ? theme.front.night : theme.front.day}
+		alt=""
+	/>
 
 	<!-- name board -->
 	<div
-		class="absolute top-[9px] left-[116px] flex h-[34px] w-[149px] flex-col items-center justify-center"
+		class="name absolute top-[9px] flex h-[34px] w-[149px] flex-col items-center justify-center"
 		style="color: {theme.nameInk};"
 	>
 		<h3
@@ -45,7 +56,7 @@
 
 	<!-- event symbol -->
 	<div
-		class="absolute top-[148px] left-[190.5px] flex h-[38px] w-[38px] -translate-x-1/2 -translate-y-1/2 items-center justify-center"
+		class="symbol absolute flex h-[38px] w-[38px] -translate-x-1/2 -translate-y-1/2 items-center justify-center"
 		style="color: {theme.iconInk};"
 		title={card.type}
 	>
@@ -59,24 +70,16 @@
 		</svg>
 	</div>
 
-	<!-- now -->
-	<div class="side left-[23px]" style={sideStyle(theme.now)}>
-		<p class="side-label">Now</p>
-		<p class="side-text"><span><RulesText text={card.side1.trim()} /></span></p>
-	</div>
+	<p class="card-text" style={textStyle}>
+		<span><RulesText text={card.text.trim()} /></span>
+	</p>
 
-	<!-- if delayed -->
-	<div class="side left-[232px]" style={sideStyle(theme.later)}>
-		{#if card.side2}
-			<p class="side-label">If delayed</p>
-			<p class="side-text"><span><RulesText text={card.side2.trim()} /></span></p>
-		{:else}
-			<p class="side-label opacity-60">No way round</p>
-			<p class="side-text font-flavor text-[13px] italic opacity-60">
-				<span>This card cannot be delayed. You must face it now.</span>
-			</p>
-		{/if}
-	</div>
+	<ProgressBadge
+		class="progress -translate-x-1/2 -translate-y-1/2"
+		value={card.progress}
+		bg={theme.iconBg}
+		ink={theme.iconInk}
+	/>
 </div>
 
 <style>
@@ -85,32 +88,50 @@
 			0 1px 2px color-mix(in srgb, var(--edge) 50%, transparent),
 			0 6px 14px -6px color-mix(in srgb, var(--edge) 55%, transparent);
 	}
-	.side {
+	/* landscape layout (chapters still on the wide cards) */
+	.name {
+		left: 116px;
+	}
+	.symbol {
+		top: 82px;
+		left: 190.5px;
+	}
+	.story :global(.progress) {
+		top: 241px;
+		left: 190.5px;
+	}
+	.card-text {
 		position: absolute;
-		top: 50px;
-		width: 126px;
-		height: 186px;
-		display: flex;
-		flex-direction: column;
-		align-items: center;
-	}
-	.side-label {
-		color: var(--label);
-		font-family: var(--font-display);
-		font-size: 13px;
-		line-height: 1;
-		letter-spacing: 0.14em;
-	}
-	.side-text {
-		flex: 1;
-		min-height: 0;
+		top: 124px;
+		left: 50px;
+		width: 281px;
+		height: 100px;
 		display: flex;
 		align-items: center;
+		justify-content: center;
 		text-align: center;
 		font-family: var(--font-body);
 		font-weight: 500;
-		font-size: 13.5px;
-		line-height: 1.2;
+		font-size: 16px;
+		line-height: 1.25;
 		text-wrap: pretty;
+	}
+	/* portrait layout */
+	.vertical .name {
+		left: 61.5px;
+	}
+	.vertical .symbol {
+		top: 95px;
+		left: 136px;
+	}
+	.vertical :global(.progress) {
+		top: 347px;
+		left: 136px;
+	}
+	.vertical .card-text {
+		top: 140px;
+		left: 30px;
+		width: 212px;
+		height: 180px;
 	}
 </style>

@@ -9,6 +9,7 @@
 <linearGradient id="brass" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ecd48c"/><stop offset=".5" stop-color="#d0aa52"/><stop offset="1" stop-color="#b48a36"/></linearGradient>
 <radialGradient id="well" cx="50%" cy="38%" r="75%"><stop offset="0" stop-color="#3b4868"/><stop offset=".6" stop-color="#1b2132"/><stop offset="1" stop-color="#0e121c"/></radialGradient>
 </defs>
+<defs><clipPath id="half"><rect x="0" y="0" width="190.5" height="272"/></clipPath><g id="art">
 <rect width="381" height="272" fill="#2a2d36"/>
 <path fill="url(#torchlit)" d="M12 12L190.5 12L190.5 260L12 260Z"/>
 <path fill="url(#gloom)" d="M190.5 12L369 12L369 260L190.5 260Z"/>
@@ -39,16 +40,17 @@
 <path stroke-width=".7" d="M12 241L27 241M12 250L42 250M27 241L27 260M42 250L42 260"/>
 <path fill="#2b3247" stroke-width="1.2" d="M369 260L369 232L354 232L354 241L339 241L339 250L324 250L324 260Z"/>
 <path stroke="#0b0e16" stroke-width=".7" d="M369 241L354 241M369 250L339 250M354 241L354 260M339 250L339 260"/>
-<!-- the pillar that parts now from later -->
-<path fill="#9a9ea6" stroke-width="1.3" d="M185 50L196 50L196 254L185 254Z"/>
-<path fill="#6f7480" stroke="none" opacity=".6" d="M192 50L196 50L196 254L192 254Z"/>
-<path fill="#8d929b" stroke-width="1.3" d="M180 43L201 43L198 51L183 51ZM183 253L198 253L201 260L180 260Z"/>
-<path stroke-width=".7" d="M185 82L196 82M185 112L196 112M185 196L196 196M185 226L196 226"/>
+</g></g></defs>
+<use href="#art" clip-path="url(#half)"/>
+<use href="#art" clip-path="url(#half)" transform="matrix(-1 0 0 1 381 0)"/>
+<g filter="url(#w)" fill="none" stroke="#171922" stroke-width="1" stroke-linecap="round" stroke-linejoin="round">
+<g transform="translate(0 -66)">
 <!-- iron-bound boss for the card's event symbol -->
 <circle cx="190.5" cy="148" r="30" fill="#3a3d46" stroke-width="1.5"/>
 <circle cx="215.7" cy="158.3" r="1.3" fill="#9a9ea6" stroke-width=".5"/><circle cx="201" cy="173.1" r="1.3" fill="#9a9ea6" stroke-width=".5"/><circle cx="180.2" cy="173.2" r="1.3" fill="#9a9ea6" stroke-width=".5"/><circle cx="165.4" cy="158.5" r="1.3" fill="#9a9ea6" stroke-width=".5"/><circle cx="165.3" cy="137.7" r="1.3" fill="#9a9ea6" stroke-width=".5"/><circle cx="180" cy="122.9" r="1.3" fill="#9a9ea6" stroke-width=".5"/><circle cx="200.8" cy="122.8" r="1.3" fill="#9a9ea6" stroke-width=".5"/><circle cx="215.6" cy="137.5" r="1.3" fill="#9a9ea6" stroke-width=".5"/>
 <circle cx="190.5" cy="148" r="24.5" fill="#ece6d2" stroke-width="1.5"/>
 <circle cx="190.5" cy="148" r="21.5" stroke-width=".6"/>
+</g>
 <!-- brass nameplate -->
 <path fill="url(#brass)" stroke-width="1.6" d="M119 9L262 9Q265 9 265 12L265 40Q265 43 262 43L119 43Q116 43 116 40L116 12Q116 9 119 9Z"/>
 <path stroke="#7a5a1e" stroke-width=".7" d="M128 12.5L253 12.5Q256 12.5 256 15.5L256 36.5Q256 39.5 253 39.5L128 39.5Q125 39.5 125 36.5L125 15.5Q125 12.5 128 12.5Z"/>

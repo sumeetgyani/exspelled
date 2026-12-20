@@ -1,16 +1,19 @@
-import forestFront from '$lib/assets/chapter1/story-front.svg';
+import forestDay from '$lib/assets/chapter1/story-front-day.svg';
+import forestNight from '$lib/assets/chapter1/story-front-night.svg';
 import forestBack from '$lib/assets/chapter1/story-back.svg';
-import castleFront from '$lib/assets/chapter2/story-front.svg';
+import castleDay from '$lib/assets/chapter2/story-front-day.svg';
+import castleNight from '$lib/assets/chapter2/story-front-night.svg';
 import castleBack from '$lib/assets/chapter2/story-back.svg';
 
 /**
  * One look per chapter for the story cards. The artwork is a full-card SVG;
- * the colours here are for the text and symbols laid over it. `now` is the
- * left (immediate) half, `later` the right (delayed) half.
+ * the colours here are for the text and symbols laid over it. Every card is
+ * one-sided; `now` styles day cards and `later` styles night cards (what used
+ * to be the immediate and delayed halves of a two-sided card).
  *
  * @typedef {{ ink: string, label: string, hollow: string, energy?: string }} SideColours
  * @typedef {{
- *   front: string, back: string, numeral: string, title: string,
+ *   vertical: boolean, front: { day: string, night: string }, back: string, numeral: string, title: string,
  *   nameInk: string, typeInk: string, iconInk: string, iconBg: string,
  *   now: SideColours, later: SideColours, backInk: string,
  *   stackBack: string, stackFront: string, edge: string
@@ -21,7 +24,8 @@ import castleBack from '$lib/assets/chapter2/story-back.svg';
 export const storyThemes = [
 	// Chapter 1: sunlit meadow now, moonlit wood later
 	{
-		front: forestFront,
+		vertical: true,
+		front: { day: forestDay, night: forestNight },
 		back: forestBack,
 		numeral: 'I',
 		title: 'The Enchanted Forest',
@@ -38,7 +42,8 @@ export const storyThemes = [
 	},
 	// Chapter 2: torchlit landing now, the dark of the stairwell later
 	{
-		front: castleFront,
+		vertical: false,
+		front: { day: castleDay, night: castleNight },
 		back: castleBack,
 		numeral: 'II',
 		title: 'The Shifting Stairs',

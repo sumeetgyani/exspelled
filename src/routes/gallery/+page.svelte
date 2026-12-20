@@ -28,7 +28,7 @@
 		{#each chapter1Locations as card}
 			<StoryCard {card} theme={forest} />
 		{/each}
-		<div class="card-horizontal"><StoryCardBack theme={forest} /></div>
+		<div class="card-vertical"><StoryCardBack theme={forest} /></div>
 	</section>
 	<section class="flex flex-wrap content-start gap-6">
 		{#each chapter2Locations as card}

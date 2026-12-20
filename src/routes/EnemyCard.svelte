@@ -1,5 +1,6 @@
 <script>
 	import RulesText from './RulesText.svelte';
+	import ProgressBadge from './ProgressBadge.svelte';
 	import { secondaryPress } from '$lib/secondaryPress.js';
 
 	/**
@@ -24,6 +25,16 @@
 	<!-- hand-ruled double frame, in blood -->
 	<div class="pointer-events-none absolute inset-[6px] rounded-[9px] border border-blood/80"></div>
 	<div class="pointer-events-none absolute inset-[9px] rounded-[6px] border border-blood/35"></div>
+
+	<!-- progress, for enemies shuffled into a chapter deck -->
+	{#if enemy.progress}
+		<ProgressBadge
+			class="top-[11px] left-[11px]"
+			value={enemy.progress}
+			bg="var(--color-parchment-light)"
+			ink="var(--color-ink)"
+		/>
+	{/if}
 
 	<!-- compass bearing, for enemies tied to a location -->
 	{#if enemy.location}

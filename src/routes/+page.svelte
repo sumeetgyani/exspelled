@@ -11,12 +11,12 @@
 	import ItemDeck from './ItemDeck.svelte';
 	import Enemies from './Enemies.svelte';
 	import EnemiesDeck from './EnemiesDeck.svelte';
+	import EnemyCard from './EnemyCard.svelte';
 	import CompassCard from './CompassCard.svelte';
 	import Rules from '../Rules.svelte';
 	import { shuffle } from '$lib/shuffle.js';
 	import { items, resetItems } from '$lib/items.svelte.js';
 	import { enemies, resetEnemies, revealAllEnemies } from '$lib/enemies.svelte.js';
-	import { secondaryPress } from '$lib/secondaryPress.js';
 	import { dice, rerollDie, rollDice } from '$lib/dice.svelte.js';
 	import chapter1Locations from '../data/chapter1Locations.js';
 	import chapter2Locations from '../data/chapter2Locations.js';
@@ -24,8 +24,31 @@
 	import chapter1Cards from '../data/chapter1Cards.js';
 	import chapter2Cards from '../data/chapter2Cards.js';
 	import chapter3Cards from '../data/chapter3Cards.js';
+	import enemiesByChapter from '../data/enemies.js';
 
-	const locationsByChapter = [chapter1Locations, chapter2Locations, chapter3Locations];
+	/**
+	 * @typedef {(typeof chapter1Locations)[number] & { kind?: undefined }} StoryDeckCard
+	 * @typedef {import('$lib/enemies.svelte.js').Enemy & { kind: 'enemy' }} EnemyDeckCard
+	 * @typedef {StoryDeckCard | EnemyDeckCard} DeckCard
+	 * @typedef {DeckCard & { skipped?: boolean }} RevealedCard
+	 */
+
+	// every card goes into its chapter deck this many times
+	const COPIES_PER_CARD = 3;
+	/** @param {DeckCard[]} cards */
+	const copies = (cards) => cards.flatMap((card) => Array(COPIES_PER_CARD).fill(card));
+
+	// Chapter 1 has no enemy deck: its enemies are shuffled into the chapter deck.
+	/** @type {DeckCard[][]} */
+	const deckByChapter = [
+		copies([
+			...chapter1Locations,
+			...enemiesByChapter[0].map((enemy) => ({ ...enemy, kind: /** @type {const} */ ('enemy') }))
+		]),
+		copies(chapter2Locations),
+		copies(chapter3Locations)
+	];
+	const hasEnemyDeck = (/** @type {number} */ chapter) => chapter !== 0;
 	const cardsByChapter = [chapter1Cards, chapter2Cards, chapter3Cards];
 
 	let chapterIndex = $state(0);
@@ -34,32 +57,40 @@
 	let chapterCards = $derived(cardsByChapter[chapterIndex]);
 	// chapters with a finished card design; the rest still use the prototype card
 	let theme = $derived(storyThemes[chapterIndex]);
+	let cardShape = $derived(theme?.vertical ? 'card-vertical' : 'card-horizontal');
 
 	/** @type {HTMLDialogElement} */
 	let rulesDialog;
-	let deck = $state(shuffle(locationsByChapter[chapterIndex]));
-	/** @type {(typeof locationsByChapter)[number]} */
+	let deck = $state(shuffle(deckByChapter[chapterIndex]));
+	/** @type {RevealedCard[]} */
 	let revealed = $state([]);
+	// the card you drew and are dealing with; once done, Advance flips its
+	// progress number of cards off the deck unplayed
+	let current = $state(/** @type {DeckCard | null} */ (null));
+	let advanceBy = $derived(current ? Math.min(current.progress ?? 0, deck.length) : 0);
 
 	resetEnemies(chapterIndex);
 	if (chapterIndex === 1) revealAllEnemies();
 
 	function drawCard() {
 		if (deck.length === 0) return;
+		current = deck[0];
 		revealed = [deck[0], ...revealed];
 		deck = deck.slice(1);
 	}
 
-	function returnRevealedToBottom() {
-		if (revealed.length === 0) return;
-		const card = revealed[0];
-		revealed = revealed.slice(1);
-		deck = [...deck, { ...card, faceUp: true }];
+	function advance() {
+		if (advanceBy === 0) return;
+		const skipped = deck.slice(0, advanceBy).map((card) => ({ ...card, skipped: true }));
+		revealed = [...skipped.reverse(), ...revealed];
+		deck = deck.slice(advanceBy);
+		current = null;
 	}
 
 	function resetGame() {
-		deck = shuffle(locationsByChapter[chapterIndex]);
+		deck = shuffle(deckByChapter[chapterIndex]);
 		revealed = [];
+		current = null;
 		resetItems();
 		resetEnemies(chapterIndex);
 		if (chapterIndex === 1) revealAllEnemies();
@@ -100,20 +131,44 @@
 	/** @param {number} newChapter */
 	function changeChapter(newChapter) {
 		chapterIndex = newChapter;
-		deck = shuffle(locationsByChapter[newChapter]);
+		deck = shuffle(deckByChapter[newChapter]);
 		revealed = [];
+		current = null;
 		resetEnemies(newChapter);
 		if (newChapter === 1) revealAllEnemies();
 	}
 </script>
 
+{#snippet face(/** @type {DeckCard} */ card)}
+	{#if card.kind === 'enemy'}
+		<EnemyCard enemy={card} />
+	{:else if theme}
+		<StoryCard {card} {theme} />
+	{:else}
+		<Card {card} />
+	{/if}
+{/snippet}
+
+{#snippet back()}
+	{#if theme}
+		<StoryCardBack {theme} />
+	{:else}
+		<div
+			class="flex h-full w-full items-center justify-center rounded-md border-2 border-slate-800 bg-gradient-to-br from-purple-600 to-purple-900"
+		>
+			<div class="text-3xl text-white">Chapter {chapterIndex + 1}</div>
+		</div>
+	{/if}
+{/snippet}
+
 <div
-	class="flex min-h-screen w-full flex-col items-center justify-center gap-8 bg-stone-100 py-8 max-md:justify-start max-md:pt-[10px] max-md:pb-[140px]"
+	class="flex min-h-screen w-full flex-col items-center justify-center gap-8 bg-stone-100 py-6 max-md:justify-start max-md:pt-[10px] max-md:pb-[140px]"
 >
 	<div
-		class="flex w-[1478px] flex-col items-start gap-8 max-md:w-full max-md:items-center max-md:gap-5"
+		class="flex w-full max-w-[1800px] min-w-[1478px] flex-col items-start gap-6 px-6 max-md:min-w-0 max-md:items-center max-md:gap-5 max-md:px-0"
 	>
-		<div class="flex items-start gap-12 max-md:contents" style="perspective: 1500px;">
+		<!-- desktop: tracker on the left; story row and hero row stacked on the right -->
+		<div class="flex items-start gap-8 max-md:contents">
 			<!-- the intro/conclusion replaces the tracker, so on phones it also shows under the story controls -->
 			<div
 				class="contents {tab === 'tracker' || (tab === 'story' && chapterCardView)
@@ -122,153 +177,187 @@
 			>
 				<JumboCard {chapterCardView} {chapterCards} />
 			</div>
-			<div class="flex flex-col items-center gap-2 max-md:order-1 {only('story')}">
-				<div class="relative card-horizontal">
-					{#if deck.length > 0}
-						{#each Array(Math.min(deck.length - 1, 3)) as _, i (i)}
-							<div
-								class="absolute inset-0 {theme
-									? 'rounded-xl border'
-									: 'rounded-md border-2 border-slate-800 bg-purple-800'}"
-								style="{theme
-									? `background: ${theme.stackBack}; border-color: ${theme.edge};`
-									: ''} transform: translate({(i + 1) * 3}px, {(i + 1) * 3}px); z-index: {-i - 1};"
-							></div>
-						{/each}
-						<button
-							onclick={drawCard}
-							class="relative h-full w-full cursor-pointer"
-							aria-label="Draw top card"
-						>
-							{#if deck[0].faceUp}
-								{#if theme}
-									<StoryCard card={deck[0]} {theme} />
+			<div class="flex min-w-0 flex-1 flex-col gap-6 max-md:contents">
+				<div class="flex items-start gap-8 max-md:contents" style="perspective: 1500px;">
+					<!-- portrait piles sit side by side; landscape ones stack -->
+					<div
+						class="flex flex-col items-center gap-2 max-md:order-1 {theme?.vertical
+							? 'md:flex-row md:items-start md:gap-6'
+							: ''} {only('story')}"
+					>
+						<div class="flex flex-col items-center gap-2">
+							<div class="relative {cardShape}">
+								{#if deck.length > 0}
+									{#each Array(Math.min(deck.length - 1, 3)) as _, i (i)}
+										<div
+											class="absolute inset-0 {theme
+												? 'rounded-xl border'
+												: 'rounded-md border-2 border-slate-800 bg-purple-800'}"
+											style="{theme
+												? `background: ${theme.stackBack}; border-color: ${theme.edge};`
+												: ''} transform: translate({(i + 1) * 3}px, {(i + 1) * 3}px); z-index: {-i -
+												1};"
+										></div>
+									{/each}
+									<button
+										onclick={drawCard}
+										class="relative h-full w-full cursor-pointer"
+										aria-label="Draw top card"
+									>
+										{@render back()}
+									</button>
 								{:else}
-									<Card card={deck[0]} />
+									<button
+										onclick={resetGame}
+										class="flex h-full w-full cursor-pointer flex-col items-center justify-center gap-2 rounded-xl table-slot"
+									>
+										<span>Empty</span>
+										<span class="text-sm">Click to reset game</span>
+									</button>
 								{/if}
-							{:else if theme}
-								<StoryCardBack {theme} />
-							{:else}
-								<div
-									class="flex h-full w-full items-center justify-center rounded-md border-2 border-slate-800 bg-gradient-to-br from-purple-600 to-purple-900"
-								>
-									<div class="text-3xl text-white">Chapter {chapterIndex + 1}</div>
-								</div>
-							{/if}
-						</button>
-					{:else}
-						<button
-							onclick={resetGame}
-							class="flex h-full w-full cursor-pointer flex-col items-center justify-center gap-2 rounded-xl table-slot"
-						>
-							<span>Empty</span>
-							<span class="text-sm">Click to reset game</span>
-						</button>
-					{/if}
-				</div>
-				<p class="mt-1 table-label">Deck: {deck.length}</p>
-
-				<div class="relative mt-3 card-horizontal">
-					{#if revealed.length > 0}
-						{#each Array(Math.min(revealed.length - 1, 3)) as _, i (i)}
-							<div
-								class="absolute inset-0 {theme
-									? 'rounded-xl border'
-									: 'rounded-md border bg-white'}"
-								style="{theme
-									? `background: ${theme.stackFront}; border-color: ${theme.edge};`
-									: ''} transform: translate({(i + 1) * 3}px, {(i + 1) * 3}px); z-index: {-i - 1};"
-							></div>
-						{/each}
-						{#key revealed.length}
-							<div class="deal-flip relative h-full w-full">
-								<div
-									class="face flex h-full w-full items-center justify-center rounded-md border-2 border-slate-800 bg-gradient-to-br from-purple-600 to-purple-900"
-								>
-									<div class="text-6xl text-yellow-300">★</div>
-								</div>
-								<div class="face face-front" use:secondaryPress={returnRevealedToBottom}>
-									{#if theme}
-										<StoryCard card={revealed[0]} {theme} />
-									{:else}
-										<Card card={revealed[0]} />
-									{/if}
-								</div>
 							</div>
-						{/key}
-					{:else}
-						<div class="flex h-full w-full items-center justify-center rounded-xl table-slot">
-							Empty
+							<p class="mt-1 table-label">Deck: {deck.length}</p>
 						</div>
-					{/if}
-				</div>
-				<p class="table-label">Revealed: {revealed.length}</p>
-			</div>
-			<div class="flex flex-col items-center gap-2 max-md:contents">
-				<div class="contents max-md:order-3 {pane('hero')}">
-					<ItemDeck />
-				</div>
-				<div
-					class="flex w-full flex-col items-center gap-2 max-md:order-2 max-md:w-[264px] {only(
-						'story'
-					)}"
-				>
-					<select
-						value={chapterIndex}
-						onchange={(e) => changeChapter(Number(e.currentTarget.value))}
-						class="w-full select-silver"
-					>
-						<option value={0}>Chapter 1</option>
-						<option value={1}>Chapter 2</option>
-						<option value={2}>Chapter 3</option>
-					</select>
-					<button
-						onclick={() => (chapterCardView = chapterCardView === 'intro' ? null : 'intro')}
-						class="table-button {chapterCardView === 'intro' ? 'table-button-on' : ''}"
-						>{chapterCardView === 'intro' ? 'Hide intro' : 'Show intro'}</button
-					>
-					<button
-						onclick={() =>
-							(chapterCardView = chapterCardView === 'conclusion' ? null : 'conclusion')}
-						class="table-button {chapterCardView === 'conclusion' ? 'table-button-on' : ''}"
-						>{chapterCardView === 'conclusion' ? 'Hide conclusion' : 'Show conclusion'}</button
-					>
 
-					<button onclick={() => rulesDialog.showModal()} class="table-button">View Rules</button>
-				</div>
-
-				<!-- on phones this is a bar pinned above the tabs while you fight -->
-				<div
-					class="flex w-full flex-col items-center gap-2 max-md:fixed max-md:inset-x-0 max-md:bottom-[52px] max-md:z-20 max-md:flex-row max-md:justify-center max-md:border-t max-md:border-ink/25 max-md:bg-stone-100 max-md:px-2 max-md:py-[8px] {only(
-						'fight'
-					)}"
-				>
-					<button
-						onclick={rollDice}
-						class="table-button table-button-primary max-md:h-12 max-md:w-auto max-md:shrink-0 max-md:px-3"
-						>Roll dice</button
-					>
-
-					<!-- always reserves room for five dice so rolling doesn't shift the table -->
-					<div class="flex h-12 w-[264px] justify-center gap-[6px]">
-						{#each dice.results as result, i (i)}
+						<div class="flex flex-col items-center gap-2">
+							<div class="relative {theme?.vertical ? 'md:mt-0' : ''} mt-3 {cardShape}">
+								{#if revealed.length > 0}
+									{#each Array(Math.min(revealed.length - 1, 3)) as _, i (i)}
+										<div
+											class="absolute inset-0 {theme
+												? 'rounded-xl border'
+												: 'rounded-md border bg-white'}"
+											style="{theme
+												? `background: ${theme.stackFront}; border-color: ${theme.edge};`
+												: ''} transform: translate({(i + 1) * 3}px, {(i + 1) * 3}px); z-index: {-i -
+												1};"
+										></div>
+									{/each}
+									{#key revealed.length}
+										<div class="deal-flip relative h-full w-full">
+											<div
+												class="face flex h-full w-full items-center justify-center rounded-md border-2 border-slate-800 bg-gradient-to-br from-purple-600 to-purple-900"
+											>
+												<div class="text-6xl text-yellow-300">★</div>
+											</div>
+											<div class="face face-front">
+												<!-- cards skipped by Advance lie face down -->
+												{#if revealed[0].skipped}
+													{@render back()}
+												{:else}
+													{@render face(revealed[0])}
+												{/if}
+											</div>
+										</div>
+									{/key}
+								{:else}
+									<div class="flex h-full w-full items-center justify-center rounded-xl table-slot">
+										Empty
+									</div>
+								{/if}
+							</div>
+							<p class="table-label">
+								Revealed: {revealed.length}
+							</p>
+						</div>
+					</div>
+					<div class="flex w-[264px] shrink-0 flex-col items-center gap-2 max-md:contents">
+						<div
+							class="flex w-full flex-col items-center gap-2 max-md:order-2 max-md:w-[264px] {only(
+								'story'
+							)}"
+						>
 							<button
-								onclick={() => rerollDie(i)}
-								class="flex h-12 w-12 shrink-0 cursor-pointer items-center justify-center rounded-lg border border-ink bg-[#f4ead0] font-body text-2xl font-bold text-ink shadow-[inset_0_-3px_0_rgb(42_26_14/0.18),inset_0_2px_0_rgb(255_255_255/0.6),0_2px_4px_rgb(0_0_0/0.5)] hover:bg-[#fff6dc]"
-								aria-label="Reroll die {i + 1}"
+								onclick={advance}
+								disabled={advanceBy === 0}
+								class="table-button table-button-on disabled:cursor-default disabled:opacity-40"
+								title="Flip cards off the deck unplayed, as many as the card you drew says"
 							>
-								{result}
+								{advanceBy > 0 ? `Advance ${advanceBy}` : 'Advance'}
 							</button>
-						{/each}
+							<select
+								value={chapterIndex}
+								onchange={(e) => changeChapter(Number(e.currentTarget.value))}
+								class="w-full select-silver"
+							>
+								<option value={0}>Chapter 1</option>
+								<option value={1}>Chapter 2</option>
+								<option value={2}>Chapter 3</option>
+							</select>
+							<button
+								onclick={() => (chapterCardView = chapterCardView === 'intro' ? null : 'intro')}
+								class="table-button {chapterCardView === 'intro' ? 'table-button-on' : ''}"
+								>{chapterCardView === 'intro' ? 'Hide intro' : 'Show intro'}</button
+							>
+							<button
+								onclick={() =>
+									(chapterCardView = chapterCardView === 'conclusion' ? null : 'conclusion')}
+								class="table-button {chapterCardView === 'conclusion' ? 'table-button-on' : ''}"
+								>{chapterCardView === 'conclusion' ? 'Hide conclusion' : 'Show conclusion'}</button
+							>
+
+							<button onclick={() => rulesDialog.showModal()} class="table-button"
+								>View Rules</button
+							>
+						</div>
+
+						<!-- on phones this is a bar pinned above the tabs while you fight -->
+						<div
+							class="flex w-full flex-col items-center gap-2 max-md:fixed max-md:inset-x-0 max-md:bottom-[52px] max-md:z-20 max-md:flex-row max-md:justify-center max-md:border-t max-md:border-ink/25 max-md:bg-stone-100 max-md:px-2 max-md:py-[8px] {only(
+								'fight'
+							)}"
+						>
+							<button
+								onclick={rollDice}
+								class="table-button table-button-primary max-md:h-12 max-md:w-auto max-md:shrink-0 max-md:px-3"
+								>Roll dice</button
+							>
+
+							<!-- always reserves room for five dice so rolling doesn't shift the table -->
+							<div class="flex h-12 w-[264px] justify-center gap-[6px]">
+								{#each dice.results as result, i (i)}
+									<button
+										onclick={() => rerollDie(i)}
+										class="flex h-12 w-12 shrink-0 cursor-pointer items-center justify-center rounded-lg border border-ink bg-[#f4ead0] font-body text-2xl font-bold text-ink shadow-[inset_0_-3px_0_rgb(42_26_14/0.18),inset_0_2px_0_rgb(255_255_255/0.6),0_2px_4px_rgb(0_0_0/0.5)] hover:bg-[#fff6dc]"
+										aria-label="Reroll die {i + 1}"
+									>
+										{result}
+									</button>
+								{/each}
+							</div>
+						</div>
+					</div>
+					<div class="contents max-md:order-1 {pane('fight')}">
+						{#if chapterIndex === 1}
+							<CompassCard />
+						{:else if hasEnemyDeck(chapterIndex)}
+							<EnemiesDeck />
+						{/if}
 					</div>
 				</div>
-			</div>
-			<div class="contents max-md:order-1 {pane('fight')}">
-				{#if chapterIndex === 1}
-					<CompassCard />
-				{:else}
-					<EnemiesDeck />
-				{/if}
+
+				<!-- hero row; owned items wrap onto further lines as they pile up -->
+				<div class="flex flex-wrap items-start gap-4 max-md:contents">
+					<div class="contents max-md:order-3 {pane('fight')}">
+						<HandRankings />
+					</div>
+					<div class="contents max-md:order-1 {pane('hero')}">
+						<Character />
+					</div>
+					<div class="contents max-md:order-2 {pane('hero')}">
+						<Wand />
+					</div>
+					<div class="contents max-md:order-3 {pane('hero')}">
+						<ItemDeck />
+					</div>
+					<div
+						class="contents {tab === 'hero' && items.owned.length > 0
+							? 'max-md:order-4 max-md:flex max-md:flex-wrap max-md:justify-center max-md:gap-2'
+							: 'max-md:hidden'}"
+					>
+						<OwnedItems />
+					</div>
+				</div>
 			</div>
 		</div>
 
@@ -283,30 +372,7 @@
 			</div>
 		{/snippet}
 
-		<div class="w-full overflow-x-auto max-md:contents">
-			<div class="flex items-start gap-4 max-md:contents">
-				<div class="contents max-md:order-3 {pane('fight')}">
-					<HandRankings />
-				</div>
-				<div class="contents max-md:order-1 {pane('hero')}">
-					<Character />
-				</div>
-				<div class="contents max-md:order-2 {pane('hero')}">
-					<Wand />
-				</div>
-				<div
-					class="contents {tab === 'hero' && items.owned.length > 0
-						? 'max-md:order-4 max-md:flex max-md:flex-wrap max-md:justify-center max-md:gap-2'
-						: 'max-md:hidden'}"
-				>
-					<OwnedItems />
-				</div>
-				{#if chapterIndex !== 1}
-					{@render revealedEnemies()}
-				{/if}
-			</div>
-		</div>
-		{#if chapterIndex === 1}
+		{#if enemies.revealed.length > 0}
 			<div class="w-full overflow-x-auto max-md:contents">
 				<div class="flex items-start gap-4 max-md:contents">
 					{@render revealedEnemies()}
