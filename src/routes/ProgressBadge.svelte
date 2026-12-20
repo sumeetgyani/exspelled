@@ -1,34 +1,28 @@
 <script>
 	/**
 	 * A card's progress number: once the card is dealt with, that many cards
-	 * are flipped off the top of the deck unplayed.
-	 * @type {{ value: number, bg: string, ink: string, class?: string }}
+	 * are flipped off the top of the deck unplayed. It sits in the same corner
+	 * of every card, so place it inside a `relative` card.
+	 * @type {{ value: number, bg: string, ink: string }}
 	 */
-	let { value, bg, ink, class: className = '' } = $props();
+	let { value, bg, ink } = $props();
 </script>
 
-<div
-	class="badge {className}"
-	style="--bg: {bg}; --ink: {ink};"
-	title="Progress: skip {value} card{value === 1 ? '' : 's'}"
->
-	<span class="font-display text-[17px] leading-none">{value}</span>
-	<svg viewBox="0 0 12 8" class="h-[6px] w-[9px]" aria-hidden="true">
-		<path d="M1 1l3 3-3 3M6 1l3 3-3 3" fill="none" stroke="currentColor" stroke-width="1.6" />
-	</svg>
+<div class="badge" style="--bg: {bg}; --ink: {ink};" title="Progress: {value}">
+	<span class="font-display text-[18px] leading-none">{value}</span>
 </div>
 
 <style>
 	.badge {
 		position: absolute;
-		width: 32px;
-		height: 32px;
+		right: 14px;
+		bottom: 14px;
+		width: 30px;
+		height: 30px;
 		display: flex;
-		flex-direction: column;
 		align-items: center;
 		justify-content: center;
-		gap: 1px;
-		padding-top: 2px;
+		padding-top: 1px;
 		border-radius: 999px;
 		color: var(--ink);
 		background: var(--bg);

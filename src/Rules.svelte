@@ -1,11 +1,28 @@
 <div class="flex w-[60ch] max-w-full flex-col gap-8">
 	<section>
 		<p class="text-sm font-semibold tracking-wide text-sky-600 uppercase">Goal</p>
-		<p>The goal of the game is to get through the main deck.</p>
 		<p>
-			You do this by resolving the left side of a card, or you can choose to DELAY it, which means
-			you put it on the bottom of the deck faceup -- when you later see that card, you must resolve
-			the right side.
+			Setup: shuffle the main deck and place the chapter's conclusion card on the bottom. Place the
+			introduction card face up as the first card of the revealed stack and read it. The goal of the
+			game is to reach the conclusion card.
+		</p>
+	</section>
+
+	<section>
+		<p class="text-sm font-semibold tracking-wide text-sky-600 uppercase">Progress</p>
+		<p><span class="font-bold">1.</span> Flip the top card of the main deck and resolve it.</p>
+		<p>
+			<span class="font-bold">2.</span> Every card has a progress number (the number in the circle in
+			the bottom-right corner of the card). Once you have finished with the card, ADVANCE: flip that many
+			cards off the top of the main deck face down onto the revealed stack. You do not resolve these cards.
+		</p>
+		<p>
+			<span class="font-bold">3.</span> Flip the next card of the main deck and resolve it. Repeat until
+			you reach the conclusion card.
+		</p>
+		<p>
+			Never advance past the conclusion card: if there are fewer cards above it than the progress
+			number, flip all of them and stop.
 		</p>
 	</section>
 
@@ -27,7 +44,7 @@
 		</p>
 		<p>
 			<span class="font-bold">3b.</span> If enemy is defeated, collect your reward, place the card in
-			the revealed stack, and move on to next card in main deck
+			the revealed stack, and advance by its progress number
 		</p>
 	</section>
 

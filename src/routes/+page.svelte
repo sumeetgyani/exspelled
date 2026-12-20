@@ -2,6 +2,7 @@
 	import Card from './Card.svelte';
 	import StoryCard from './StoryCard.svelte';
 	import StoryCardBack from './StoryCardBack.svelte';
+	import ChapterCard from './ChapterCard.svelte';
 	import { storyThemes } from '$lib/storyThemes.js';
 	import Character from './Character.svelte';
 	import JumboCard from './JumboCard.svelte';
@@ -29,7 +30,9 @@
 	/**
 	 * @typedef {(typeof chapter1Locations)[number] & { kind?: undefined }} StoryDeckCard
 	 * @typedef {import('$lib/enemies.svelte.js').Enemy & { kind: 'enemy' }} EnemyDeckCard
-	 * @typedef {StoryDeckCard | EnemyDeckCard} DeckCard
+	 * @typedef {{ kind: 'intro', progress: number }} IntroCard
+	 * @typedef {{ kind: 'conclusion', progress?: undefined }} ConclusionCard
+	 * @typedef {StoryDeckCard | EnemyDeckCard | IntroCard | ConclusionCard} DeckCard
 	 * @typedef {DeckCard & { skipped?: boolean }} RevealedCard
 	 */
 
@@ -39,7 +42,7 @@
 	const copies = (cards) => cards.flatMap((card) => Array(COPIES_PER_CARD).fill(card));
 
 	// Chapter 1 has no enemy deck: its enemies are shuffled into the chapter deck.
-	/** @type {DeckCard[][]} */
+	/** @type {(StoryDeckCard | EnemyDeckCard)[][]} */
 	const deckByChapter = [
 		copies([
 			...chapter1Locations,
@@ -49,10 +52,13 @@
 		copies(chapter3Locations)
 	];
 	const hasEnemyDeck = (/** @type {number} */ chapter) => chapter !== 0;
+	/** @type {{ intro: string, conclusion: string, conclusionImage?: string }[]} */
 	const cardsByChapter = [chapter1Cards, chapter2Cards, chapter3Cards];
 
 	let chapterIndex = $state(0);
-	/** @type {'intro' | 'conclusion' | null} */
+	// the conclusion is the bottom card of the deck; in real life you can peek
+	// at it to remember your goal, here this toggles it in place of the tracker
+	/** @type {'conclusion' | null} */
 	let chapterCardView = $state(null);
 	let chapterCards = $derived(cardsByChapter[chapterIndex]);
 	// chapters with a finished card design; the rest still use the prototype card
@@ -61,13 +67,29 @@
 
 	/** @type {HTMLDialogElement} */
 	let rulesDialog;
-	let deck = $state(shuffle(deckByChapter[chapterIndex]));
-	/** @type {RevealedCard[]} */
-	let revealed = $state([]);
+	/**
+	 * Setup: shuffle the chapter's cards and put the conclusion on the bottom,
+	 * so reaching it means you've got through the deck. The introduction starts
+	 * face up on the revealed pile (see `startRevealed`).
+	 * @param {number} chapter
+	 * @returns {DeckCard[]}
+	 */
+	const newDeck = (chapter) => [...shuffle(deckByChapter[chapter]), { kind: 'conclusion' }];
+
+	/** @returns {RevealedCard[]} */
+	const startRevealed = () => [{ kind: 'intro', progress: 0 }];
+
+	let deck = $state(newDeck(chapterIndex));
+	let revealed = $state(startRevealed());
 	// the card you drew and are dealing with; once done, Advance flips its
 	// progress number of cards off the deck unplayed
 	let current = $state(/** @type {DeckCard | null} */ (null));
-	let advanceBy = $derived(current ? Math.min(current.progress ?? 0, deck.length) : 0);
+	// advancing never flips the conclusion: it stops on the card above it
+	let advanceBy = $derived(
+		current
+			? Math.min(current.progress ?? 0, deck.filter((card) => card.kind !== 'conclusion').length)
+			: 0
+	);
 
 	resetEnemies(chapterIndex);
 	if (chapterIndex === 1) revealAllEnemies();
@@ -88,8 +110,8 @@
 	}
 
 	function resetGame() {
-		deck = shuffle(deckByChapter[chapterIndex]);
-		revealed = [];
+		deck = newDeck(chapterIndex);
+		revealed = startRevealed();
 		current = null;
 		resetItems();
 		resetEnemies(chapterIndex);
@@ -131,8 +153,8 @@
 	/** @param {number} newChapter */
 	function changeChapter(newChapter) {
 		chapterIndex = newChapter;
-		deck = shuffle(deckByChapter[newChapter]);
-		revealed = [];
+		deck = newDeck(newChapter);
+		revealed = startRevealed();
 		current = null;
 		resetEnemies(newChapter);
 		if (newChapter === 1) revealAllEnemies();
@@ -140,7 +162,21 @@
 </script>
 
 {#snippet face(/** @type {DeckCard} */ card)}
-	{#if card.kind === 'enemy'}
+	{#if card.kind === 'intro'}
+		<ChapterCard
+			title="Introduction"
+			text={chapterCards.intro}
+			vertical={!!theme?.vertical}
+			progress={card.progress}
+		/>
+	{:else if card.kind === 'conclusion'}
+		<ChapterCard
+			title="Conclusion"
+			text={chapterCards.conclusion}
+			image={chapterCards.conclusionImage}
+			vertical={!!theme?.vertical}
+		/>
+	{:else if card.kind === 'enemy'}
 		<EnemyCard enemy={card} />
 	{:else if theme}
 		<StoryCard {card} {theme} />
@@ -169,7 +205,7 @@
 	>
 		<!-- desktop: tracker on the left; story row and hero row stacked on the right -->
 		<div class="flex items-start gap-8 max-md:contents">
-			<!-- the intro/conclusion replaces the tracker, so on phones it also shows under the story controls -->
+			<!-- the conclusion replaces the tracker, so on phones it also shows under the story controls -->
 			<div
 				class="contents {tab === 'tracker' || (tab === 'story' && chapterCardView)
 					? 'max-md:order-3 max-md:block'
@@ -284,11 +320,6 @@
 								<option value={1}>Chapter 2</option>
 								<option value={2}>Chapter 3</option>
 							</select>
-							<button
-								onclick={() => (chapterCardView = chapterCardView === 'intro' ? null : 'intro')}
-								class="table-button {chapterCardView === 'intro' ? 'table-button-on' : ''}"
-								>{chapterCardView === 'intro' ? 'Hide intro' : 'Show intro'}</button
-							>
 							<button
 								onclick={() =>
 									(chapterCardView = chapterCardView === 'conclusion' ? null : 'conclusion')}

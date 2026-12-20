@@ -74,12 +74,7 @@
 		<span><RulesText text={card.text.trim()} /></span>
 	</p>
 
-	<ProgressBadge
-		class="progress -translate-x-1/2 -translate-y-1/2"
-		value={card.progress}
-		bg={theme.iconBg}
-		ink={theme.iconInk}
-	/>
+	<ProgressBadge value={card.progress} bg={theme.iconBg} ink={theme.iconInk} />
 </div>
 
 <style>
@@ -94,10 +89,6 @@
 	}
 	.symbol {
 		top: 82px;
-		left: 190.5px;
-	}
-	.story :global(.progress) {
-		top: 241px;
 		left: 190.5px;
 	}
 	.card-text {
@@ -122,10 +113,6 @@
 	}
 	.vertical .symbol {
 		top: 95px;
-		left: 136px;
-	}
-	.vertical :global(.progress) {
-		top: 347px;
 		left: 136px;
 	}
 	.vertical .card-text {

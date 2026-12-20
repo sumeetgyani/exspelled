@@ -27,9 +27,8 @@
 	<div class="pointer-events-none absolute inset-[9px] rounded-[6px] border border-blood/35"></div>
 
 	<!-- progress, for enemies shuffled into a chapter deck -->
-	{#if enemy.progress}
+	{#if enemy.progress !== undefined}
 		<ProgressBadge
-			class="top-[11px] left-[11px]"
 			value={enemy.progress}
 			bg="var(--color-parchment-light)"
 			ink="var(--color-ink)"

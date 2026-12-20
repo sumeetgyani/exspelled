@@ -1,4 +1,6 @@
 <script>
+	import ProgressBadge from './ProgressBadge.svelte';
+
 	let { card } = $props();
 
 	// 4.29 pixels per mm
@@ -23,12 +25,5 @@
 		{@html card.icon ?? '?'}
 	</div>
 	<p class="flex flex-1 items-center">{card.text}</p>
-	<p
-		class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full border font-bold {night
-			? 'border-slate-400'
-			: 'border-slate-500'}"
-		title="Progress: skip {card.progress} cards"
-	>
-		{card.progress}
-	</p>
+	<ProgressBadge value={card.progress} bg="white" ink="#0f172a" />
 </div>
