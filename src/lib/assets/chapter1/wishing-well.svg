@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 212 120">
+<defs>
+<filter id="w" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.05" numOctaves="2" seed="17"/><feDisplacementMap in="SourceGraphic" scale="1.6"/></filter>
+<pattern id="h" width="3" height="3" patternUnits="userSpaceOnUse" patternTransform="rotate(-52)"><path d="M0 1.5L3 1.5" stroke="#18251a" stroke-width=".6"/></pattern>
+<radialGradient id="sky" cx=".5" cy=".4" r=".8"><stop offset="0" stop-color="#fbf6d4"/><stop offset="1" stop-color="#dfe6b4"/></radialGradient>
+</defs>
+<rect width="212" height="120" fill="url(#sky)"/>
+<g filter="url(#w)" fill="none" stroke="#18251a" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+<!-- far trees -->
+<g stroke-width=".9" fill="#b9cf95">
+<path d="M10 98L22 56L34 98Z"/><path d="M30 100L39 70L48 100Z"/><path d="M164 100L173 68L182 100Z"/><path d="M178 98L191 52L204 98Z"/><path d="M-4 100L4 76L12 100Z"/>
+</g>
+<!-- ground -->
+<path stroke-width="1" d="M0 106Q50 102 106 104T212 106"/>
+<path stroke-width=".8" d="M10 112h20M44 114h24M146 113h24M184 111h18M52 104l-2-6M56 104l1-7M152 104l-2-6M156 104l2-5"/>
+<!-- roof posts -->
+<path fill="#b98a4e" d="M76 34H81V78H76Z"/><path fill="#b98a4e" d="M131 34H136V78H131Z"/>
+<!-- winch, crank, rope and bucket -->
+<path fill="#c79a58" d="M81 46H131V51H81Z"/>
+<path stroke-width="1.2" d="M136 48.500H143V56H148"/>
+<path stroke-width=".9" d="M98 46v5M102 46v5M106 46v5M110 46v5M114 46v5"/>
+<path stroke-width="1" d="M106 51V62"/>
+<path fill="#a9753c" d="M100 64H112L110.500 74H101.500Z"/>
+<path stroke-width=".9" d="M100 64Q106 58 112 64M100.500 68H111.500"/>
+<!-- stone wall of the well -->
+<path fill="#aab2a6" d="M70 76Q106 68 142 76V104Q106 110 70 104Z"/>
+<path fill="url(#h)" stroke="none" d="M112 73Q128 73.500 142 76V104Q128 106.500 112 107Z"/>
+<path fill="#5f7a8a" d="M70 76Q106 68 142 76Q106 84 70 76Z"/>
+<path stroke-width=".9" d="M70 86Q106 92 142 86M70 95Q106 101 142 95M84 80.500V88.500M100 82V90.500M116 82V90.500M130 80.500V88.500M77 87.500V96M92 89.500V98.500M108 90.500V99.500M124 89.500V98.500M137 87.500V96M84 97.500V105.500M100 99V107M116 99V107M130 97.500V105.500"/>
+<!-- shingled roof -->
+<path fill="#c2452f" d="M62 36L106 10L150 36Z"/>
+<path fill="url(#h)" stroke="none" d="M106 10L150 36H118Z"/>
+<path stroke-width=".9" d="M84 23H128M73 29.500H139M95 16.500H117M90 23v6.500M106 23v6.500M122 23v6.500M82 29.500V36M98 29.500V36M114 29.500V36M130 29.500V36M100 16.500V23M112 16.500V23"/>
+<path fill="#8a5a2c" d="M58 36H154V40H58Z"/>
+<!-- a tossed coin, and coins in the grass -->
+<g fill="#d9a441" stroke-width=".9">
+<circle cx="52" cy="58" r="4.500"/><path d="M52 55.500v5"/>
+<ellipse cx="60" cy="108" rx="4" ry="2"/><ellipse cx="150" cy="109" rx="4" ry="2"/>
+</g>
+<path stroke-width=".8" stroke-dasharray="2 3" d="M24 84Q32 62 46 59"/>
+<!-- wishes rising -->
+<g fill="#fbf6d4" stroke-width=".9">
+<path d="M160 30l1.500 3.700 3.700 1.500-3.700 1.500-1.500 3.700-1.500-3.700-3.700-1.500 3.700-1.500Z"/>
+<path d="M44 26l1.200 3 3 1.200-3 1.200-1.200 3-1.200-3-3-1.200 3-1.200Z"/>
+<path d="M172 60l1 2.500 2.500 1-2.500 1-1 2.500-1-2.500-2.500-1 2.500-1Z"/>
+<path d="M92 60l.9 2.200 2.200.9-2.200.9-.9 2.200-.9-2.200-2.200-.9 2.200-.9Z"/>
+<path d="M121 58l.9 2.200 2.200.9-2.200.9-.9 2.200-.9-2.200-2.200-.9 2.200-.9Z"/>
+</g>
+</g>
+</svg>

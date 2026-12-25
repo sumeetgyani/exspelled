@@ -10,14 +10,19 @@
 
 	<section>
 		<p class="text-sm font-semibold tracking-wide text-sky-600 uppercase">Progress</p>
-		<p><span class="font-bold">1.</span> Flip the top card of the main deck and resolve it.</p>
+		<p>
+			<span class="font-bold">1.</span> Flip the top card of the main deck. You may resolve it, or push
+			your luck: flip the next card of the main deck instead. If you push your luck you must resolve the
+			new card, and if it has a Night section, you resolve that section instead of the rest of the card.
+		</p>
 		<p>
 			<span class="font-bold">2.</span> Every card has a progress number (the number in the circle in
 			the bottom-right corner of the card). Once you have finished with the card, ADVANCE: flip that many
-			cards off the top of the main deck face down onto the revealed stack. You do not resolve these cards.
+			cards off the top of the main deck face up onto the revealed stack. You do not resolve these cards.
+			Then flip the next card face up onto the revealed stack.
 		</p>
 		<p>
-			<span class="font-bold">3.</span> Flip the next card of the main deck and resolve it. Repeat until
+			<span class="font-bold">3.</span> Resolve that card or push your luck, as in step 1. Repeat until
 			you reach the conclusion card.
 		</p>
 		<p>
@@ -56,5 +61,11 @@
 	<section>
 		<p class="text-sm font-semibold tracking-wide text-sky-600 uppercase">Glossary</p>
 		<p><span class="font-bold">Stun:</span> The enemy skips their next attack.</p>
+		<p>
+			<span class="font-bold">Retreat X:</span> The opposite of advancing. Take the top X cards of the
+			revealed stack, one at a time, and put each face down on top of the main deck (the card that asked
+			you to retreat is the first to go back). Do not advance for that card. Then flip the top card of
+			the main deck and continue as normal.
+		</p>
 	</section>
 </div>

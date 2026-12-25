@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 212 120">
+<defs>
+<filter id="w" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.05" numOctaves="2" seed="41"/><feDisplacementMap in="SourceGraphic" scale="1.5"/></filter>
+<pattern id="h" width="3" height="3" patternUnits="userSpaceOnUse" patternTransform="rotate(-52)"><path d="M0 1.5L3 1.5" stroke="#18251a" stroke-width=".6"/></pattern>
+<radialGradient id="sky" cx=".5" cy=".45" r=".75"><stop offset="0" stop-color="#fbf6d4"/><stop offset="1" stop-color="#d6dfa8"/></radialGradient>
+</defs>
+<rect width="212" height="120" fill="url(#sky)"/>
+<g filter="url(#w)" fill="none" stroke="#18251a" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+<!-- brooms slung over his shoulder, bristles up behind him -->
+<path fill="#b98a4e" stroke-width="1.1" d="M138 122L156 44L160 45L144 122Z"/>
+<path fill="#b98a4e" stroke-width="1.1" d="M152 122L176 50L180 51.500L158 122Z"/>
+<path fill="#d9b25a" d="M148 48L146 10L153 17L159 7L164 17L171 12L166 50Z"/>
+<path fill="#d9b25a" d="M168 54L176 18L181 25L188 18L190 28L198 26L186 60Z"/>
+<path stroke-width=".7" d="M152 46L151 20M157 47L159 14M162 48L166 20M173 54L179 26M178 56L187 26M182 58L193 32"/>
+<path fill="#c2452f" stroke-width="1" d="M147 45L167 48L166 54L146 51ZM167 52L187 58L185 64L165 58Z"/>
+<!-- coat and shoulders -->
+<path fill="#5d7f4a" d="M40 122C42 100 62 90 86 87L126 87C150 90 170 100 172 122Z"/>
+<path fill="url(#h)" stroke="none" d="M118 87L126 87C150 90 170 100 172 122H128Z"/>
+<path stroke-width="1" d="M106 100V122M99 108h.1M99 117h.1"/>
+<!-- strap for the bundle -->
+<path fill="#8a5a2c" stroke-width="1.1" d="M72 92L80 89L150 122H132Z"/>
+<!-- the broom he leans on, held like a staff -->
+<path fill="#d9b25a" d="M30 36L27 2L34 8L39 0L44 8L51 3L48 36Z"/>
+<path stroke-width=".7" d="M33 34L32 10M39 34V6M45 34L46 10"/>
+<path fill="#c2452f" stroke-width="1" d="M29 33H49V39H29Z"/>
+<path fill="#b98a4e" stroke-width="1.1" d="M36.500 39H41.500V122H36.500Z"/>
+<path fill="#5d7f4a" d="M64 94C56 94 50 92 46 86L34 92C38 104 48 110 58 112Z"/>
+<path fill="#f1d3a2" stroke-width="1.2" d="M29 82C29 76 49 76 49 82C50 90 45 94 39 94C33 94 28 90 29 82Z"/>
+<path stroke-width=".9" d="M30.500 83h17M31 87.500h16"/>
+<!-- head -->
+<path fill="#f1d3a2" d="M83 52C83 38 93 30 106 30C119 30 129 38 129 52C129 66 120 80 106 80C92 80 83 66 83 52Z"/>
+<path fill="#f1d3a2" stroke-width="1.1" d="M83.500 50q-5-1-4 5q1 5 6 4M128.500 50q5-1 4 5q-1 5-6 4"/>
+<!-- sideburns -->
+<path fill="#8a5a2c" stroke-width="1" d="M84 44q-1 12 4 22l3-2q-3-9-3-19ZM128 44q1 12-4 22l-3-2q3-9 3-19Z"/>
+<!-- red scarf -->
+<path fill="#c2452f" d="M84 78Q106 90 128 78L131 88Q106 100 81 88Z"/>
+<path fill="#c2452f" d="M90 90L84 112L94 110L99 92Z"/>
+<path stroke-width=".8" d="M86 106l7-1.500M92 84q14 5 28 0"/>
+<!-- nose, cheeks, eyes, brows -->
+<path fill="#eab98a" stroke-width="1.1" d="M103 52q-3 7 0 9q3 1.500 6 0q3-2 0-9"/>
+<circle cx="91" cy="59" r="3.200" fill="#eaa98a" stroke="none" opacity=".7"/><circle cx="121" cy="59" r="3.200" fill="#eaa98a" stroke="none" opacity=".7"/>
+<circle cx="96" cy="50" r="1.500" fill="#18251a"/><circle cx="116" cy="50" r="1.500" fill="#18251a"/>
+<path stroke-width="1.6" d="M91 45q5-3 10-.5M121 45q-5-3-10-.5"/>
+<!-- great bushy moustache -->
+<path fill="#8a5a2c" stroke-width="1.2" d="M106 61q-10-6-20 2q-1 5 4 6q9 0 16-4q7 4 16 4q5-1 4-6q-10-8-20-2Z"/>
+<path stroke-width=".7" d="M92 64q6 1 11-1.500M120 64q-6 1-11-1.500"/>
+<path stroke-width="1" d="M101 71q5 3 10 0"/>
+<!-- flat cap -->
+<path fill="#8a5a2c" d="M82 42C80 24 92 16 107 16C122 16 132 24 131 36L144 43Q124 48 82 42Z"/>
+<path fill="url(#h)" stroke="none" d="M110 16C122 17 132 24 131 36L144 43Q130 46 112 45Z"/>
+<path stroke-width="1" d="M84 38Q108 44 131 36"/>
+<circle cx="107" cy="17" r="2.200" fill="#8a5a2c" stroke-width="1"/>
+<!-- a few stars, as on the character portraits -->
+<g fill="#fbf6d4" stroke-width=".9"><path d="M14 55.5l1.3 3.2 3.2 1.3-3.2 1.3-1.3 3.2-1.3-3.2-3.2-1.3 3.2-1.3Z"/><path d="M70 16.0l1.1 2.9 2.9 1.1-2.9 1.1-1.1 2.9-1.1-2.9-2.9-1.1 2.9-1.1Z"/><path d="M198 92.0l1.1 2.9 2.9 1.1-2.9 1.1-1.1 2.9-1.1-2.9-2.9-1.1 2.9-1.1Z"/><path d="M120 5.0l0.8 2.2 2.2 0.8-2.2 0.8-0.8 2.2-0.8-2.2-2.2-0.8 2.2-0.8Z"/></g>
+</g>
+</svg>

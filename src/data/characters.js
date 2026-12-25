@@ -34,10 +34,10 @@ export default [
 			shade: '16 44 84',
 			stain: '24 60 110'
 		},
-		ability: 'The first item you purchase from the merchant costs 1 less',
+		ability: 'You may pay 1 💰 to peek at the top card of the deck',
 		health: 12,
 		energy: 3,
-		gold: 3,
+		gold: 4,
 		corruption: 0
 	},
 	{
@@ -71,11 +71,12 @@ export default [
 			stain: '8 4 14'
 		},
 		// placeholder: same rules and starting values as Hugo for now
-		ability: 'The first item you purchase from the merchant costs 1 less',
-		health: 12,
+		ability:
+			'Your attacks deal +1 💥 for every 2 💀 you have (up to +2). When you defeat an enemy, you may gain 1 💀',
+		health: 10,
 		energy: 3,
 		gold: 3,
-		corruption: 0
+		corruption: 2
 	},
 	{
 		name: 'Mai',

@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 212 120">
+<defs>
+<filter id="w" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.05" numOctaves="2" seed="88"/><feDisplacementMap in="SourceGraphic" scale="1.8"/></filter>
+<pattern id="h" width="3" height="3" patternUnits="userSpaceOnUse" patternTransform="rotate(-52)"><path d="M0 1.5L3 1.5" stroke="#0a0710" stroke-width=".7"/></pattern>
+<radialGradient id="sky" cx=".5" cy=".5" r=".75"><stop offset="0" stop-color="#f0dcff"/><stop offset=".2" stop-color="#b98cf0"/><stop offset=".55" stop-color="#4a2f6e"/><stop offset="1" stop-color="#150f22"/></radialGradient>
+<radialGradient id="glow"><stop offset="0" stop-color="#f3e6ff" stop-opacity=".95"/><stop offset="1" stop-color="#f3e6ff" stop-opacity="0"/></radialGradient>
+</defs>
+<rect width="212" height="120" fill="url(#sky)"/>
+<g filter="url(#w)" fill="none" stroke="#0a0710" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+<!-- the vortex: rings of dark smoke spiralling inward -->
+<g stroke="#2a1a44" stroke-width="5" opacity=".75">
+<path d="M106 16C150 16 172 42 168 66C164 92 136 106 106 104C78 102 58 86 60 62C62 42 82 30 104 32C124 34 138 46 136 62C134 76 120 84 106 82C94 80 86 72 88 62C90 54 98 50 106 52"/>
+</g>
+<g stroke="#f0dcff" stroke-width="1" opacity=".8">
+<path d="M106 12C154 12 178 42 172 68C166 96 136 110 104 108"/>
+<path d="M56 62C58 40 82 26 106 28C128 30 142 46 140 62"/>
+<path d="M84 62C86 52 96 46 106 48"/>
+</g>
+<!-- bare trees bending toward it -->
+<path fill="#1c142b" d="M-2 122C8 100 6 80 12 60C16 46 26 38 40 34L42 40C32 44 26 52 26 64C28 84 30 104 38 122Z"/>
+<path stroke-width="1.100" d="M40 34q8-6 16-4M42 40q8 0 12 6M22 52q-8-8-6-18M26 64q8-2 12 4"/>
+<path fill="url(#h)" stroke="none" d="M22 60C26 80 28 104 38 122H22Z"/>
+<path fill="#1c142b" d="M214 122C204 100 206 80 200 60C196 46 186 38 172 34L170 40C180 44 186 52 186 64C184 84 182 104 174 122Z"/>
+<path stroke-width="1.100" d="M172 34q-8-6-16-4M170 40q-8 0-12 6M190 52q8-8 6-18M186 64q-8-2-12 4"/>
+<path fill="url(#h)" stroke="none" d="M196 60C198 80 202 104 214 122H192Z"/>
+<!-- the heart of it -->
+<circle cx="106" cy="62" r="22" fill="url(#glow)" stroke="none"/>
+<!-- a hooded shape in the light, one long hand beckoning -->
+<path fill="#0a0710" d="M94 96C94 78 96 66 100 58C98 50 101 44 106 44C111 44 114 50 112 58C116 66 118 78 118 96Z"/>
+<g fill="#b98cf0" stroke="none"><ellipse cx="103.500" cy="52" rx="1.400" ry="1"/><ellipse cx="108.500" cy="52" rx="1.400" ry="1"/></g>
+<path fill="#0a0710" stroke-width="1.200" d="M114 66C122 64 130 66 136 72L134 75C128 71 122 70 115 72Z"/>
+<path stroke-width="1.300" d="M135 73q5-2 7-7M136 74q6 0 9-4M136 75.500q5 2 9 0M135 76.500q3 4 7 4"/>
+<!-- ground mist and the long shadow it casts toward you -->
+<path fill="#0a0710" stroke="none" opacity=".55" d="M96 96L118 96L134 122L78 122Z"/>
+<path stroke="#f0dcff" stroke-width=".9" opacity=".7" d="M20 104q14-5 28 0t28 0M136 106q14-5 28 0t28 0M50 114q12-4 24 0M140 114q12-4 24 0"/>
+<!-- whispers -->
+<path stroke="#f0dcff" stroke-width=".9" opacity=".85" d="M60 28q4-4 8 0t8 0M142 24q4-4 8 0t8 0M50 86q3-3 6 0t6 0M150 90q3-3 6 0t6 0"/>
+<!-- skulls of those who answered, half-buried -->
+<g fill="#e9e2f4" stroke-width="1">
+<path d="M60 112C60 105 72 105 72 112C72 115 70 116 70 118H62C62 116 60 115 60 112Z"/>
+<path d="M146 114C146 108 156 108 156 114C156 116.500 154.500 117.500 154.500 119H147.500C147.500 117.500 146 116.500 146 114Z"/>
+</g>
+<g fill="#0a0710" stroke="none"><circle cx="63.500" cy="111.500" r="1.500"/><circle cx="68.500" cy="111.500" r="1.500"/><circle cx="149" cy="113.500" r="1.300"/><circle cx="153" cy="113.500" r="1.300"/></g>
+</g>
+</svg>

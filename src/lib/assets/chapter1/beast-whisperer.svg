@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 212 120">
+<defs>
+<filter id="w" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.05" numOctaves="2" seed="93"/><feDisplacementMap in="SourceGraphic" scale="1.5"/></filter>
+<pattern id="h" width="3" height="3" patternUnits="userSpaceOnUse" patternTransform="rotate(-52)"><path d="M0 1.5L3 1.5" stroke="#18251a" stroke-width=".6"/></pattern>
+<radialGradient id="sky" cx=".5" cy=".45" r=".75"><stop offset="0" stop-color="#fbf6d4"/><stop offset="1" stop-color="#d6dfa8"/></radialGradient>
+</defs>
+<rect width="212" height="120" fill="url(#sky)"/>
+<g filter="url(#w)" fill="none" stroke="#18251a" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+<!-- cloak and shoulders -->
+<path fill="#7a5a3a" d="M36 122C38 100 60 90 86 87L126 87C152 90 174 100 176 122Z"/>
+<path fill="url(#h)" stroke="none" d="M118 87L126 87C152 90 174 100 176 122H130Z"/>
+<!-- shaggy fur collar -->
+<path fill="#e6dcc0" d="M70 96l4-8 5 5 4-9 6 6 5-8 6 7 6-7 5 8 6-6 4 9 5-5 4 8q-2 10-10 14l-4-6-5 8-6-7-5 8-6-8-5 7-6-8-4 6q-8-4-10-14Z"/>
+<!-- long wild hair behind the head -->
+<path fill="#5c4424" d="M80 48C76 30 90 18 106 18C122 18 136 30 132 48C136 60 136 76 130 90L122 84L120 60L92 60L90 84L82 90C76 76 76 60 80 48Z"/>
+<!-- head -->
+<path fill="#e9c08f" d="M84 52C84 38 94 30 106 30C118 30 128 38 128 52C128 66 119 80 106 80C93 80 84 66 84 52Z"/>
+<!-- fringe -->
+<path fill="#5c4424" d="M84 48C84 34 94 26 106 26C118 26 128 34 128 48C122 40 116 42 112 36C108 44 96 40 92 46C90 44 86 46 84 48Z"/>
+<!-- a green woollen cap with a sprig tucked in the brim -->
+<path fill="#5d7f4a" d="M82 44C80 24 94 14 106 14C118 14 132 24 130 44Q106 34 82 44Z"/>
+<path fill="url(#h)" stroke="none" opacity=".7" d="M110 14C120 15 132 24 130 44Q120 39 110 37.500Z"/>
+<path fill="#7fae5b" stroke-width="1.100" d="M81 43Q106 32 131 43L131 49Q106 38 81 49Z"/>
+<path stroke-width=".7" d="M90 41v5M98 38.500v5M106 37.500v5M114 38.500v5M122 41v5"/>
+<path stroke="#3f6b38" stroke-width="1.100" d="M126 42q4-10 12-16"/>
+<path fill="#8fb56a" stroke-width=".8" d="M130 34q6-1 7 4q-6 1-7-4ZM133 29q1-6 6-6q0 6-6 6ZM137 25q5-3 8 1q-5 3-8-1Z"/>
+<!-- calm eyes, brows, nose, knowing half-smile, stubble -->
+<path stroke-width="1.500" d="M93 54q3.500-2.500 7 0M112 54q3.500-2.500 7 0"/>
+<path stroke-width="1.300" d="M91.500 49.500q5-2.500 9.500-.5M120.500 49.500q-5-2.500-9.500-.5"/>
+<path fill="#dcae7c" stroke-width="1.100" d="M104 54q-3 8 0 10q2.500 1.500 5 0q2-2-1-10"/>
+<path stroke-width="1.100" d="M100 70q6 3 12-1"/>
+<path stroke-width=".6" d="M92 68v2M95 71v2M98 74v2M114 74v2M117 71v2M120 68v2M103 76v2M109 76v2"/>
+<!-- a hand raised beside the mouth: whispering -->
+<path fill="#7a5a3a" d="M150 100C144 92 138 86 134 80L124 86C128 96 134 106 142 114Z"/>
+<path fill="#e9c08f" stroke-width="1.200" d="M120 72C122 66 130 64 133 68L136 80C134 86 126 88 122 84Z"/>
+<path stroke-width=".9" d="M124 70l3 12M128 68.500l3 12"/>
+<!-- whispers drifting to the owl -->
+<path stroke-width=".9" d="M138 62q4-3 7 0t7 0M140 70q3-2 6 0"/>
+<!-- owl perched on his shoulder -->
+<path fill="#b98a4e" d="M156 96C150 84 152 66 160 62L156 56L164 60Q170 58 176 60L184 56L180 62C188 66 190 84 184 96Z"/>
+<path fill="#f4f1d0" stroke-width="1" d="M162 80C162 74 178 74 178 80C178 90 174 95 170 95C166 95 162 90 162 80Z"/>
+<path stroke-width=".7" d="M166 82l2 2 2-2 2 2 2-2M166 88l2 2 2-2 2 2 2-2"/>
+<circle cx="164.500" cy="68" r="4.500" fill="#f4f1d0" stroke-width="1"/><circle cx="175.500" cy="68" r="4.500" fill="#f4f1d0" stroke-width="1"/>
+<circle cx="165" cy="68" r="1.600" fill="#18251a" stroke="none"/><circle cx="175" cy="68" r="1.600" fill="#18251a" stroke="none"/>
+<path fill="#d9a441" stroke-width=".9" d="M168.500 71.500h3l-1.500 3.500Z"/>
+<path fill="#d9a441" stroke-width=".9" d="M163 96l-1 4M166 96v4M174 96v4M177 96l1 4"/>
+<!-- frog sitting on the other shoulder -->
+<path fill="#7fae5b" d="M38 96C36 88 42 82 50 82C52 78 57 78 58 82C62 82 65 82 66 78C70 78 72 82 70 86C74 90 74 96 70 98Z"/>
+<path fill="#d6e8b4" stroke-width="1" d="M46 96Q55 90 64 96Z"/>
+<circle cx="55" cy="81.500" r="1.300" fill="#18251a" stroke="none"/><circle cx="68" cy="81.500" r="1.300" fill="#18251a" stroke="none"/>
+<path stroke-width=".9" d="M52 88q6 3 14 0M38 96l-3 3M40 97l-1 4"/>
+<!-- a little snake curled round his hat-feather side, peeking from the hair -->
+<path fill="#8fb56a" stroke-width="1.100" d="M80 60C70 58 68 48 74 44C78 42 80 46 78 48C75 49 75 54 80 54Z"/>
+<circle cx="75.500" cy="46.500" r=".9" fill="#18251a" stroke="none"/>
+<path stroke="#c2452f" stroke-width=".8" d="M73 44l-3-3M70 41l-2 0M70 41l0-2"/>
+<!-- stars -->
+<g fill="#fbf6d4" stroke-width=".9">
+<path d="M22 26l1.400 3.600 3.600 1.400-3.600 1.400-1.400 3.600-1.400-3.600-3.600-1.400 3.600-1.400Z"/>
+<path d="M196 24l1.200 3 3 1.200-3 1.200-1.200 3-1.200-3-3-1.200 3-1.200Z"/>
+<path d="M26 62l1 2.500 2.500 1-2.500 1-1 2.500-1-2.500-2.500-1 2.500-1Z"/>
+<path d="M60 14l1 2.500 2.500 1-2.500 1-1 2.500-1-2.500-2.500-1 2.500-1Z"/>
+</g>
+</g>
+</svg>

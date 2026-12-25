@@ -25,7 +25,7 @@ const chapter1 = [
 		health: 4,
 		attack: '2',
 		ability: 'You only roll 4 dice.',
-		progress: 3,
+		progress: 2,
 		reward: '1 💰'
 	},
 	{
@@ -34,7 +34,7 @@ const chapter1 = [
 		health: 6,
 		attack: '4',
 		ability: 'You cannot use potion items as long as this card is in play',
-		progress: 3,
+		progress: 2,
 		reward: '2 ⚡'
 	},
 	{
@@ -43,7 +43,7 @@ const chapter1 = [
 		health: 4,
 		attack: '2',
 		ability: 'Before each attack, lose 1 ⚡',
-		progress: 3,
+		progress: 2,
 		reward: 'Remove all 💀'
 	},
 	{
@@ -52,7 +52,7 @@ const chapter1 = [
 		health: 6,
 		attack: '4',
 		ability: 'Before I attack, you can discard an item to prevent it',
-		progress: 3,
+		progress: 2,
 		reward: 'Top card of item deck'
 	},
 	{
@@ -62,7 +62,7 @@ const chapter1 = [
 		attack: '*',
 		ability:
 			'Roll a die for each health the faeries have. Their attack is equal to the number of dice that are 3 or less.',
-		progress: 3,
+		progress: 2,
 		reward: '2 ⚡'
 	}
 ];

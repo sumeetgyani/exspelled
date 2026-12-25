@@ -2,7 +2,7 @@
 const chapter2Locations = [
 	{
 		side: 'day',
-		progress: 3,
+		progress: 2,
 		text: 'You are facing east',
 		type: 'stairs',
 		name: 'east stairs',
@@ -10,7 +10,7 @@ const chapter2Locations = [
 	},
 	{
 		side: 'night',
-		progress: 3,
+		progress: 2,
 		text: 'Fight an enemy at your location',
 		type: 'stairs',
 		name: 'east stairs',
@@ -18,7 +18,7 @@ const chapter2Locations = [
 	},
 	{
 		side: 'day',
-		progress: 3,
+		progress: 2,
 		text: 'You are facing west',
 		type: 'stairs',
 		name: 'west stairs',
@@ -26,7 +26,7 @@ const chapter2Locations = [
 	},
 	{
 		side: 'night',
-		progress: 3,
+		progress: 2,
 		text: 'Fight an enemy at your location',
 		type: 'stairs',
 		name: 'west stairs',
@@ -34,7 +34,7 @@ const chapter2Locations = [
 	},
 	{
 		side: 'day',
-		progress: 3,
+		progress: 2,
 		text: 'You are facing north',
 		type: 'stairs',
 		name: 'north stairs',
@@ -42,7 +42,7 @@ const chapter2Locations = [
 	},
 	{
 		side: 'night',
-		progress: 3,
+		progress: 2,
 		text: 'Fight an enemy at your location',
 		type: 'stairs',
 		name: 'north stairs',
@@ -50,7 +50,7 @@ const chapter2Locations = [
 	},
 	{
 		side: 'day',
-		progress: 3,
+		progress: 2,
 		text: 'You are facing south',
 		type: 'stairs',
 		name: 'south stairs',
@@ -58,7 +58,7 @@ const chapter2Locations = [
 	},
 	{
 		side: 'night',
-		progress: 3,
+		progress: 2,
 		text: 'Fight an enemy at your location',
 		type: 'stairs',
 		name: 'south stairs',
@@ -66,7 +66,7 @@ const chapter2Locations = [
 	},
 	{
 		side: 'day',
-		progress: 3,
+		progress: 2,
 		text: 'Fight an enemy at your location, you strike first',
 		type: 'enemy',
 		name: 'ambush',
@@ -74,7 +74,7 @@ const chapter2Locations = [
 	},
 	{
 		side: 'night',
-		progress: 3,
+		progress: 2,
 		text: 'Fight an enemy at your location, they strike first',
 		type: 'enemy',
 		name: 'ambush',
@@ -82,7 +82,7 @@ const chapter2Locations = [
 	},
 	{
 		side: 'day',
-		progress: 3,
+		progress: 2,
 		text: 'Fight an enemy at your location, you strike first',
 		type: 'enemy',
 		name: 'ambush',
@@ -90,7 +90,7 @@ const chapter2Locations = [
 	},
 	{
 		side: 'night',
-		progress: 3,
+		progress: 2,
 		text: 'Fight an enemy at your location, they strike first',
 		type: 'enemy',
 		name: 'ambush',
@@ -98,7 +98,7 @@ const chapter2Locations = [
 	},
 	{
 		side: 'day',
-		progress: 3,
+		progress: 2,
 		text: 'You may pay 2 gold to face any direction of your choice, otherwise continue to next card',
 		type: 'portrait',
 		name: 'navigator portrait',
@@ -106,7 +106,7 @@ const chapter2Locations = [
 	},
 	{
 		side: 'night',
-		progress: 3,
+		progress: 2,
 		text: 'Face any direction of your choice',
 		type: 'portrait',
 		name: 'navigator portrait',
@@ -114,7 +114,7 @@ const chapter2Locations = [
 	},
 	{
 		side: 'day',
-		progress: 3,
+		progress: 2,
 		text: 'If you have no corruption, gain 2 ❤️ and face south',
 		type: 'portrait',
 		name: 'knight portrait',
@@ -122,7 +122,7 @@ const chapter2Locations = [
 	},
 	{
 		side: 'night',
-		progress: 3,
+		progress: 2,
 		text: 'You are facing south',
 		type: 'portrait',
 		name: 'knight portrait',
@@ -130,7 +130,7 @@ const chapter2Locations = [
 	},
 	{
 		side: 'day',
-		progress: 3,
+		progress: 2,
 		text: 'You may gain 2 💀 to face any direction of your choice, otherwise continue to next card',
 		type: 'portrait',
 		name: 'young student portrait',
@@ -138,7 +138,7 @@ const chapter2Locations = [
 	},
 	{
 		side: 'night',
-		progress: 3,
+		progress: 2,
 		text: 'Lose ❤️ for each 💀',
 		type: 'portrait',
 		name: 'young student portrait',
@@ -146,7 +146,7 @@ const chapter2Locations = [
 	},
 	{
 		side: 'day',
-		progress: 3,
+		progress: 2,
 		text: 'Flip top 3 cards of item deck and buy',
 		type: 'portrait',
 		name: 'merchant portrait',
@@ -154,7 +154,7 @@ const chapter2Locations = [
 	},
 	{
 		side: 'night',
-		progress: 3,
+		progress: 2,
 		text: 'Flip top 3 cards of item deck and buy. Everything costs 1 more.',
 		type: 'portrait',
 		name: 'merchant portrait',

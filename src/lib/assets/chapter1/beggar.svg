@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 212 120">
+<defs>
+<filter id="w" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.05" numOctaves="2" seed="52"/><feDisplacementMap in="SourceGraphic" scale="1.5"/></filter>
+<pattern id="h" width="3" height="3" patternUnits="userSpaceOnUse" patternTransform="rotate(-52)"><path d="M0 1.5L3 1.5" stroke="#18251a" stroke-width=".6"/></pattern>
+<radialGradient id="sky" cx=".5" cy=".45" r=".75"><stop offset="0" stop-color="#fbf6d4"/><stop offset="1" stop-color="#d6dfa8"/></radialGradient>
+</defs>
+<rect width="212" height="120" fill="url(#sky)"/>
+<g filter="url(#w)" fill="none" stroke="#18251a" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+<!-- ragged cloak over hunched shoulders -->
+<path fill="#8a7a5a" d="M34 122C36 100 58 90 84 86L128 86C154 90 176 100 178 122Z"/>
+<path fill="url(#h)" stroke="none" d="M120 86L128 86C154 90 176 100 178 122H132Z"/>
+<!-- patches -->
+<path fill="#c2452f" stroke-width="1" d="M50 100L64 97L67 110L53 113Z"/>
+<path stroke-width=".7" d="M52 102l3 1M58 99.500l3 1M56 112l3-1M62 110.500l3-1"/>
+<path fill="#d9b25a" stroke-width="1" d="M150 102L162 101L163 112L151 113Z"/>
+<!-- deep hood -->
+<path fill="#6f6248" d="M68 62C62 30 82 10 106 10C130 10 150 30 144 62C142 78 132 86 124 92L88 92C80 86 70 78 68 62Z"/>
+<path fill="url(#h)" stroke="none" d="M112 10C132 12 150 32 144 62C142 78 132 86 124 92H114C130 78 136 40 112 10Z"/>
+<path stroke-width=".8" d="M76 34q4-12 16-17M73 50q0-6 2-10"/>
+<!-- shadow inside the hood -->
+<path fill="#3f372a" stroke-width="1.1" d="M80 58C78 40 90 28 106 28C122 28 134 40 132 58C131 72 122 84 106 86C90 84 81 72 80 58Z"/>
+<!-- face -->
+<path fill="#e9c99a" d="M86 56C86 44 94 36 106 36C118 36 126 44 126 56C126 68 118 80 106 80C94 80 86 68 86 56Z"/>
+<!-- brow shadow from the hood -->
+<path fill="#3f372a" stroke="none" opacity=".35" d="M86 54C87 43 95 36 106 36C117 36 125 43 126 54C114 46 98 46 86 54Z"/>
+<!-- tired eyes, heavy brows, long nose, hollow cheeks -->
+<path stroke-width="1.5" d="M92 55.500q4-2 8 0M112 55.500q4-2 8 0"/>
+<path stroke-width=".8" d="M93 59q3 1.500 6 0M113 59q3 1.500 6 0"/>
+<path stroke-width="1.3" d="M90 51q5-2 10 1M122 51q-5-2-10 1"/>
+<path fill="#dcb586" stroke-width="1.1" d="M104 55q-3 9 0 11q2 1.500 5 0q2-2-1-11"/>
+<path stroke-width=".8" d="M89 63q1 5 4 8M123 63q-1 5-4 8"/>
+<!-- scraggly grey beard -->
+<path fill="#e6e2cc" d="M87 66C91 72 98 70 106 71C114 70 121 72 125 66C128 82 120 96 114 100L110 94L106 102L102 94L98 100C92 96 84 82 87 66Z"/>
+<path stroke-width=".7" d="M96 78q1 8 5 13M116 78q-1 8-5 13M106 80v10"/>
+<path fill="#e6e2cc" stroke-width="1.1" d="M106 69.500q-7-4-13 1q6 4 13 .5q7 3.500 13-.5q-6-5-13-1Z"/>
+<path stroke-width=".9" d="M102 75.500q4 1.500 8 0"/>
+<!-- sleeves and cupped hands holding out a wooden bowl -->
+<path fill="#8a7a5a" d="M52 122C56 110 66 104 80 102L84 114C78 116 74 118 72 122Z"/>
+<path fill="#8a7a5a" d="M160 122C156 110 146 104 132 102L128 114C134 116 138 118 140 122Z"/>
+<path fill="#b98a4e" d="M80 100H132C132 113 121 121 106 121C91 121 80 113 80 100Z"/>
+<path fill="#8a6a3a" stroke-width="1.100" d="M80 100Q106 93 132 100Q106 107 80 100Z"/>
+<g fill="#d9a441" stroke-width="1"><ellipse cx="103" cy="99.500" rx="6" ry="2.600"/></g>
+<path fill="#e9c99a" stroke-width="1.200" d="M74 104C76 99 86 100 87 106C88 113 84 118 79 117C74 116 72 110 74 104Z"/>
+<path fill="#e9c99a" stroke-width="1.200" d="M138 104C136 99 126 100 125 106C124 113 128 118 133 117C138 116 140 110 138 104Z"/>
+<path stroke-width=".8" d="M77 107.500h7M77.500 112h6M128 107.500h7M128.500 112h6"/>
+<!-- a few stars, as on the character portraits -->
+<g fill="#fbf6d4" stroke-width=".9"><path d="M24 23.0l1.4 3.6 3.6 1.4-3.6 1.4-1.4 3.6-1.4-3.6-3.6-1.4 3.6-1.4Z"/><path d="M186 25.5l1.3 3.2 3.2 1.3-3.2 1.3-1.3 3.2-1.3-3.2-3.2-1.3 3.2-1.3Z"/><path d="M40 70.5l1.0 2.5 2.5 1.0-2.5 1.0-1.0 2.5-1.0-2.5-2.5-1.0 2.5-1.0Z"/><path d="M176 66.5l1.0 2.5 2.5 1.0-2.5 1.0-1.0 2.5-1.0-2.5-2.5-1.0 2.5-1.0Z"/><path d="M22 101.0l0.8 2.2 2.2 0.8-2.2 0.8-0.8 2.2-0.8-2.2-2.2-0.8 2.2-0.8Z"/></g>
+</g>
+</svg>

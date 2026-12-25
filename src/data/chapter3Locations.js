@@ -2,7 +2,7 @@
 const chapter3Locations = [
 	{
 		side: 'day',
-		progress: 3,
+		progress: 2,
 		text: 'Lose 2 ❤️ for each 💀 you have. Fight voldemort',
 		type: 'enemy',
 		name: 'voldemort',
@@ -10,7 +10,7 @@ const chapter3Locations = [
 	},
 	{
 		side: 'night',
-		progress: 3,
+		progress: 2,
 		text: 'Lose 2 ❤️ for each 💀 you have. Fight voldemort, add 1 to his strength, they undelay it',
 		type: 'enemy',
 		name: 'voldemort',
@@ -18,7 +18,7 @@ const chapter3Locations = [
 	},
 	{
 		side: 'day',
-		progress: 3,
+		progress: 2,
 		text: 'gain a whorecrux? helps beat voldemort',
 		type: 'whorecrux',
 		name: 'flute',
@@ -26,7 +26,7 @@ const chapter3Locations = [
 	},
 	{
 		side: 'night',
-		progress: 3,
+		progress: 2,
 		text: 'todo',
 		type: 'whorecrux',
 		name: 'flute',

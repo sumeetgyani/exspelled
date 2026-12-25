@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 212 120">
+<defs>
+<filter id="w" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.05" numOctaves="2" seed="77"/><feDisplacementMap in="SourceGraphic" scale="1.6"/></filter>
+<pattern id="h" width="3" height="3" patternUnits="userSpaceOnUse" patternTransform="rotate(-52)"><path d="M0 1.5L3 1.5" stroke="#18251a" stroke-width=".6"/></pattern>
+<linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#cfe9d8"/><stop offset=".6" stop-color="#f6f3cf"/><stop offset="1" stop-color="#e3e8b2"/></linearGradient>
+</defs>
+<rect width="212" height="120" fill="url(#sky)"/>
+<!-- sunbeams -->
+<g fill="#fffbe0" opacity=".5"><path d="M150 0L176 0L120 120L84 120Z"/><path d="M96 0L110 0L50 120L30 120Z"/></g>
+<g filter="url(#w)" fill="none" stroke="#18251a" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+<!-- distant treeline -->
+<g fill="#c5d9a4" stroke-width=".8">
+<path d="M-4 92L6 58L16 92ZM12 92L24 50L36 92ZM32 92L42 62L52 92ZM50 92L62 46L74 92ZM70 92L80 60L90 92ZM88 92L100 52L112 92ZM108 92L118 64L128 92ZM124 92L136 48L148 92ZM144 92L154 60L164 92ZM160 92L172 50L184 92ZM180 92L190 62L200 92ZM196 92L206 54L216 92Z"/>
+</g>
+<!-- middle pines -->
+<g fill="#8fb56a" stroke-width="1">
+<path d="M40 100L54 70H49L60 50H56L64 34L72 50H68L79 70H74L88 100Z"/>
+<path d="M128 100L141 72H137L147 54H143L150 40L157 54H153L163 72H159L172 100Z"/>
+</g>
+<path fill="#8a6a3a" stroke-width="1" d="M61 100H67V106H61ZM147 100H153V106H147Z"/>
+<!-- ground and a mossy path -->
+<path fill="#d7e3a2" stroke-width="1" d="M-4 104Q50 98 106 102T216 104V124H-4Z"/>
+<path fill="#f1e6bd" stroke-width="1" d="M92 122C96 114 110 112 106 106L114 106C120 112 112 116 122 122Z"/>
+<!-- big foreground oak, left -->
+<path fill="#8a6a3a" d="M14 122C18 106 18 92 20 76L32 76C34 92 36 106 42 122Z"/>
+<path fill="url(#h)" stroke="none" d="M27 76H32C34 92 36 106 42 122H29Z"/>
+<path stroke-width=".8" d="M24 86v14M29 92v12"/>
+<path fill="#5f9148" d="M26 82C10 84 -2 74 2 60C-6 50 2 36 14 36C16 22 34 18 42 28C54 24 64 34 60 46C68 54 62 68 50 68C48 80 36 86 26 82Z"/>
+<path fill="url(#h)" stroke="none" opacity=".6" d="M42 28C54 24 64 34 60 46C68 54 62 68 50 68C48 80 36 86 30 83C44 70 48 46 42 28Z"/>
+<path stroke-width=".8" d="M12 50q5 4 10 0M30 40q5 4 10 0M24 62q5 4 10 0M42 54q4 3 8 0"/>
+<!-- big foreground pine, right -->
+<path fill="#8a6a3a" d="M178 122L180 96H190L192 122Z"/>
+<path fill="#4f8046" d="M152 100L170 74H164L178 52H173L185 26L197 52H192L206 74H200L218 100Z"/>
+<path fill="url(#h)" stroke="none" opacity=".6" d="M185 26L197 52H192L206 74H200L218 100H186Z"/>
+<path stroke-width=".8" d="M176 60q5 3 9 0M170 84q6 3 12 0M190 86q5 3 10 0"/>
+<!-- stump, ferns and flowers -->
+<path fill="#b98a4e" d="M118 108V100Q126 96 134 100V108Q126 112 118 108Z"/>
+<path fill="#e7d39b" stroke-width="1" d="M118 100Q126 96 134 100Q126 104 118 100Z"/>
+<path stroke-width=".6" d="M123 100q3-1.500 6 0"/>
+<path stroke="#3f6b38" stroke-width="1.100" d="M70 116q-5-7-12-7M70 116q-1-8-6-12M70 116q5-7 11-6M150 118q-5-6-11-6M150 118q1-8 6-11"/>
+<g stroke-width=".8"><circle cx="86" cy="112" r="2.200" fill="#f6efe0"/><circle cx="96" cy="116" r="1.800" fill="#f3d7dc"/><circle cx="138" cy="114" r="2" fill="#f6efe0"/><circle cx="162" cy="112" r="1.800" fill="#f7d774"/></g>
+<!-- toadstool -->
+<path fill="#f4f1d0" stroke-width="1" d="M49 108h4v7h-4Z"/><path fill="#c2452f" stroke-width="1" d="M43 108q8-10 16 0Z"/>
+<!-- birds -->
+<path stroke-width="1" d="M92 26q4-4 7 0q3-4 7 0M116 16q3-3 5 0q2-3 5 0M78 40q2.500-2.500 4.500 0q2-2.500 4.500 0"/>
+</g>
+</svg>
