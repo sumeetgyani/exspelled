@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 212 120">
+<defs>
+<filter id="w" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.05" numOctaves="2" seed="29"/><feDisplacementMap in="SourceGraphic" scale="1.5"/></filter>
+<pattern id="h" width="3" height="3" patternUnits="userSpaceOnUse" patternTransform="rotate(-52)"><path d="M0 1.5L3 1.5" stroke="#18251a" stroke-width=".6"/></pattern>
+<radialGradient id="sky" cx=".5" cy=".55" r=".75"><stop offset="0" stop-color="#fbf6d4"/><stop offset="1" stop-color="#cdd9a0"/></radialGradient>
+</defs>
+<rect width="212" height="120" fill="url(#sky)"/>
+<g filter="url(#w)" fill="none" stroke="#18251a" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+<!-- forest floor -->
+<path stroke-width="1" d="M0 96Q50 90 106 94T212 96"/>
+<path fill="#c5d9a4" stroke-width=".8" d="M-4 40L8 8L20 40ZM16 44L26 18L36 44ZM176 44L186 16L196 44ZM192 40L204 6L216 40Z"/>
+<path fill="#8a6a3a" stroke-width=".9" d="M6 40h4v8h-4ZM24 44h4v6h-4ZM184 44h4v6h-4ZM202 40h4v8h-4Z"/>
+<!-- chain running off to a stake -->
+<path fill="#b98a4e" stroke-width="1.100" d="M186 58L191 56L196 92L190 93Z"/>
+<g stroke-width="1.300"><ellipse cx="166" cy="80" rx="5" ry="3" transform="rotate(12 166 80)"/><ellipse cx="174" cy="83" rx="5" ry="3" transform="rotate(20 174 83)"/><ellipse cx="182" cy="85" rx="5" ry="3" transform="rotate(-8 182 85)"/><ellipse cx="189" cy="82" rx="4.500" ry="3" transform="rotate(-40 189 82)"/></g>
+<!-- spring arms either side -->
+<path fill="#7d828c" d="M36 78Q30 74 34 68L56 70L54 80Z"/>
+<path fill="#7d828c" d="M176 78Q182 74 178 68L156 70L158 80Z"/>
+<path stroke-width=".9" d="M40 70v9M45 70.500v9M50 71v8.500M172 70v9M167 70.500v9M162 71v8.500"/>
+<!-- back jaw -->
+<path fill="#9a9ea6" d="M52.0 74.0L53.6 60.1L55.3 68.2L59.9 54.6L64.6 63.1L71.8 50.2L79.0 59.3L87.8 47.3L96.6 57.3L106.0 46.3L115.4 57.3L124.2 47.3L133.0 59.3L140.2 50.2L147.4 63.1L152.1 54.6L156.7 68.2L158.4 60.1L160.0 74.0L160.0 79.0L156.7 73.2L147.4 68.1L133.0 64.3L115.4 62.3L96.6 62.3L79.0 64.3L64.6 68.1L55.3 73.2L52.0 79.0Z"/>
+<!-- base bar and trigger plate -->
+<path fill="#5d626c" d="M52 72H160V79H52Z"/>
+<ellipse cx="106" cy="76" rx="20" ry="7" fill="#7d828c"/>
+<ellipse cx="106" cy="75" rx="13" ry="4" fill="#c2452f" stroke-width="1"/>
+<path stroke-width=".8" d="M98 75h16"/>
+<!-- front jaw -->
+<path fill="#b4b8c0" d="M52.0 74.0L53.6 63.9L55.3 79.8L59.9 69.4L64.6 84.9L71.8 73.8L79.0 88.7L87.8 76.7L96.6 90.7L106.0 77.7L115.4 90.7L124.2 76.7L133.0 88.7L140.2 73.8L147.4 84.9L152.1 69.4L156.7 79.8L158.4 63.9L160.0 74.0L160.0 79.0L156.7 84.8L147.4 89.9L133.0 93.7L115.4 95.7L96.6 95.7L79.0 93.7L64.6 89.9L55.3 84.8L52.0 79.0Z"/>
+<path fill="url(#h)" stroke="none" opacity=".6" d="M106 91.0Q150 90.0 160 74L160 79Q150 95.0 106 96.0Z"/>
+<!-- rust spots -->
+<g fill="#a9753c" stroke="none" opacity=".8"><circle cx="72" cy="88" r="1.600"/><circle cx="126" cy="93" r="1.400"/><circle cx="146" cy="86" r="1.200"/><circle cx="90" cy="60" r="1.200"/></g>
+<!-- fallen leaves half-hiding it, and grass -->
+<g stroke-width="1">
+<path fill="#d9a441" d="M20 100q8-8 18-2q-8 8-18 2Z"/><path d="M22 99.500l14-1"/>
+<path fill="#c2452f" d="M60 108q6-9 16-5q-6 9-16 5Z"/><path d="M62 107l12-3.500"/>
+<path fill="#8fb56a" d="M130 108q8-7 17-1q-8 7-17 1Z"/><path d="M132 107.500l13-1"/>
+<path fill="#d9a441" d="M160 104q4-9 13-8q-4 9-13 8Z"/><path d="M161.500 103l10-6"/>
+<path fill="#c2452f" d="M92 100q5-6 12-3q-5 6-12 3Z"/>
+</g>
+<path stroke="#3f6b38" stroke-width="1.100" d="M10 114q-2-8-8-10M10 114q1-9 6-12M10 114q5-6 11-5M200 114q2-8 8-10M200 114q-1-9-6-12M200 114q-5-6-11-5M112 116q-2-6-7-7M112 116q2-7 7-8"/>
+<!-- glints on the teeth -->
+<g fill="#fbf6d4" stroke-width=".9">
+<path d="M70 46l1.300 3.200 3.200 1.300-3.200 1.300-1.300 3.200-1.300-3.200-3.200-1.300 3.200-1.300Z"/>
+<path d="M148 42l1.100 2.800 2.800 1.100-2.800 1.100-1.100 2.800-1.100-2.800-2.800-1.100 2.800-1.100Z"/>
+<path d="M108 26l1 2.500 2.500 1-2.500 1-1 2.500-1-2.500-2.500-1 2.500-1Z"/>
+</g>
+</g>
+</svg>

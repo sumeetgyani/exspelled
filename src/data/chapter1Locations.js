@@ -5,6 +5,7 @@ import enchantedForest from '$lib/assets/chapter1/enchanted-forest.svg';
 import forest from '$lib/assets/chapter1/forest.svg';
 import calling from '$lib/assets/chapter1/calling.svg';
 import beastWhisperer from '$lib/assets/chapter1/beast-whisperer.svg';
+import trap from '$lib/assets/chapter1/trap.svg';
 import broom from '$lib/assets/chapter1/broom.svg';
 import broomMan from '$lib/assets/chapter1/broom-man.svg';
 
@@ -117,6 +118,16 @@ const chapter1Locations = [
 		type: 'the calling',
 		name: 'the calling',
 		icon: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="currentColor" d="m15.8 18.5l6 1.6l-.4 1.9l-9.4-2.5L2.6 22l-.5-1.9l6-1.6L2 16.9l.5-1.9l9.4 2.5l9.4-2.5l.5 1.9zM18 8c0 1.8-.8 3.3-2 4.4V15h-2v-2h-1v2h-2v-2h-1v2H8v-2.6C6.8 11.3 6 9.8 6 8a6 6 0 0 1 6-6a6 6 0 0 1 6 6m-7-.5c0-.8-.7-1.5-1.5-1.5S8 6.7 8 7.5S8.7 9 9.5 9S11 8.3 11 7.5m2 3.5l-1-2l-1 2zm3-3.5c0-.8-.7-1.5-1.5-1.5S13 6.7 13 7.5S13.7 9 14.5 9S16 8.3 16 7.5"/></svg>`
+	},
+	{
+		side: 'day',
+		progress: 2,
+		text: 'Roll 5 dice. If you get three of a kind or better, nothing happens. Otherwise, retreat 2.',
+		retreat: 2,
+		pushed: 'Lose 2 ❤️',
+		image: trap,
+		type: 'trap',
+		name: 'trap'
 	}
 ];
 
